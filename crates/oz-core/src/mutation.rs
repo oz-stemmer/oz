@@ -16,11 +16,7 @@ pub fn apply_final_mutation(stem: &str) -> String {
     let syllables = syllable_count(stem);
 
     // Find the byte offset of the last char so we can replace it.
-    let last_char_start = stem
-        .char_indices()
-        .last()
-        .map(|(i, _)| i)
-        .unwrap_or(0);
+    let last_char_start = stem.char_indices().last().map(|(i, _)| i).unwrap_or(0);
     let last_char = stem.chars().last().unwrap();
 
     let replacement: Option<&str> = match last_char {
@@ -34,7 +30,7 @@ pub fn apply_final_mutation(stem: &str) -> String {
 
     match replacement {
         Some(r) => format!("{}{}", &stem[..last_char_start], r),
-        None    => stem.to_owned(),
+        None => stem.to_owned(),
     }
 }
 
@@ -51,6 +47,22 @@ pub fn devoice_final(c: char) -> Option<char> {
     }
 }
 
+/// Normalize a stripped stem to its citation form by devoicing the final consonant.
+/// b→p, c→ç, d→t, ğ→k — the reverse of `apply_final_mutation`.
+pub fn devoice_stem(stem: &str) -> String {
+    if stem.is_empty() {
+        return stem.to_owned();
+    }
+    let last_char = stem.chars().last().unwrap();
+    match devoice_final(last_char) {
+        Some(r) => {
+            let last_start = stem.char_indices().last().map(|(i, _)| i).unwrap_or(0);
+            format!("{}{}", &stem[..last_start], r)
+        }
+        None => stem.to_owned(),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -58,8 +70,8 @@ mod tests {
     #[test]
     fn basic_voicing() {
         assert_eq!(apply_final_mutation("kitap"), "kitab");
-        assert_eq!(apply_final_mutation("ağaç"),  "ağac");
-        assert_eq!(apply_final_mutation("kanat"),  "kanad");
+        assert_eq!(apply_final_mutation("ağaç"), "ağac");
+        assert_eq!(apply_final_mutation("kanat"), "kanad");
     }
 
     #[test]
@@ -72,12 +84,24 @@ mod tests {
     fn k_monosyllabic_unchanged() {
         // "tek", "ak", "ok" — single syllable: k stays
         assert_eq!(apply_final_mutation("tek"), "tek");
-        assert_eq!(apply_final_mutation("ok"),  "ok");
+        assert_eq!(apply_final_mutation("ok"), "ok");
     }
 
     #[test]
     fn no_mutation_for_other_consonants() {
-        assert_eq!(apply_final_mutation("ev"),   "ev");
-        assert_eq!(apply_final_mutation("araba"),"araba");
+        assert_eq!(apply_final_mutation("ev"), "ev");
+        assert_eq!(apply_final_mutation("araba"), "araba");
+    }
+
+    #[test]
+    fn devoice_stem_basic() {
+        assert_eq!(devoice_stem("kitab"), "kitap");
+        assert_eq!(devoice_stem("ağac"), "ağaç");
+        assert_eq!(devoice_stem("kanad"), "kanat");
+        assert_eq!(devoice_stem("ayağ"), "ayak");
+        // Stems already in citation form are unchanged
+        assert_eq!(devoice_stem("kitap"), "kitap");
+        assert_eq!(devoice_stem("gel"), "gel");
+        assert_eq!(devoice_stem("ev"), "ev");
     }
 }

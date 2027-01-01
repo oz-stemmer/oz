@@ -3,7 +3,6 @@
 /// The model activates only when oz-core's confidence drops below the
 /// configured threshold (default 0.6). It handles OOV words: foreign
 /// borrowings, neologisms, and social media forms.
-
 pub struct MlFallback;
 
 impl MlFallback {

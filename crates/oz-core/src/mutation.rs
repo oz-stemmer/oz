@@ -49,11 +49,23 @@ pub fn devoice_final(c: char) -> Option<char> {
 
 /// Normalize a stripped stem to its citation form by devoicing the final consonant.
 /// b→p, c→ç, d→t, ğ→k — the reverse of `apply_final_mutation`.
+///
+/// A one-syllable stem keeps its ğ: k turns into ğ only in words of two or more syllables
+/// (çocuk → çocuğu, but ok → oku), so a one-syllable stem that ends in ğ has ğ in its
+/// citation form (dağ, bağ, çağ, sağ, yağ).
 pub fn devoice_stem(stem: &str) -> String {
     if stem.is_empty() {
         return stem.to_owned();
     }
     let last_char = stem.chars().last().unwrap();
+    // After n, k turns into g, not ğ (renk → rengi, denk → dengi), and a Turkish word
+    // does not end in ng.
+    if stem.ends_with("ng") {
+        return format!("{}k", &stem[..stem.len() - 1]);
+    }
+    if last_char == 'ğ' && syllable_count(stem) < 2 {
+        return stem.to_owned();
+    }
     match devoice_final(last_char) {
         Some(r) => {
             let last_start = stem.char_indices().last().map(|(i, _)| i).unwrap_or(0);
@@ -103,5 +115,16 @@ mod tests {
         assert_eq!(devoice_stem("kitap"), "kitap");
         assert_eq!(devoice_stem("gel"), "gel");
         assert_eq!(devoice_stem("ev"), "ev");
+    }
+
+    #[test]
+    fn devoice_keeps_g_breve_in_one_syllable_stems() {
+        // bağ+ı, çağ+a, yağ+ı, sağ+a: the ğ is part of the word
+        assert_eq!(devoice_stem("bağ"), "bağ");
+        assert_eq!(devoice_stem("çağ"), "çağ");
+        assert_eq!(devoice_stem("yağ"), "yağ");
+        // two or more syllables: ğ comes from k (bıçağı, yaprağı)
+        assert_eq!(devoice_stem("bıçağ"), "bıçak");
+        assert_eq!(devoice_stem("yaprağ"), "yaprak");
     }
 }

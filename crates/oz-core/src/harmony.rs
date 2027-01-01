@@ -123,9 +123,34 @@ pub fn harmony_ok(stem: VowelFeatures, suf: VowelFeatures, req: HarmonyReq) -> b
     }
 }
 
+/// The high vowels ı, i, u, ü.
+pub fn is_high_vowel(c: char) -> bool {
+    matches!(c, 'ı' | 'i' | 'u' | 'ü')
+}
+
+/// Rounding harmony: a high suffix vowel (ı i u ü) copies the roundness of the stem's last
+/// vowel as well as its backness (kız+ı, el+i, kol+u, göz+ü). A low suffix vowel (a e)
+/// copies backness only (kol+a, göz+e), so it always passes here.
+pub fn roundness_ok(stem: VowelFeatures, suffix_vowel: char) -> bool {
+    !is_high_vowel(suffix_vowel) || stem.roundness == vowel_features(suffix_vowel).roundness
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rounding_harmony_of_high_vowels() {
+        let a = vowel_features('a');
+        let o = vowel_features('o');
+        let e = vowel_features('e');
+        assert!(roundness_ok(a, 'ı')); // kız+ı
+        assert!(!roundness_ok(a, 'u')); // never kız+u
+        assert!(roundness_ok(o, 'u')); // kol+u
+        assert!(!roundness_ok(o, 'ı')); // never kol+ı
+        assert!(roundness_ok(o, 'a')); // kol+a: low vowels copy backness only
+        assert!(roundness_ok(e, 'e'));
+    }
 
     #[test]
     fn front_back_classification() {

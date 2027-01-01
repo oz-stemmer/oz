@@ -1,4 +1,5 @@
-use crate::harmony::{last_vowel, vowel_features, HarmonyReq};
+use crate::allomorph::form_fits_stem;
+use crate::harmony::{last_vowel, roundness_ok, vowel_features, HarmonyReq};
 
 /// Broad morphological class of a suffix.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -71,6 +72,23 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         harmony: HarmonyReq::MatchBackness,
         buffer: Buffer::None,
         forms: &["in", "ın", "un", "ün"],
+        min_stem_syllables: 1,
+    },
+    // ── Possessive (1pl, 2pl) ─────────────────────────────────────────────────
+    SuffixDef {
+        label: "Poss1pl",
+        class: SuffixClass::NounInflection,
+        harmony: HarmonyReq::MatchBackness,
+        buffer: Buffer::None,
+        forms: &["imiz", "ımız", "umuz", "ümüz", "miz", "mız", "muz", "müz"],
+        min_stem_syllables: 1,
+    },
+    SuffixDef {
+        label: "Poss2pl",
+        class: SuffixClass::NounInflection,
+        harmony: HarmonyReq::MatchBackness,
+        buffer: Buffer::None,
+        forms: &["iniz", "ınız", "unuz", "ünüz", "niz", "nız", "nuz", "nüz"],
         min_stem_syllables: 1,
     },
     // ── Accusative ────────────────────────────────────────────────────────────
@@ -239,7 +257,7 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         class: SuffixClass::VerbInflection,
         harmony: HarmonyReq::MatchBackness,
         buffer: Buffer::None,
-        forms: &["acak", "ecek"],
+        forms: &["yacak", "yecek", "acak", "ecek"],
         min_stem_syllables: 1,
     },
     // ── Verb: conditional -sa ─────────────────────────────────────────────────
@@ -284,7 +302,7 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         class: SuffixClass::VerbInflection,
         harmony: HarmonyReq::MatchBackness,
         buffer: Buffer::None,
-        forms: &["arak", "erek"],
+        forms: &["yarak", "yerek", "arak", "erek"],
         min_stem_syllables: 1,
     },
     // ── Verb: gerund -ınca ────────────────────────────────────────────────────
@@ -293,7 +311,9 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         class: SuffixClass::VerbInflection,
         harmony: HarmonyReq::MatchBackness,
         buffer: Buffer::None,
-        forms: &["ınca", "ince", "unca", "ünce"],
+        forms: &[
+            "yınca", "yince", "yunca", "yünce", "ınca", "ince", "unca", "ünce",
+        ],
         min_stem_syllables: 1,
     },
     // ── Verb: gerund -ırken ───────────────────────────────────────────────────
@@ -388,7 +408,7 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         class: SuffixClass::Derivational,
         harmony: HarmonyReq::MatchBackness,
         buffer: Buffer::None,
-        forms: &["ıcı", "ici", "ucu", "ücü"],
+        forms: &["yıcı", "yici", "yucu", "yücü", "ıcı", "ici", "ucu", "ücü"],
         min_stem_syllables: 1,
     },
 ];
@@ -398,9 +418,24 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
 /// Returns `Some((candidate_stem, suffix_label))` for the longest matching
 /// suffix that satisfies harmony, or `None` if no suffix applies.
 pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
-    let mut best: Option<(String, &'static str, usize)> = None; // (stem, label, form_len)
+    strip_one_where(word, |_| true).map(|(stem, labels)| (stem, labels[0]))
+}
+
+/// Like [`strip_one`], but tries only suffixes whose label passes `allowed`.
+///
+/// Returns the stem and every label the removed form can carry, in table order
+/// (`-ler` is both `Plural` and `P3pl`; `-in` is `Poss2sg`, `Gen` and `Refl`).
+pub fn strip_one_where(
+    word: &str,
+    allowed: impl Fn(&str) -> bool,
+) -> Option<(String, Vec<&'static str>)> {
+    let mut best_len = 0;
+    let mut labels: Vec<&'static str> = vec![];
 
     for def in SUFFIX_TABLE {
+        if !allowed(def.label) {
+            continue;
+        }
         for &form in def.forms {
             if !word.ends_with(form) {
                 continue;
@@ -424,21 +459,33 @@ pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
             if let Some(sv) = suf_first_v {
                 let suf_features = vowel_features(sv);
                 if !crate::harmony::harmony_ok(stem_last_v, suf_features, def.harmony) {
-                    // Voicing-assimilated locative/ablative: te/ta/de/da
-                    // are handled via multiple allomorphs in the table already.
+                    continue;
+                }
+                if def.harmony != HarmonyReq::Any && !roundness_ok(stem_last_v, sv) {
                     continue;
                 }
             }
 
+            // The form must be the one Turkish uses after this stem ending.
+            if !form_fits_stem(def.label, form, candidate) {
+                continue;
+            }
+
             let form_len = form.len();
-            let is_better = best.as_ref().is_none_or(|(_, _, len)| form_len > *len);
-            if is_better {
-                best = Some((candidate.to_owned(), def.label, form_len));
+            if form_len > best_len {
+                best_len = form_len;
+                labels.clear();
+            }
+            if form_len == best_len && !labels.contains(&def.label) {
+                labels.push(def.label);
             }
         }
     }
 
-    best.map(|(stem, label, _)| (stem, label))
+    if labels.is_empty() {
+        return None;
+    }
+    Some((word[..word.len() - best_len].to_owned(), labels))
 }
 
 #[cfg(test)]
@@ -568,6 +615,17 @@ mod tests {
         let (stem, label) = strip_one("yazıcı").unwrap();
         assert_eq!(stem, "yaz");
         assert_eq!(label, "VerbAgent");
+    }
+
+    #[test]
+    fn strip_one_where_returns_every_label_of_the_form() {
+        let (stem, labels) = strip_one_where("evler", |_| true).unwrap();
+        assert_eq!(stem, "ev");
+        assert_eq!(labels, vec!["Plural", "P3pl"]);
+        // with the plural ruled out, -ler is still the 3rd person plural
+        let (_, labels) = strip_one_where("evler", |l| l != "Plural").unwrap();
+        assert_eq!(labels, vec!["P3pl"]);
+        assert!(strip_one_where("evler", |_| false).is_none());
     }
 
     #[test]

@@ -33,6 +33,25 @@ python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
   --stemmer target/release/oz --threshold 0.71
 ```
 
+## Search
+
+[`crates/oz-tantivy`](crates/oz-tantivy) plugs Öz into the Tantivy search engine. We tested it on
+the Turkish test split of WebFAQ: 10,000 questions and 144,846 answers from Turkish websites
+(CC BY 4.0). The search method is BM25, the standard keyword-search scoring. nDCG@10 shows how
+high the right answer appears in the first 10 results (1 is best). Recall@100 is the share of
+questions whose right answer is in the first 100.
+
+| Analyzer | nDCG@10 | Recall@100 |
+|---|---|---|
+| No stemming (Tantivy's default) | 0.475 | 0.820 |
+| Snowball Turkish | 0.535 | 0.880 |
+| Öz, default mode | 0.489 | 0.828 |
+| Öz, aggressive mode | 0.532 | 0.875 |
+
+Aggressive Öz and Snowball score about the same: aggressive Öz minus Snowball is −0.003 nDCG@10
+(95% interval −0.008 to +0.002). The default mode helps little, so use the aggressive mode for
+search. The crate's README has the method, the intervals and a second, small test set.
+
 ## Use it
 
 ```bash
@@ -64,6 +83,7 @@ assert_eq!(stemmer.stem("evler"), "ev");
 |---|---|
 | `crates/oz-core` | The rule engine: suffix table, vowel harmony, consonant changes |
 | `cli` | The `oz` command |
+| `crates/oz-tantivy` | Tantivy token filters (Turkish lowercasing, Öz stemming) and a search benchmark |
 | `crates/oz-dict` | Dictionary lookup; works, but has no word list and is not connected yet |
 | `crates/oz-ml`, `crates/oz-service`, `wasm` | Placeholders |
 | `data/suffix-tables` | The suffixes as TOML. The engine does not read these files yet; its table is in `crates/oz-core/src/suffix.rs` |

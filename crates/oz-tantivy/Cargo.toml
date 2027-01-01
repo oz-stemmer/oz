@@ -1,0 +1,19 @@
+[package]
+name        = "oz-tantivy"
+description = "Tantivy token filters for Turkish: Turkish lowercasing and Öz stemming"
+version.workspace    = true
+edition.workspace    = true
+authors.workspace    = true
+license.workspace    = true
+repository.workspace = true
+keywords             = ["turkish", "tantivy", "stemmer", "search", "tokenizer"]
+categories.workspace = true
+
+[dependencies]
+oz-core = { workspace = true }
+tantivy = { version = "0.27", default-features = false }
+
+[dev-dependencies]
+# Used only by the `bm25_eval` example, to compare with Snowball Turkish.
+rust-stemmers = "2.0"
+serde_json    = "1"

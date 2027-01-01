@@ -22,8 +22,10 @@ Test set: the 218 word and stem pairs in
   to give related words the same stem, which is enough for search.
 - **Most errors need a dictionary.** `trafik` becomes `trafi` and `ankara` becomes `ankar`, because
   their endings look like suffixes.
-- **Speed:** the command-line tool handles about 0.6 million words per second on an Apple M1
-  (one core, one million words, output included).
+- **Speed:** the command-line tool stems about 1.8 million words per second in default mode and
+  1.0 million with `--aggressive`, on one core of an Apple M1 (one million words of Turkish text,
+  output written to a file). `cargo bench -p oz-core` measures the library; see
+  [`crates/oz-core/benches/stem.rs`](crates/oz-core/benches/stem.rs).
 
 Reproduce:
 

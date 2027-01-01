@@ -47,8 +47,8 @@ export interface RemovedSuffix {
 export declare function stem(word: string, options?: StemOptions | undefined | null): string
 
 /**
- * Return the stems of many words in one call. This is faster than calling
- * `stem` once per word, because it crosses from JavaScript to Rust once.
+ * Return the stems of many words in one call, in the same order.
+ * `stemMany(words)` gives the same result as `words.map((w) => stem(w))`.
  */
 export declare function stemMany(words: Array<string>, options?: StemOptions | undefined | null): Array<string>
 

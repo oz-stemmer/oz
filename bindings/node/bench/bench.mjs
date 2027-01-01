@@ -4,15 +4,13 @@
 //   WORDS=200000 RUNS=3 npm run bench
 //
 // The words are the 218 words of data/test-corpus/ground-truth.tsv, repeated.
-// If the oz command is built (see __test__/helpers.mjs), it is timed on the
-// same words too, for comparison. Its time includes starting the process and
-// writing the output.
+// Both ways keep every stem in an array, as a real program would.
 
 import os from "node:os";
 import { performance } from "node:perf_hooks";
 
 import { stem, stemMany } from "../index.js";
-import { findCli, loadGroundTruth, runCli } from "../__test__/helpers.mjs";
+import { loadGroundTruth } from "../__test__/helpers.mjs";
 
 const N = Number(process.env.WORDS ?? 1_000_000);
 const RUNS = Number(process.env.RUNS ?? 5);
@@ -44,28 +42,21 @@ console.log(`Node ${process.version}, ${os.cpus()[0].model}, ${os.platform()}-${
 console.log(`load average at start: ${os.loadavg().map((x) => x.toFixed(1)).join(" ")}`);
 console.log();
 
-let sink = 0;
+let out;
 measure("stem() in a loop", () => {
-  for (let i = 0; i < N; i++) sink += stem(words[i]).length;
+  out = new Array(N);
+  for (let i = 0; i < N; i++) out[i] = stem(words[i]);
 });
 const aggressive = { aggressive: true };
 measure("stem() in a loop, aggressive", () => {
-  for (let i = 0; i < N; i++) sink += stem(words[i], aggressive).length;
+  out = new Array(N);
+  for (let i = 0; i < N; i++) out[i] = stem(words[i], aggressive);
 });
 measure("stemMany(), one call", () => {
-  sink += stemMany(words).length;
+  out = stemMany(words);
 });
 measure("stemMany(), one call, aggressive", () => {
-  sink += stemMany(words, aggressive).length;
+  out = stemMany(words, aggressive);
 });
 
-const cli = findCli();
-if (cli) {
-  measure("oz command, same words", () => {
-    sink += runCli(cli, words).length;
-  });
-} else {
-  console.log("oz command not built: skipped");
-}
-
-if (sink === 0) console.log("(unused)");
+if (out.length !== N) throw new Error("wrong number of stems");

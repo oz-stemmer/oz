@@ -56,8 +56,8 @@ pub fn stem(word: String, options: Option<StemOptions>) -> String {
     stemmer(options).stem(&word)
 }
 
-/// Return the stems of many words in one call. This is faster than calling
-/// `stem` once per word, because it crosses from JavaScript to Rust once.
+/// Return the stems of many words in one call, in the same order.
+/// `stemMany(words)` gives the same result as `words.map((w) => stem(w))`.
 #[napi]
 pub fn stem_many(words: Vec<String>, options: Option<StemOptions>) -> Vec<String> {
     let stemmer = stemmer(options);

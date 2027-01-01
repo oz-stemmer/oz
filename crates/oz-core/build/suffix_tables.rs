@@ -564,7 +564,7 @@ enabled = false
             (e.buffer.as_str(), e.min_stem_syllables, e.enabled),
             ("None", 1, false)
         );
-        assert_eq!(render(&[e.clone()]), render(&[]));
+        assert_eq!(render(std::slice::from_ref(e)), render(&[]));
     }
 
     #[test]

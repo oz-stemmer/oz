@@ -1,10 +1,11 @@
 # Turkish derivational suffixes (noun→noun, noun→adjective, etc.)
+# The format is described in README.md in this folder.
 
 [[suffix]]
-label   = "Ness"
+label   = "Dim"
 class   = "Derivational"
-surface = "lIk"
-forms   = ["lık", "lik", "luk", "lük"]
+surface = "CIk"
+forms   = ["cik", "cık", "cuk", "cük", "çik", "çık", "çuk", "çük"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
@@ -13,7 +14,7 @@ min_stem_syllables = 1
 label   = "With"
 class   = "Derivational"
 surface = "lI"
-forms   = ["lı", "li", "lu", "lü"]
+forms   = ["li", "lı", "lu", "lü"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
@@ -22,19 +23,22 @@ min_stem_syllables = 1
 label   = "Without"
 class   = "Derivational"
 surface = "sIz"
-forms   = ["sız", "siz", "suz", "süz"]
+forms   = ["siz", "sız", "suz", "süz"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
 
 [[suffix]]
-label   = "Dim"
+label   = "Ness"
 class   = "Derivational"
-surface = "CIk"
-forms   = ["cık", "cik", "cuk", "cük", "çık", "çik", "çuk", "çük"]
+surface = "lIk"
+forms   = ["lik", "lık", "luk", "lük"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# ── Written but not used yet ─────────────────────────────────────────────────
+# Turning these on changes the stems, so measure the test corpus first.
 
 [[suffix]]
 label   = "Agent"
@@ -44,6 +48,7 @@ forms   = ["cı", "ci", "cu", "cü", "çı", "çi", "çu", "çü"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+enabled = false
 
 [[suffix]]
 label   = "Adv"
@@ -53,3 +58,4 @@ forms   = ["ca", "ce"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+enabled = false

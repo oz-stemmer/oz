@@ -32,7 +32,7 @@ The fastest way to improve Öz is to add word→stem pairs to the ground-truth c
 
 ## Adding a Suffix
 
-1. Find the right file in `data/suffix-tables/` (or create a new one for a new suffix class).
+1. Find the right file in `crates/oz-core/suffix-tables/` (or create a new one for a new suffix class, and add its name to `crates/oz-core/suffix-tables/index.toml`). The full format is in `crates/oz-core/suffix-tables/README.md`.
 2. Add a TOML entry:
 
    ```toml

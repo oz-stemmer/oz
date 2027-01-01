@@ -30,4 +30,4 @@ thiserror = { workspace = true }
 proptest = { version = "1.12", default-features = false, features = ["std"] }
 
 [build-dependencies]
-# build.rs reads suffix-tables and emits FSM; no extra deps needed yet
+# build.rs turns suffix-tables/*.toml into SUFFIX_TABLE; it needs no dependencies

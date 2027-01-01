@@ -122,7 +122,7 @@ assert_eq!(stemmer.stem("evler"), "ev");
 | `cli` | The `oz` command |
 | `crates/oz-dict` | Dictionary lookup; works, but has no word list and is not connected yet |
 | `crates/oz-ml`, `crates/oz-service`, `wasm` | Placeholders |
-| `data/suffix-tables` | The suffixes as TOML. The engine does not read these files yet; its table is in `crates/oz-core/src/suffix.rs` |
+| `crates/oz-core/suffix-tables` | The suffixes as TOML, the only copy. The engine reads them when it is built; the README there explains the format |
 
 ## Next steps
 

@@ -31,6 +31,27 @@ pub struct SuffixDef {
     pub min_stem_syllables: usize,
 }
 
+/// Same result as `word.ends_with(form)`, but faster here: it compares bytes from the
+/// end, so for most forms it stops after one byte instead of calling `memcmp`.
+#[inline]
+fn ends_with(word: &str, form: &str) -> bool {
+    let (word, form) = (word.as_bytes(), form.as_bytes());
+    let mut pairs = word.iter().rev().zip(form.iter().rev());
+    word.len() >= form.len() && pairs.all(|(a, b)| a == b)
+}
+
+#[cfg(test)]
+#[test]
+fn ends_with_matches_std() {
+    let words = ["", "a", "ı", "lar", "evler", "ağacı", "evlerden"];
+    for word in words {
+        for form in ["", "r", "ı", "ler", "lar", "acı", "ğacı", "den", "evlerden"] {
+            let same = ends_with(word, form) == word.ends_with(form);
+            assert!(same, "{word:?} {form:?}");
+        }
+    }
+}
+
 /// Built-in suffix table, covering the most frequent Turkish inflectional suffixes.
 ///
 /// Ordering: longer / more specific first within each conceptual group.
@@ -398,11 +419,11 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
 /// Returns `Some((candidate_stem, suffix_label))` for the longest matching
 /// suffix that satisfies harmony, or `None` if no suffix applies.
 pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
-    let mut best: Option<(String, &'static str, usize)> = None; // (stem, label, form_len)
+    let mut best: Option<(usize, &'static str, usize)> = None; // (stem_end, label, form_len)
 
     for def in SUFFIX_TABLE {
         for &form in def.forms {
-            if !word.ends_with(form) {
+            if !ends_with(word, form) {
                 continue;
             }
 
@@ -433,12 +454,12 @@ pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
             let form_len = form.len();
             let is_better = best.as_ref().is_none_or(|(_, _, len)| form_len > *len);
             if is_better {
-                best = Some((candidate.to_owned(), def.label, form_len));
+                best = Some((stem_end, def.label, form_len));
             }
         }
     }
 
-    best.map(|(stem, label, _)| (stem, label))
+    best.map(|(stem_end, label, _)| (word[..stem_end].to_owned(), label))
 }
 
 #[cfg(test)]

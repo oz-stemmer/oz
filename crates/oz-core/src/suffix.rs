@@ -1,11 +1,11 @@
-use crate::harmony::{HarmonyReq, last_vowel, vowel_features, VowelKind};
+use crate::harmony::{last_vowel, vowel_features, HarmonyReq, VowelKind};
 
 /// Broad morphological class of a suffix.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SuffixClass {
     NounInflection,
     VerbInflection,
-    NominalVerb,   // copular / evidential suffixes
+    NominalVerb, // copular / evidential suffixes
     Derivational,
 }
 
@@ -21,12 +21,12 @@ pub enum Buffer {
 /// One entry in the suffix table — describes a single suffix allomorph group.
 #[derive(Debug, Clone)]
 pub struct SuffixDef {
-    pub label:   &'static str,
-    pub class:   SuffixClass,
+    pub label: &'static str,
+    pub class: SuffixClass,
     pub harmony: HarmonyReq,
-    pub buffer:  Buffer,
+    pub buffer: Buffer,
     /// All surface allomorphs, longest first.
-    pub forms:   &'static [&'static str],
+    pub forms: &'static [&'static str],
     /// Minimum syllable count the stem must have after stripping.
     pub min_stem_syllables: usize,
 }
@@ -46,7 +46,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ler", "lar"],
         min_stem_syllables: 1,
     },
-
     // ── Possessive (3sg) ──────────────────────────────────────────────────────
     SuffixDef {
         label: "Poss3sg",
@@ -56,7 +55,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["si", "sı", "su", "sü", "i", "ı", "u", "ü"],
         min_stem_syllables: 1,
     },
-
     // ── Possessive (1sg) ──────────────────────────────────────────────────────
     SuffixDef {
         label: "Poss1sg",
@@ -66,7 +64,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["im", "ım", "um", "üm"],
         min_stem_syllables: 1,
     },
-
     // ── Possessive (2sg) ──────────────────────────────────────────────────────
     SuffixDef {
         label: "Poss2sg",
@@ -76,7 +73,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["in", "ın", "un", "ün"],
         min_stem_syllables: 1,
     },
-
     // ── Accusative ────────────────────────────────────────────────────────────
     SuffixDef {
         label: "Acc",
@@ -86,7 +82,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["yi", "yı", "yu", "yü", "i", "ı", "u", "ü"],
         min_stem_syllables: 1,
     },
-
     // ── Dative ────────────────────────────────────────────────────────────────
     SuffixDef {
         label: "Dat",
@@ -96,7 +91,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ye", "ya", "e", "a"],
         min_stem_syllables: 1,
     },
-
     // ── Locative ──────────────────────────────────────────────────────────────
     SuffixDef {
         label: "Loc",
@@ -106,7 +100,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["de", "da", "te", "ta"],
         min_stem_syllables: 1,
     },
-
     // ── Ablative ──────────────────────────────────────────────────────────────
     SuffixDef {
         label: "Abl",
@@ -116,7 +109,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["den", "dan", "ten", "tan"],
         min_stem_syllables: 1,
     },
-
     // ── Genitive ──────────────────────────────────────────────────────────────
     SuffixDef {
         label: "Gen",
@@ -126,7 +118,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["nin", "nın", "nun", "nün", "in", "ın", "un", "ün"],
         min_stem_syllables: 1,
     },
-
     // ── Instrumental / Comitative ─────────────────────────────────────────────
     SuffixDef {
         label: "Ins",
@@ -136,7 +127,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["yle", "yla", "le", "la"],
         min_stem_syllables: 1,
     },
-
     // ── Nominal-verb copular (present) ────────────────────────────────────────
     SuffixDef {
         label: "NomVerb1sg",
@@ -162,7 +152,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["yiz", "yız", "yuz", "yüz", "iz", "ız", "uz", "üz"],
         min_stem_syllables: 1,
     },
-
     // ── Derivational: noun→noun diminutive ───────────────────────────────────
     SuffixDef {
         label: "Dim",
@@ -172,7 +161,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["cik", "cık", "cuk", "cük", "çik", "çık", "çuk", "çük"],
         min_stem_syllables: 1,
     },
-
     // ── Derivational: noun→adjective -li ─────────────────────────────────────
     SuffixDef {
         label: "With",
@@ -182,7 +170,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["li", "lı", "lu", "lü"],
         min_stem_syllables: 1,
     },
-
     // ── Derivational: noun→adjective -siz ────────────────────────────────────
     SuffixDef {
         label: "Without",
@@ -192,7 +179,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["siz", "sız", "suz", "süz"],
         min_stem_syllables: 1,
     },
-
     // ── Derivational: noun→noun -lik ─────────────────────────────────────────
     SuffixDef {
         label: "Ness",
@@ -202,7 +188,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["lik", "lık", "luk", "lük"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: progressive -iyor ──────────────────────────────────────────────
     SuffixDef {
         label: "Prog",
@@ -212,7 +197,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["iyor", "ıyor", "uyor", "üyor"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: definite past -dı ───────────────────────────────────────────────
     SuffixDef {
         label: "PastDef",
@@ -222,7 +206,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["di", "dı", "du", "dü", "ti", "tı", "tu", "tü"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: evidential past -miş ────────────────────────────────────────────
     SuffixDef {
         label: "PastEv",
@@ -232,7 +215,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["miş", "mış", "muş", "müş"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: aorist (positive) ───────────────────────────────────────────────
     SuffixDef {
         label: "AorPos",
@@ -242,7 +224,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["er", "ar", "ir", "ır", "ur", "ür"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: aorist negative -maz ────────────────────────────────────────────
     SuffixDef {
         label: "AorNeg",
@@ -252,7 +233,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["mez", "maz"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: future -acak ────────────────────────────────────────────────────
     SuffixDef {
         label: "Fut",
@@ -262,7 +242,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["acak", "ecek"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: conditional -sa ─────────────────────────────────────────────────
     SuffixDef {
         label: "Cond",
@@ -272,7 +251,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["sa", "se"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: necessitative -malı ────────────────────────────────────────────
     SuffixDef {
         label: "Nec",
@@ -282,7 +260,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["malı", "meli"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: infinitive -mek ────────────────────────────────────────────────
     SuffixDef {
         label: "Inf",
@@ -292,7 +269,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["mek", "mak"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: negation -me ───────────────────────────────────────────────────
     SuffixDef {
         label: "Neg",
@@ -302,7 +278,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["me", "ma"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: gerund -arak ────────────────────────────────────────────────────
     SuffixDef {
         label: "GerDiv",
@@ -312,7 +287,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["arak", "erek"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: gerund -ınca ────────────────────────────────────────────────────
     SuffixDef {
         label: "GerWhen",
@@ -322,7 +296,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ınca", "ince", "unca", "ünce"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: gerund -ırken ───────────────────────────────────────────────────
     SuffixDef {
         label: "GerWhile",
@@ -332,7 +305,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ırken", "irken", "urken", "ürken", "arken", "erken"],
         min_stem_syllables: 1,
     },
-
     // ── Verb person endings ───────────────────────────────────────────────────
     SuffixDef {
         label: "P1sg",
@@ -374,7 +346,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ler", "lar"],
         min_stem_syllables: 1,
     },
-
     // ── Verb derivational: causative -dır ────────────────────────────────────
     SuffixDef {
         label: "Caus",
@@ -384,7 +355,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür"],
         min_stem_syllables: 1,
     },
-
     // ── Verb derivational: passive -il ───────────────────────────────────────
     SuffixDef {
         label: "Pass",
@@ -394,7 +364,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ıl", "il", "ul", "ül"],
         min_stem_syllables: 1,
     },
-
     // ── Verb derivational: reflexive -in ─────────────────────────────────────
     SuffixDef {
         label: "Refl",
@@ -404,7 +373,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ın", "in", "un", "ün"],
         min_stem_syllables: 1,
     },
-
     // ── Verb derivational: reciprocal -iş ────────────────────────────────────
     SuffixDef {
         label: "Recip",
@@ -414,7 +382,6 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
         forms: &["ış", "iş", "uş", "üş"],
         min_stem_syllables: 1,
     },
-
     // ── Verb: agent noun -ıcı ─────────────────────────────────────────────────
     SuffixDef {
         label: "VerbAgent",

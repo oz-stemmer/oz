@@ -16,11 +16,7 @@ pub fn apply_final_mutation(stem: &str) -> String {
     let syllables = syllable_count(stem);
 
     // Find the byte offset of the last char so we can replace it.
-    let last_char_start = stem
-        .char_indices()
-        .last()
-        .map(|(i, _)| i)
-        .unwrap_or(0);
+    let last_char_start = stem.char_indices().last().map(|(i, _)| i).unwrap_or(0);
     let last_char = stem.chars().last().unwrap();
 
     let replacement: Option<&str> = match last_char {
@@ -34,7 +30,7 @@ pub fn apply_final_mutation(stem: &str) -> String {
 
     match replacement {
         Some(r) => format!("{}{}", &stem[..last_char_start], r),
-        None    => stem.to_owned(),
+        None => stem.to_owned(),
     }
 }
 
@@ -58,8 +54,8 @@ mod tests {
     #[test]
     fn basic_voicing() {
         assert_eq!(apply_final_mutation("kitap"), "kitab");
-        assert_eq!(apply_final_mutation("ağaç"),  "ağac");
-        assert_eq!(apply_final_mutation("kanat"),  "kanad");
+        assert_eq!(apply_final_mutation("ağaç"), "ağac");
+        assert_eq!(apply_final_mutation("kanat"), "kanad");
     }
 
     #[test]
@@ -72,12 +68,12 @@ mod tests {
     fn k_monosyllabic_unchanged() {
         // "tek", "ak", "ok" — single syllable: k stays
         assert_eq!(apply_final_mutation("tek"), "tek");
-        assert_eq!(apply_final_mutation("ok"),  "ok");
+        assert_eq!(apply_final_mutation("ok"), "ok");
     }
 
     #[test]
     fn no_mutation_for_other_consonants() {
-        assert_eq!(apply_final_mutation("ev"),   "ev");
-        assert_eq!(apply_final_mutation("araba"),"araba");
+        assert_eq!(apply_final_mutation("ev"), "ev");
+        assert_eq!(apply_final_mutation("araba"), "araba");
     }
 }

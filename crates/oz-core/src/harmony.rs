@@ -23,13 +23,16 @@ pub enum Roundness {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct VowelFeatures {
-    pub kind:      VowelKind,
+    pub kind: VowelKind,
     pub roundness: Roundness,
 }
 
 impl VowelFeatures {
     pub const fn none() -> Self {
-        Self { kind: VowelKind::None, roundness: Roundness::None }
+        Self {
+            kind: VowelKind::None,
+            roundness: Roundness::None,
+        }
     }
 }
 
@@ -37,15 +40,39 @@ impl VowelFeatures {
 /// Returns `VowelFeatures::none()` for consonants.
 pub const fn vowel_features(c: char) -> VowelFeatures {
     match c {
-        'a' | 'A' => VowelFeatures { kind: VowelKind::Back,  roundness: Roundness::Unrounded },
-        'e' | 'E' => VowelFeatures { kind: VowelKind::Front, roundness: Roundness::Unrounded },
-        'ı' | 'I' => VowelFeatures { kind: VowelKind::Back,  roundness: Roundness::Unrounded },
-        'i' | 'İ' => VowelFeatures { kind: VowelKind::Front, roundness: Roundness::Unrounded },
-        'o' | 'O' => VowelFeatures { kind: VowelKind::Back,  roundness: Roundness::Rounded   },
-        'ö' | 'Ö' => VowelFeatures { kind: VowelKind::Front, roundness: Roundness::Rounded   },
-        'u' | 'U' => VowelFeatures { kind: VowelKind::Back,  roundness: Roundness::Rounded   },
-        'ü' | 'Ü' => VowelFeatures { kind: VowelKind::Front, roundness: Roundness::Rounded   },
-        _ =>         VowelFeatures::none(),
+        'a' | 'A' => VowelFeatures {
+            kind: VowelKind::Back,
+            roundness: Roundness::Unrounded,
+        },
+        'e' | 'E' => VowelFeatures {
+            kind: VowelKind::Front,
+            roundness: Roundness::Unrounded,
+        },
+        'ı' | 'I' => VowelFeatures {
+            kind: VowelKind::Back,
+            roundness: Roundness::Unrounded,
+        },
+        'i' | 'İ' => VowelFeatures {
+            kind: VowelKind::Front,
+            roundness: Roundness::Unrounded,
+        },
+        'o' | 'O' => VowelFeatures {
+            kind: VowelKind::Back,
+            roundness: Roundness::Rounded,
+        },
+        'ö' | 'Ö' => VowelFeatures {
+            kind: VowelKind::Front,
+            roundness: Roundness::Rounded,
+        },
+        'u' | 'U' => VowelFeatures {
+            kind: VowelKind::Back,
+            roundness: Roundness::Rounded,
+        },
+        'ü' | 'Ü' => VowelFeatures {
+            kind: VowelKind::Front,
+            roundness: Roundness::Rounded,
+        },
+        _ => VowelFeatures::none(),
     }
 }
 
@@ -55,10 +82,17 @@ pub fn is_vowel(c: char) -> bool {
 
 /// Return the last vowel found in `s`, scanning right-to-left.
 pub fn last_vowel(s: &str) -> VowelFeatures {
-    s.chars().rev().find_map(|c| {
-        let f = vowel_features(c);
-        if f.kind != VowelKind::None { Some(f) } else { None }
-    }).unwrap_or_else(VowelFeatures::none)
+    s.chars()
+        .rev()
+        .find_map(|c| {
+            let f = vowel_features(c);
+            if f.kind != VowelKind::None {
+                Some(f)
+            } else {
+                None
+            }
+        })
+        .unwrap_or_else(VowelFeatures::none)
 }
 
 /// Count the number of vowels (== syllables) in `s`.
@@ -111,16 +145,16 @@ mod tests {
     #[test]
     fn syllable_count_basic() {
         assert_eq!(syllable_count("araba"), 3);
-        assert_eq!(syllable_count("ev"),    1);
+        assert_eq!(syllable_count("ev"), 1);
         assert_eq!(syllable_count("kitap"), 2);
     }
 
     #[test]
     fn harmony_check_simple() {
-        let back  = vowel_features('a');
+        let back = vowel_features('a');
         let front = vowel_features('e');
-        assert!( harmony_ok(back,  back,  HarmonyReq::MatchBackness));
-        assert!(!harmony_ok(back,  front, HarmonyReq::MatchBackness));
-        assert!( harmony_ok(front, front, HarmonyReq::MatchBackness));
+        assert!(harmony_ok(back, back, HarmonyReq::MatchBackness));
+        assert!(!harmony_ok(back, front, HarmonyReq::MatchBackness));
+        assert!(harmony_ok(front, front, HarmonyReq::MatchBackness));
     }
 }

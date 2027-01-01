@@ -5,9 +5,12 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
 
     let aggressive = args.iter().any(|a| a == "--aggressive");
-    let json       = args.iter().any(|a| a == "--json");
+    let json = args.iter().any(|a| a == "--json");
 
-    let config = StemmerConfig { aggressive, ..Default::default() };
+    let config = StemmerConfig {
+        aggressive,
+        ..Default::default()
+    };
     let stemmer = Stemmer::new(config);
 
     let stdin = io::stdin();
@@ -24,8 +27,8 @@ fn main() {
             println!(
                 r#"{{"input":"{input}","stem":"{stem}","confidence":{conf:.3}}}"#,
                 input = analysis.input,
-                stem  = analysis.stem,
-                conf  = analysis.confidence,
+                stem = analysis.stem,
+                conf = analysis.confidence,
             );
         } else {
             println!("{}", stemmer.stem(word));

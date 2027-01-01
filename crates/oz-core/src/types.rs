@@ -21,9 +21,9 @@ pub struct StemmerConfig {
 impl Default for StemmerConfig {
     fn default() -> Self {
         Self {
-            aggressive:      false,
-            max_word_len:    64,
-            ml_threshold:    0.6,
+            aggressive: false,
+            max_word_len: 64,
+            ml_threshold: 0.6,
             dict_validation: true,
         }
     }

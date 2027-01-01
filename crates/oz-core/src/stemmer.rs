@@ -39,12 +39,12 @@ impl Stemmer {
         // Fast-path: too long, or no vowels → return as-is.
         if word.len() > self.config.max_word_len || syllable_count(word) == 0 {
             return MorphAnalysis {
-                input:           word.to_owned(),
-                stem:            word.to_owned(),
-                suffixes:        vec![],
+                input: word.to_owned(),
+                stem: word.to_owned(),
+                suffixes: vec![],
                 vowel_harmony_ok: true,
-                dict_validated:  false,
-                confidence:      1.0,
+                dict_validated: false,
+                confidence: 1.0,
             };
         }
 
@@ -59,7 +59,7 @@ impl Stemmer {
                 Some((stem, label)) => {
                     stripped.push(Suffix {
                         surface: current[stem.len()..].to_owned(),
-                        label:   label.to_owned(),
+                        label: label.to_owned(),
                     });
                     current = stem;
                     if !self.config.aggressive {
@@ -82,11 +82,11 @@ impl Stemmer {
         let confidence = compute_confidence(&stem, &stripped);
 
         MorphAnalysis {
-            input:           normalized,
+            input: normalized,
             stem,
-            suffixes:        stripped,
+            suffixes: stripped,
             vowel_harmony_ok: true, // validated per-step in strip_one
-            dict_validated:  false, // will be set by oz-dict integration
+            dict_validated: false,  // will be set by oz-dict integration
             confidence,
         }
     }
@@ -109,11 +109,13 @@ impl Stemmer {
 /// Handles the common case of ASCII-uppercase and composed/decomposed forms.
 fn normalize(s: &str) -> String {
     // Lowercase mapping for Turkish (İ → i, I → ı).
-    s.chars().map(|c| match c {
-        'İ' => 'i',
-        'I' => 'ı',
-        other => other.to_lowercase().next().unwrap_or(other),
-    }).collect()
+    s.chars()
+        .map(|c| match c {
+            'İ' => 'i',
+            'I' => 'ı',
+            other => other.to_lowercase().next().unwrap_or(other),
+        })
+        .collect()
 }
 
 /// Heuristic confidence from structural signals.
@@ -139,7 +141,9 @@ fn compute_confidence(stem: &str, suffixes: &[Suffix]) -> f32 {
 mod tests {
     use super::*;
 
-    fn stemmer() -> Stemmer { Stemmer::default() }
+    fn stemmer() -> Stemmer {
+        Stemmer::default()
+    }
 
     #[test]
     fn stem_simple_plural() {

@@ -1,0 +1,54 @@
+{
+  "name": "oz-stemmer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turkish stemmer with a Rust core, as a native Node.js module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oz-stemmer/oz.git",
+    "directory": "bindings/node"
+  },
+  "homepage": "https://github.com/oz-stemmer/oz",
+  "bugs": {
+    "url": "https://github.com/oz-stemmer/oz/issues"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "turkish",
+    "stemmer",
+    "nlp",
+    "morphology",
+    "napi-rs"
+  ],
+  "engines": {
+    "node": ">= 22"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ],
+  "napi": {
+    "binaryName": "oz-stemmer",
+    "targets": [
+      "x86_64-unknown-linux-gnu",
+      "aarch64-unknown-linux-gnu",
+      "x86_64-apple-darwin",
+      "aarch64-apple-darwin",
+      "x86_64-pc-windows-msvc",
+      "aarch64-pc-windows-msvc"
+    ]
+  },
+  "scripts": {
+    "build": "napi build --platform --release",
+    "build:debug": "napi build --platform",
+    "test": "node --test __test__/stem.test.mjs __test__/cli.test.mjs __test__/require.test.cjs",
+    "test:types": "tsc -p __test__/tsconfig.json",
+    "bench": "node bench/bench.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/cli": "^3.13.0",
+    "typescript": "^6.0.3"
+  }
+}

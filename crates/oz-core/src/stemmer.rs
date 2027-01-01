@@ -280,13 +280,13 @@ fn restore_dropped_vowel(stem: &str) -> Option<String> {
 /// Handles the common case of ASCII-uppercase and composed/decomposed forms.
 fn normalize(s: &str) -> String {
     // Lowercase mapping for Turkish (İ → i, I → ı).
-    s.chars()
-        .map(|c| match c {
-            'İ' => 'i',
-            'I' => 'ı',
-            other => other.to_lowercase().next().unwrap_or(other),
-        })
-        .collect()
+    let mut out = String::with_capacity(s.len());
+    out.extend(s.chars().map(|c| match c {
+        'İ' => 'i',
+        'I' => 'ı',
+        other => other.to_lowercase().next().unwrap_or(other),
+    }));
+    out
 }
 
 /// Heuristic confidence from structural signals.

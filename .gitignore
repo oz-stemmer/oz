@@ -6,3 +6,9 @@ node_modules/
 __pycache__/
 *.pyc
 .env
+.venv/
+.pytest_cache/
+.mypy_cache/
+# maturin develop puts the compiled module inside the Python source folder
+bindings/python/python/oz_stemmer/*.so
+bindings/python/python/oz_stemmer/*.pyd

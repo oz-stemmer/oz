@@ -4,8 +4,8 @@
 harmony and restores the final consonant (`kitabı` gives `kitap`, not `kitab`).
 
 **Status: early.** The rule engine, a built-in list of about 33,000 Turkish roots, the
-command-line tool and the Python package work. The Node.js module builds from source (see below).
-There is no package on PyPI, npm or crates.io. The WASM binding is an open pull request.
+command-line tool, the Python package and the WebAssembly build work. The Node.js module builds from
+source (see below). There is no package on PyPI, npm or crates.io.
 
 ## How well it works
 
@@ -211,7 +211,9 @@ processors from run to run, so take these numbers as a rough guide.
 | `bindings/python` | The Python package `oz-stemmer` (import `oz_stemmer`) |
 | `crates/oz-dict` | The root word list, compiled into the binary; used by default |
 | `crates/oz-dict/data` | The word list as text, with its source (Zemberek-NLP, Apache 2.0), how to rebuild it and how to use another list |
-| `crates/oz-ml`, `crates/oz-service`, `wasm` | Placeholders |
+| `wasm` | The stemmer as WebAssembly, for web pages and Node.js; see [`wasm/README.md`](wasm/README.md) |
+| `docs/demo` | A one-page demo: type Turkish words and see their stems in the browser |
+| `crates/oz-ml`, `crates/oz-service` | Placeholders |
 | `crates/oz-core/suffix-tables` | The suffixes as TOML, the only copy. The engine reads them when it is built; the README there explains the format |
 
 ## Next steps

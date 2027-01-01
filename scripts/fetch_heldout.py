@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import sys
 import time
@@ -84,7 +85,7 @@ def download(tb: str, file: str, commit: str, sha: str, raw_dir: Path, offline: 
                 with urllib.request.urlopen(url, timeout=60) as resp:
                     data = resp.read()
                 break
-            except OSError as err:
+            except (OSError, http.client.HTTPException) as err:
                 if attempt == 2:
                     sys.exit(f"ERROR: could not download {url}: {err}")
                 time.sleep(5)

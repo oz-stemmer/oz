@@ -1,9 +1,10 @@
 # Held-out test set
 
-This set checks Öz on text that nobody looked at while writing the rules. It comes from the
-Universal Dependencies (UD) Turkish treebanks: sentences in which people wrote down the
-dictionary form (the *lemma*) of every word. The task is the same as in the project's own set:
-given one word, give its lemma.
+This set checks Öz on text that was not used to write the rules. It comes from the Universal
+Dependencies (UD) Turkish treebanks: sentences in which the dictionary form (the *lemma*) of
+every word was marked by hand, or converted from an older hand marking. The task is the same as
+in the project's own set: given one word, give its lemma. 153 of the 17,895 words (0.9%) also
+appear in the project's own set; the results file reports the score without them as well.
 
 The data is not stored in this repository. `scripts/fetch_heldout.py` downloads it and builds
 `heldout.tsv` here. `scripts/eval_heldout.py` scores the stemmers on it.
@@ -67,6 +68,19 @@ perfect stemmer would score below 100%, probably around 92 to 94%. This is a rou
 100 words, not a measured number: the real share of wrong lemmas could be anywhere from about 3%
 to 15%.
 
+## How the score is counted
+
+- **Matches the treebank lemma:** each unique word counts once.
+- **Running words:** each word counts as often as it occurs in the text, so common words such as
+  `ve`, `bir` and `bu` weigh much more.
+- **95% intervals:** forms of the same lemma are not independent (`ol` alone has 194 forms in the
+  set). The intervals therefore come from a bootstrap that resamples whole lemma groups (1,000
+  rounds, fixed seed). The results file also keeps the simpler Wilson interval, which treats
+  every word as independent and is narrower, often by half or more.
+- **Kinds of error:** the stem changed a word that was already a lemma; the stem is shorter than
+  the lemma (this includes removing a derived ending that the treebank keeps, such as `satıcı`
+  to `sat`); the stem is longer than the lemma; or other.
+
 ## The "search view" score
 
 A search engine does not need real words. It needs all forms of one word to share a stem, and
@@ -76,7 +90,8 @@ forms of different words to have different stems. For every pair of unique words
 - **recall** is the share of pairs that share a lemma and do get the same stem.
 
 Pairs grow with the square of the number of forms, so a few verbs with very many forms (`ol`,
-`et`, `yap`, `ver`) carry much of the weight: the 12 most frequent lemmas hold half of all pairs.
+`et`, `yap`, `ver`) carry much of the weight: the 12 lemmas with the most forms hold half of all
+pairs.
 The results file also gives the same two numbers averaged per word ("B-cubed"), which weights
 every word equally.
 

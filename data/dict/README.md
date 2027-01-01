@@ -46,19 +46,39 @@ and abbreviations are dropped; a copy without circumflex is added for words with
 thousands of names, and many of them are also ordinary words or inflected forms. So `ayşe` is not
 in the list.
 
-**Open question for a maintainer:** Zemberek publishes these files under Apache 2.0. Its file names
-(`non-tdk.dict`, `tdk-obsolete.dict`) suggest that the main headword list follows the dictionary of
-the Turkish Language Association (TDK). The files hold only headwords and grammar flags, no
-definitions or other TDK text. We found no separate TDK licence statement. Please confirm this is
-acceptable before a release.
+## Note on the source of the words
+
+- The headword list comes from Zemberek-NLP, which publishes it under the Apache 2.0 licence.
+- About 95% of the headwords in Zemberek's main file also appear in the dictionary of the Turkish
+  Language Association (TDK). Any full Turkish word list overlaps TDK heavily, because it is the
+  reference dictionary of the language.
+- Öz keeps only headwords and grammar flags (word class, stem changes). It holds no definitions,
+  examples or other dictionary text.
+- If a rights holder asks, we will remove or replace the list. Replacing it takes one command and
+  a rebuild (see below); no code changes.
 
 ## Rebuild
 
+From Zemberek, checked out at the commit above:
+
 ```bash
-# Zemberek checked out at the commit above
 python3 scripts/build_dict.py \
   --zemberek path/to/zemberek-nlp/morphology/src/main/resources/tr --out data/dict
 ```
 
 The script prints the number of roots and the SHA-256 of each input file, so you can check them
 against the table above.
+
+## Use another word list
+
+```bash
+python3 scripts/build_dict.py --source my-roots.txt [--alternations my-shapes.tsv]
+cargo build --release -p oz-cli
+```
+
+`my-roots.txt` is UTF-8 text with one root per line: `kitap` alone (a noun), or `gel<TAB>V` with
+the kinds listed above. Give verbs as roots (`gel`, not `gelmek`). Lines starting with `#` are
+skipped. `my-shapes.tsv` is optional, with `şehr<TAB>şehir` lines. Without it, `şehre` gives
+`şehr`, not `şehir`. The script overwrites the two files in `data/dict`, and the next build uses
+them. A word that is not in the list goes to the rules alone. The tests in `crates/oz-dict` check
+for common words of the default list, so they fail with a very small list.

@@ -4,7 +4,8 @@
 harmony and restores the final consonant (`kitabı` gives `kitap`, not `kitab`).
 
 **Status: early.** The rule engine and the command-line tool work. There is no dictionary yet, and
-no package on PyPI, npm or crates.io. The Python, Node.js and WASM bindings are open pull requests.
+no package on PyPI, npm or crates.io. The WebAssembly build works; the Python and Node.js
+bindings are open pull requests.
 
 ## How well it works
 
@@ -65,7 +66,9 @@ assert_eq!(stemmer.stem("evler"), "ev");
 | `crates/oz-core` | The rule engine: suffix table, vowel harmony, consonant changes |
 | `cli` | The `oz` command |
 | `crates/oz-dict` | Dictionary lookup; works, but has no word list and is not connected yet |
-| `crates/oz-ml`, `crates/oz-service`, `wasm` | Placeholders |
+| `wasm` | The stemmer as WebAssembly, for web pages and Node.js; see [`wasm/README.md`](wasm/README.md) |
+| `docs/demo` | A one-page demo: type Turkish words and see their stems in the browser |
+| `crates/oz-ml`, `crates/oz-service` | Placeholders |
 | `data/suffix-tables` | The suffixes as TOML. The engine does not read these files yet; its table is in `crates/oz-core/src/suffix.rs` |
 
 ## Next steps

@@ -1,0 +1,78 @@
+name: WebAssembly
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  WASM_PACK_VERSION: "0.15.2"
+  PLAYWRIGHT_VERSION: "1.66.1"
+  # Fail if the .wasm file grows past this many bytes (measured: 37063 on 2027-01-01).
+  MAX_WASM_BYTES: "50000"
+
+jobs:
+  wasm:
+    name: Build and test the WebAssembly package
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install wasm-pack
+        run: |
+          name="wasm-pack-v${WASM_PACK_VERSION}-x86_64-unknown-linux-musl"
+          curl -sSfL "https://github.com/wasm-bindgen/wasm-pack/releases/download/v${WASM_PACK_VERSION}/${name}.tar.gz" \
+            | tar xz --strip-components=1 -C "$HOME/.cargo/bin" "${name}/wasm-pack"
+          wasm-pack --version
+
+      - name: Write the oz command's stems for the test corpus
+        run: |
+          cargo build --release -p oz-cli
+          python3 scripts/cli_answers.py --stemmer target/release/oz --out target/cli-answers.tsv
+          echo "OZ_CLI_ANSWERS=$PWD/target/cli-answers.tsv" >> "$GITHUB_ENV"
+
+      - name: Clippy for the WebAssembly target (deny warnings)
+        run: cargo clippy -p oz-wasm --target wasm32-unknown-unknown --all-targets -- -D warnings
+
+      - name: Rust tests inside WebAssembly, in Node.js
+        run: wasm-pack test --node wasm
+
+      - name: Build the package for web pages
+        run: wasm-pack build wasm --target web --profile wasm-release
+
+      - name: Check the built package from JavaScript
+        run: node wasm/tests/node_parity.mjs wasm/pkg target/cli-answers.tsv
+
+      - name: Size of the .wasm file
+        run: |
+          raw=$(stat -c %s wasm/pkg/oz_wasm_bg.wasm)
+          gz=$(gzip -9 < wasm/pkg/oz_wasm_bg.wasm | wc -c)
+          echo "oz_wasm_bg.wasm: ${raw} bytes, ${gz} bytes after gzip -9 (limit ${MAX_WASM_BYTES})" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$raw" -gt "$MAX_WASM_BYTES" ]; then
+            echo "::error::oz_wasm_bg.wasm is ${raw} bytes, above the limit of ${MAX_WASM_BYTES}"
+            exit 1
+          fi
+
+      - name: Build the demo page from this commit
+        run: python3 scripts/build_demo.py --out target/demo/index.html
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the demo page in Chrome
+        run: |
+          python -m pip install --quiet "playwright==${PLAYWRIGHT_VERSION}"
+          python scripts/test_demo.py --page target/demo/index.html \
+            --answers target/cli-answers.tsv --channel chrome

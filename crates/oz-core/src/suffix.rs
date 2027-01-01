@@ -1,4 +1,5 @@
-use crate::harmony::{last_vowel, vowel_features, HarmonyReq};
+use crate::allomorph::form_fits_stem;
+use crate::harmony::{last_vowel, roundness_ok, vowel_features, HarmonyReq};
 
 /// Broad morphological class of a suffix.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -55,6 +56,9 @@ pub struct Strip<'a> {
 
 /// Every suffix that can be removed from the end of `word`, in table order: each form that ends
 /// the word, leaves a non-empty stem with enough syllables and satisfies vowel harmony.
+///
+/// The dictionary search (`lexicon.rs`) uses these and checks each stem against the root list.
+/// The rules alone ([`strip_one_where`]) also require `follows_suffix_rules`.
 pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
     SUFFIX_TABLE.iter().flat_map(move |def| {
         def.forms
@@ -93,18 +97,66 @@ fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Stri
     })
 }
 
+/// The checks the rule engine adds to [`strips`] when no known root guides the split: rounding
+/// harmony for high suffix vowels, and the form Turkish uses after this stem ending (see
+/// `allomorph.rs`).
+fn follows_suffix_rules(def: &SuffixDef, strip: &Strip) -> bool {
+    if let Some(sv) = strip.form.chars().find(|&c| crate::harmony::is_vowel(c)) {
+        if def.harmony != HarmonyReq::Any && !roundness_ok(last_vowel(strip.stem), sv) {
+            return false;
+        }
+    }
+    // The form must be the one Turkish uses after this stem ending.
+    form_fits_stem(def.label, strip.form, strip.stem)
+}
+
 /// Try to strip one suffix layer from `word`.
 ///
 /// Returns `Some((candidate_stem, suffix_label))` for the longest matching
-/// suffix that satisfies harmony, or `None` if no suffix applies.
+/// suffix that satisfies harmony and the suffix rules in `allomorph.rs`, or `None`
+/// if no suffix applies.
 pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
-    let mut best: Option<Strip> = None;
-    for s in strips(word) {
-        if best.is_none_or(|b| s.form.len() > b.form.len()) {
-            best = Some(s);
+    strip_one_where(word, |_| true).map(|(stem, labels)| (stem, labels[0]))
+}
+
+/// Like [`strip_one`], but tries only suffixes whose label passes `allowed`.
+///
+/// Returns the stem and every label the removed form can carry, in table order
+/// (`-ler` is both `Plural` and `P3pl`; `-in` is `Poss2sg`, `Gen` and `Refl`).
+pub fn strip_one_where(
+    word: &str,
+    allowed: impl Fn(&str) -> bool,
+) -> Option<(String, Vec<&'static str>)> {
+    let mut best_len = 0;
+    let mut labels: Vec<&'static str> = vec![];
+
+    for def in SUFFIX_TABLE {
+        if !allowed(def.label) {
+            continue;
+        }
+        for &form in def.forms {
+            let Some(strip) = accept(word, def, form) else {
+                continue;
+            };
+            if !follows_suffix_rules(def, &strip) {
+                continue;
+            }
+
+            let form_len = form.len();
+            if form_len > best_len {
+                best_len = form_len;
+                labels.clear();
+            }
+            if form_len == best_len && !labels.contains(&def.label) {
+                labels.push(def.label);
+            }
         }
     }
-    best.map(|s| (s.stem.to_owned(), s.label))
+
+    if labels.is_empty() {
+        return None;
+    }
+    Some((word[..word.len() - best_len].to_owned(), labels))
 }
 
 #[cfg(test)]
@@ -234,6 +286,17 @@ mod tests {
         let (stem, label) = strip_one("yazıcı").unwrap();
         assert_eq!(stem, "yaz");
         assert_eq!(label, "VerbAgent");
+    }
+
+    #[test]
+    fn strip_one_where_returns_every_label_of_the_form() {
+        let (stem, labels) = strip_one_where("evler", |_| true).unwrap();
+        assert_eq!(stem, "ev");
+        assert_eq!(labels, vec!["Plural", "P3pl"]);
+        // with the plural ruled out, -ler is still the 3rd person plural
+        let (_, labels) = strip_one_where("evler", |l| l != "Plural").unwrap();
+        assert_eq!(labels, vec!["P3pl"]);
+        assert!(strip_one_where("evler", |_| false).is_none());
     }
 
     #[test]

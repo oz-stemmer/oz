@@ -1,0 +1,139 @@
+//! Which surface form of a suffix may follow which stem ending.
+//!
+//! Turkish picks one form of a suffix from the sound at the end of the stem: `ev+e` but
+//! `araba+y+a`, `kitap+ta` but `ev+de`, `gel+di+m` but `ev+im`. The suffix table lists
+//! every form, so without these checks the stemmer could take a split that Turkish never
+//! writes, only because its form is longer (`okula` read as `oku+la` instead of `okul+a`).
+
+use crate::harmony::{is_vowel, last_vowel, roundness_ok, syllable_count, vowel_features};
+
+/// The voiceless consonants of Turkish: ç f h k p s ş t.
+pub fn is_voiceless(c: char) -> bool {
+    matches!(c, 'ç' | 'f' | 'h' | 'k' | 'p' | 's' | 'ş' | 't')
+}
+
+/// The past tense `-DI` and the conditional `-sA`, the only suffixes that the short person
+/// endings `-m`, `-n` and `-k` follow (`geldim`, `gelsen`, `geldik`).
+const PAST_OR_CONDITIONAL: &[&str] = &["di", "dı", "du", "dü", "ti", "tı", "tu", "tü", "se", "sa"];
+
+/// May the suffix form `form` (from the table entry `label`) follow the stem `stem`?
+pub fn form_fits_stem(label: &str, form: &str, stem: &str) -> bool {
+    let (Some(first), Some(last)) = (form.chars().next(), stem.chars().last()) else {
+        return false;
+    };
+    let stem_ends_in_vowel = is_vowel(last);
+
+    // 1. A suffix that starts with a vowel almost never follows a vowel. Turkish adds a
+    //    buffer letter (araba+y+ı, araba+s+ı, araba+n+ın) or drops the suffix vowel
+    //    (araba+m). A few Arabic loans are exceptions (cami+i, sanayi+i).
+    if is_vowel(first) && stem_ends_in_vowel {
+        return false;
+    }
+
+    // 2. A buffer letter comes only after a vowel: y in -(y)I, -(y)A, -(y)lA, -(y)Im,
+    //    -(y)AcAk; s in the 3rd person possessive -(s)I; n in the genitive -(n)In.
+    let buffered =
+        first == 'y' || (first == 's' && label == "Poss3sg") || (first == 'n' && label == "Gen");
+    if buffered && !stem_ends_in_vowel {
+        return false;
+    }
+
+    // 3. The instrumental without its buffer, -lA, follows consonants only
+    //    (kalem+le, but araba+y+la).
+    if label == "Ins" && first == 'l' && stem_ends_in_vowel {
+        return false;
+    }
+
+    // 4. A suffix that starts with d/t or c/ç agrees in voicing with the stem's last sound:
+    //    t and ç after a voiceless consonant (kitap+ta, kitap+çık), d and c elsewhere
+    //    (ev+de, araba+da, ev+cik).
+    match first {
+        't' | 'ç' if !is_voiceless(last) => return false,
+        'd' | 'c' if is_voiceless(last) => return false,
+        _ => {}
+    }
+
+    // The 1st and 2nd person plural possessives lose their first vowel after a vowel:
+    // ev+imiz but oda+mız, ev+iniz but oda+nız.
+    if matches!(label, "Poss1pl" | "Poss2pl") && matches!(first, 'm' | 'n') && !stem_ends_in_vowel {
+        return false;
+    }
+
+    // 5. The short person endings -m, -n, -k follow only the past -DI or the conditional -sA,
+    //    and that -DI or -sA must itself fit the stem before it by harmony and voicing
+    //    (geldi+k, gelse+m; but insan is not insa+n, pratik is not prati+k).
+    if matches!(label, "P1sg" | "P2sg" | "P1pl") && form.chars().count() == 1 {
+        return PAST_OR_CONDITIONAL.iter().any(|s| {
+            stem.strip_suffix(s).is_some_and(|rest| {
+                let inner = if s.starts_with('s') {
+                    "Cond"
+                } else {
+                    "PastDef"
+                };
+                let vowel = s.chars().last().unwrap_or('i');
+                let before = last_vowel(rest);
+                syllable_count(rest) >= 1
+                    && before.kind == vowel_features(vowel).kind
+                    && roundness_ok(before, vowel)
+                    && form_fits_stem(inner, s, rest)
+            })
+        });
+    }
+
+    true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn vowel_initial_suffix_needs_a_consonant_before_it() {
+        assert!(form_fits_stem("Dat", "a", "okul")); // okul+a
+        assert!(!form_fits_stem("Dat", "a", "oda")); // oda+y+a, never oda+a
+        assert!(!form_fits_stem("Acc", "ı", "araba")); // araba+y+ı, never araba+ı
+        assert!(!form_fits_stem("Gen", "in", "kedi")); // kedi+n+in, never kedi+in
+    }
+
+    #[test]
+    fn buffer_letter_needs_a_vowel_before_it() {
+        assert!(form_fits_stem("Dat", "ya", "araba")); // araba+y+a
+        assert!(!form_fits_stem("Poss3sg", "si", "der")); // ders+i, not der+si
+        assert!(!form_fits_stem("Gen", "nin", "zemin")); // consonant before n: no
+        assert!(form_fits_stem("Gen", "nın", "araba")); // araba+n+ın
+        assert!(form_fits_stem("Fut", "yacak", "oku")); // oku+y+acak
+        assert!(!form_fits_stem("Fut", "yacak", "kal")); // kal+acak
+    }
+
+    #[test]
+    fn instrumental_without_buffer_needs_a_consonant() {
+        assert!(form_fits_stem("Ins", "le", "kalem")); // kalem+le
+        assert!(!form_fits_stem("Ins", "la", "oku")); // okul+a, not oku+la
+        assert!(!form_fits_stem("Ins", "le", "gö")); // göl+e, not gö+le
+    }
+
+    #[test]
+    fn d_t_and_c_ç_agree_in_voicing() {
+        assert!(form_fits_stem("Loc", "ta", "kitap"));
+        assert!(!form_fits_stem("Loc", "da", "kitap"));
+        assert!(form_fits_stem("Loc", "de", "ev"));
+        assert!(!form_fits_stem("PastDef", "ti", "ken")); // kent+i, not ken+ti
+        assert!(!form_fits_stem("Loc", "ta", "oda")); // oda+da, never oda+ta
+        assert!(form_fits_stem("Dim", "çık", "kitap"));
+        assert!(!form_fits_stem("Dim", "cık", "kitap"));
+    }
+
+    #[test]
+    fn short_person_endings_follow_past_or_conditional_only() {
+        assert!(form_fits_stem("P1pl", "k", "geldi")); // geldi+k
+        assert!(form_fits_stem("P1sg", "m", "gelse")); // gelse+m
+        assert!(!form_fits_stem("P1pl", "k", "bebe")); // bebek is one word
+        assert!(!form_fits_stem("P1sg", "m", "kale")); // kalem is one word
+        assert!(!form_fits_stem("P2sg", "n", "zama")); // zaman is one word
+        assert!(form_fits_stem("P1sg", "yım", "hasta")); // the long forms are not limited
+                                                         // the -DI or -sA before the ending must itself be well formed
+        assert!(!form_fits_stem("P2sg", "n", "insa")); // in+sa breaks harmony
+        assert!(!form_fits_stem("P1pl", "k", "prati")); // no t after a vowel: pratik
+        assert!(form_fits_stem("P1pl", "k", "yaptı")); // yap+tı+k
+    }
+}

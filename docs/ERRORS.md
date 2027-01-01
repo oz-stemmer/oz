@@ -1,0 +1,197 @@
+# Errors on the project test set
+
+This page sorts every wrong stem that `main` (commit `35b039b`) gives on the 218 word and stem
+pairs in `data/test-corpus/ground-truth.tsv`, in both modes. It says which errors come from a
+rule bug, which are fixed on this branch, and which need a dictionary.
+
+## Summary
+
+| | Default mode | Aggressive mode |
+|---|---|---|
+| `main` | 155 of 218 (71.1%) | 119 of 218 (54.6%) |
+| This branch | 183 of 218 (83.9%) | 184 of 218 (84.4%) |
+
+The rules were written with this set in view, so these numbers flatter the stemmer. The same
+fixes were also measured on a held-out set built from Universal Dependencies treebanks (see
+[Held-out check](#held-out-check)).
+
+## Kinds of error
+
+Each error is counted once, under its cause. "Fixed" means the stem is right on this branch.
+
+| Kind of error | Default: errors | Default: fixed | Aggressive: errors | Aggressive: fixed | Examples (word: stem on `main`, right stem) |
+|---|---|---|---|---|---|
+| Wrong suffix order or precedence | 8 | 8 | 48 | 46 | `trafik`: `trafi`, should stay `trafik` (the 1st person plural `-k` was removed, but `-k` only follows the past `-DI` or the conditional `-sA`). Aggressive `arabalar`: `arap`, should be `araba` (a case ending `-a` was removed from before the plural) |
+| Consonant change (k/ğ, k/g) | 7 | 7 | 7 | 7 | `dağa`: `dak`, should be `dağ` (ğ was turned back into k in a one-syllable word). `rengi`: `reng`, should be `renk` |
+| Buffer letters (y, s, n) and suffix forms after vowels | 6 | 6 | 6 | 6 | `okula`: `oku`, should be `okul` (read as `oku+la`, but the instrumental `-la` never follows a vowel). `okuyacak`: `okuy`, should be `oku` (the table had no `-yacak`) |
+| Vowel harmony check | 1 | 1 | 1 | 1 | `istanbul`: `istanp`, should stay `istanbul` (`-ul` after `a`: a high suffix vowel must also match the roundness of the stem vowel) |
+| Verb forms before `-Iyor` | 2 | 2 | 3 | 2 | `söylüyor`: `söyl`, should be `söyle` (the last vowel of `söyle` drops before `-iyor`). Still wrong: aggressive `istiyorum` gives `ist`, should be `iste` |
+| Dropped vowel not put back | 3 | 3 | 3 | 3 | `şehre`: `şehr`, should be `şehir` |
+| Suffix missing from the table | 11 | 2 | 9 | 0 | `evimiz`: `evim`, should be `ev` (no `-ImIz`; fixed). Still wrong: `demirci`: `demirç` (no `-CI`), `insanca`: `insanç` (no `-CA`), `birinci`: `birinç` (no ordinal `-IncI`) |
+| Default mode removes only one suffix (by design) | 8 | 0 | 0 | 0 | `gidiyorum`: `gidiyor`, should be `git`; `evleri`: `evler`, should be `ev` |
+| Needs a dictionary: two valid splits | 8 | 0 | 13 | 0 | `köye`: `kö` (`köy+e` and `kö+ye` are both well formed). `kanadı`: `kana` (`kanat+ı` or `kana+dı`). `okulu`: `oku` (`okul+u` or `oku+lu`). Aggressive `masalar`: `ma` (`ma+sa+lar` would be a verb) |
+| Loanword, proper noun or compound that ends like a suffix | 8 | 0 | 8 | 0 | `kanepe`: `kanep`, `ankara`: `ankar`, `ayakkabı`: `ayakkap`, `gecekondu`: `gecekon` |
+| Questionable gold label | 1 | 0 | 1 | 0 | `okut`: the gold stem is `oku`, but `okut` is a verb of its own in dictionaries (see [Gold labels to check](#gold-labels-to-check)) |
+| **Total** | **63** | **29** | **99** | **65** | |
+
+One pair that `main` got right is now wrong in default mode: `arabam` gives `arabam`, not
+`araba`. On `main` it came out right by accident: the stemmer took the final `-m` for the
+1st person verb ending. That ending only follows `-DI` or `-sA` (rule 1 below), so it no longer
+applies here. The proper fix is the 1st person possessive `-m` after a vowel (`araba+m`). It was
+tried and dropped, because it cost accuracy on both test sets: words like `kalem`, `adam` and
+`akşam` lost their `m`.
+
+So default mode goes from 155 to 155 + 29 - 1 = 183 correct, and aggressive mode from 119 to
+119 + 65 = 184.
+
+## What this branch changes
+
+Each rule comes from Turkish grammar. Each has unit tests with words that are **not** in the
+218-pair set; the words are listed here.
+
+| # | Rule | Where | Test words outside the 218-pair set |
+|---|---|---|---|
+| 1 | The short person endings `-m`, `-n`, `-k` follow only the past `-DI` or the conditional `-sA` (`geldim`, `gelsen`, `geldik`), and that `-DI` or `-sA` must itself fit the stem before it by harmony and voicing | `allomorph.rs` | `bebek`, `erkek`, `kalem`, `akşam`, `insan`, `pratik`, `kritik` stay whole; `geldik`, `gelsem` give `gel` |
+| 2 | A suffix that starts with a vowel almost never follows a vowel: Turkish adds a buffer letter instead. A few Arabic loans are exceptions (`cami+i`) | `allomorph.rs` | `şiir`, `fiil` stay whole |
+| 3 | The buffer letters y, s, n come only after a vowel (`araba+y+a`, `araba+s+ı`, `araba+n+ın`) | `allomorph.rs` | `dersi` gives `ders`, `kursu` gives `kurs` |
+| 4 | The instrumental `-lA` without its `y` follows consonants only (`kalem+le`, `araba+y+la`) | `allomorph.rs` | `yola`, `dile`, `bala` give `yol`, `dil`, `bal` |
+| 5 | A suffix that starts with d/t or c/ç agrees in voicing with the last sound of the stem (`kitap+ta`, `ev+de`) | `allomorph.rs` | `hayatı`, `devleti`, `millete` give `hayat`, `devlet`, `millet` |
+| 6 | Rounding harmony: a high suffix vowel (ı i u ü) matches the stem vowel in roundness as well as backness | `harmony.rs` | `kabul`, `sabun` stay whole; `gözü`, `topu`, `kızı` give `göz`, `top`, `kız` |
+| 7 | A one-syllable stem keeps its ğ, because k becomes ğ in longer words. The two common exceptions, `çok` and `gök`, are handled by name | `mutation.rs` | `bağlar`, `çağda`, `yağı`, `sağa` give `bağ`, `çağ`, `yağ`, `sağ`; `çoğu`, `göğe` give `çok`, `gök`; `bıçağı`, `yaprağa` still give `bıçak`, `yaprak` |
+| 8 | After n, k becomes g, not ğ, so a stem ending in `eng` goes back to `enk`. Loanwords keep a final ng | `mutation.rs` | `dengi`, `ahengi` give `denk`, `ahenk`; `mitinge`, `holdingi` give `miting`, `holding` |
+| 9 | Verbs that end in a vowel take a buffer y: `-yAcAk`, `-yArAk`, `-yIncA`, `-yIcI` added to the table | `suffix.rs` | `başlayacak`, `yürüyecek`, `okuyarak`, `bekleyince`, `dinleyici` give `başla`, `yürü`, `oku`, `bekle`, `dinle` |
+| 10 | Before `-Iyor`, a verb loses a final a or e. The rule restores it only for a consonant followed by l, that is the verbs made with `-lA` (`başla` → `başlıyor`). The negative `-mA` shrinks to `-m` there (`gelmiyor`); aggressive mode removes it, unless the verb root itself ends in m | `stemmer.rs` | `başlıyor`, `dinliyor`, `ağlıyor`, `hazırlıyor` give `başla`, `dinle`, `ağla`, `hazırla`; aggressive `gelmiyor`, `anlamıyor`, `beklemiyor` give `gel`, `anla`, `bekle`, and `gömüyor`, `emiyor`, `demiyor` give `göm`, `em`, `de` |
+| 11 | Some nouns drop their last vowel before a case or possessive ending that starts with a vowel (`şehir` → `şehri`). A native word cannot end in a consonant followed by a more sonorous r, l, n or m, so the vowel goes back between them | `stemmer.rs` | `fikri`, `ismi`, `nehre`, `metni`, `ömrü` give `fikir`, `isim`, `nehir`, `metin`, `ömür`; `filmi`, `turizmi` still give `film`, `turizm` |
+| 12 | The 1st and 2nd person plural possessives `-ImIz`, `-InIz` added to the table | `suffix.rs` | `hepimiz`, `ülkemiz`, `evleriniz` give `hep`, `ülke`, `evler` |
+| 13 | Aggressive mode keeps Turkish suffix order: no case ending before the plural, no case or possessive ending on a bare verb, no person ending inside a word. `-dI`, `-mIş`, `-sA` right after a vowel are verb endings, because the copula would be `-ydI`; the copula `-DIr` takes no y and is not affected | `order.rs` | aggressive `odalar`, `kasaya`, `duvarda`, `aradı`, `yakıyor`, `gelmektedir` give `oda`, `kasa`, `duvar`, `ara`, `yak`, `gel` |
+
+Rules 1 to 5 live in one function, `allomorph::form_fits_stem`, which `suffix::strip_one_where`
+calls for every candidate split. The check that `-mIz` and `-nIz` (rule 12) follow only vowels is
+in the same function.
+
+The suffix table in `crates/oz-core/src/suffix.rs` changed in two places (rules 9 and 12).
+The TOML files in `data/suffix-tables/` are not read by the engine yet and were not changed.
+
+### Known misses of these rules
+
+- Rule 11 also fires on nouns that end in a vowel after such a pair, because their last vowel
+  looks like the dative: `metre`, `hücre`, `şifre`, `tekne` give `metir`, `hücür`, `şifir`,
+  `tekin` (on `main`: `metr`, `hücr`, `şifr`, `tekn`, also wrong). Skipping the rule after a bare
+  `-a` or `-e` was tried and lowered both test sets.
+- Rule 11 never reaches `aklı`, `oğlu`, `gönlü`: the longer `-lI` ("with") wins (`ak+lı`).
+- Rule 13 blocks a case ending before `-lAr`, which is right for the plural but not for the 3rd
+  person `-lAr`: aggressive `okuldalar` gives `okulda`, `evdeler` gives `evde`.
+- Words that are nouns of their own but look like verb forms (`gelir`, `yazar`, `çıkmaz`) still
+  need a dictionary: aggressive `yazarlar` gives `yaz`.
+
+## Held-out check
+
+The held-out set has 17,895 unique words (55,739 running words) from the test splits of eight
+Universal Dependencies 2.19 Turkish treebanks. It is scored with `scripts/eval_heldout.py` from
+pull request #10: a stem is right if it equals the word's lemma in the treebank.
+
+- "Running words" counts every time a word appears in the text, not each different word once.
+- The 95% intervals come from that scorer: a bootstrap that resamples whole lemma groups (1,000
+  rounds), because the forms of one lemma are not independent. They are wider than a simple
+  binomial interval.
+- 153 of the words also appear in the 218-pair set; the last column leaves them out.
+
+| | Unique words right | 95% interval | Running words right | Unique words right, without the 153 |
+|---|---|---|---|---|
+| `main`, default | 6,068 (33.9%) | 32.6% to 35.3% | 45.4% | 5,959 of 17,742 (33.6%) |
+| This branch, default | 7,007 (39.2%) | 37.7% to 40.8% | 55.4% | 6,881 of 17,742 (38.8%) |
+| `main`, aggressive | 6,091 (34.0%) | 32.1% to 36.4% | 43.2% | 6,011 of 17,742 (33.9%) |
+| This branch, aggressive | 10,388 (58.0%) | 56.8% to 59.3% | 65.5% | 10,260 of 17,742 (57.8%) |
+
+For comparison, the same scorer gives 22.6% (running words 49.6%) if every word is left
+unchanged. Pull request #10 reports 50.7% (running words 60.2%) for the Snowball Turkish stemmer
+on the same set.
+
+The scorer also has a "search view": how often two forms of the same lemma get the same stem
+(recall) and how often two words with the same stem share a lemma (precision). In aggressive mode
+precision rose from 34.2% to 66.4% and recall fell from 48.8% to 33.8%. Aggressive mode now
+joins fewer unrelated words, but also fewer related ones. Default mode: precision 68.1% to 72.9%,
+recall 5.7% to 6.5%.
+
+### Each rule on its own
+
+The held-out set was used only to keep or drop a rule, never to find one. Each kept rule was
+switched off alone, with all others on; the table shows how much it adds. No kept rule lowers
+the held-out score. The last two rows are rules that did lower it and were dropped; they were
+measured by switching them on.
+
+| # | Rule | 218 set, default | 218 set, aggressive | Held-out without the 153, default | Held-out without the 153, aggressive |
+|---|---|---|---|---|---|
+| 1 | Short person endings | +8 | +9 | +3.33 points | +2.28 points |
+| 13 | Suffix order (aggressive only) | 0 | +31 | 0 | +10.54 points |
+| 5 | Voicing of d/t and c/ç | 0 | 0 | +0.59 points | +1.18 points |
+| 12 | Plural possessives | +2 | 0 | +0.38 points | +1.10 points |
+| 6 | Rounding harmony | +1 | +1 | +0.26 points | +0.46 points |
+| 9 | Buffer y on verbs | +3 | +3 | +0.20 points | +0.46 points |
+| 10 | `-lA` verbs before `-Iyor` | +2 | +2 | +0.13 points | +0.32 points |
+| 10 | Negative `-m` before `-Iyor` (aggressive only) | 0 | +1 | 0 | +0.65 points |
+| 11 | Dropped vowel | +3 | +3 | +0.13 points | +0.35 points |
+| 7 | One-syllable stems keep ğ | +6 | +6 | +0.11 points | +0.25 points |
+| 4 | Instrumental `-lA` after consonants | +2 | +2 | +0.11 points | +0.14 points |
+| 3 | Buffer letters after vowels | 0 | 0 | +0.05 points | +0.07 points |
+| 2 | No vowel-initial suffix after a vowel | +1 | +1 | +0.04 points | +0.06 points |
+| 8 | `eng` back to `enk` | +1 | +1 | +0.01 points | +0.03 points |
+| - | Dropped: possessive `-m` after a vowel (measured when it was tried) | -1 | -1 | -0.30 points | -0.40 points |
+| - | Dropped: no vowel restore after a bare `-a`/`-e` (measured when it was tried) | -1 | -1 | -0.02 points | -0.02 points |
+
+The gains overlap, so they do not add up to the total. With every rule switched off, the
+stemmer gives exactly the `main` numbers.
+
+## What is left
+
+In default mode 35 pairs are still wrong:
+
+- **Needs a dictionary (25).** The 8 two-valid-splits errors, the 8 loanwords and proper nouns,
+  and 9 errors from the missing `-CI`, `-CA` and `-IncI`. Without a word list the stemmer cannot
+  tell `köy+e` from `kö+ye`, or know that `kanepe` is a word of its own.
+- **One suffix per word in default mode (8).** Default mode removes one suffix by design, so
+  `gidiyorum` gives `gidiyor`. Aggressive mode gets these right.
+- **The gold label for `okut` (1)** and **`arabam` (1)**, both explained above.
+
+In aggressive mode 34 pairs are still wrong: 13 two-valid-splits errors, 8 loanwords and proper
+nouns, 9 missing-suffix errors, `istiyorum` (gives `ist`), `okut`, and two order errors:
+`okulun` gives `ok` (`-un` can also be read as a reflexive verb suffix) and `arabam`.
+
+The derivational suffixes `-CI`, `-CA` and the ordinal `-IncI` were not added on purpose. The
+218-pair set removes them (`demirci` → `demir`), but the treebank lemmas keep them
+(`gazeteci`, `yolcu`, `okuyucu`, `kitaplık` stay whole). Without a dictionary `-CI` would also
+break common nouns that end in ç (`ağacı`, `ilacı`, `sonucu`, `amacı`). See the next section.
+
+## Gold labels to check
+
+These rows were not changed here. They should be looked at before the set is used to set goals.
+
+1. **Repeated rows.** `kitabı` appears 3 times, and `eller`, `evi` and `kitaba` twice each. The file
+   has 218 rows but 213 different words, so these words count more than once.
+2. **Derivation: the set and the treebanks disagree.** The set removes derivational and voice
+   suffixes: `kitaplık` → `kitap`, `demirci` → `demir`, `yazıcı` → `yaz`, `okuyucu` → `oku`,
+   `okut` → `oku`, `yaptır` → `yap`. Universal Dependencies lemmas keep derivation
+   (`kitaplık`, `gazeteci`, `okuyucu` stay whole). Dictionaries list `okutmak`, `yazıcı` and
+   `okuyucu` as words of their own. The project should pick one convention; today the 218-pair
+   set rewards stripping that the held-out set counts as wrong.
+3. **Ordinals.** `birinci` → `bir`, `ikinci` → `iki`, `üçüncü` → `üç`. The treebanks disagree
+   with each other (`birinci` is lemmatized as `birinci` 17 times and as `bir` once).
+4. **`kanada` → `kanat`.** Written in lower case, `kanada` is most often the country name
+   (Kanada), so it is a weak test of t → d.
+5. **`okur` → `oku`.** `okur` is also a noun ("reader") with `okur` as its dictionary form.
+6. **A note with the wrong direction.** The note for `gidiyor` says "d→t before -iyor"; the change
+   is t → d (`git` → `gidiyor`). The stem `git` is right.
+
+## How to reproduce
+
+```bash
+cargo build --release -p oz-cli
+python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
+  --stemmer target/release/oz --threshold 0.71
+```
+
+`eval_accuracy.py` runs default mode only. The aggressive numbers come from running
+`target/release/oz --aggressive` on the same words and comparing with the second column.
+
+The held-out numbers use `scripts/fetch_heldout.py` and `scripts/eval_heldout.py` from pull
+request #10 (UD 2.19 test splits, not stored in this repository).

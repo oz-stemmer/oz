@@ -5,6 +5,7 @@ members = [
     "crates/oz-ml",
     "crates/oz-dict",
     "crates/oz-service",
+    "crates/oz-tantivy",
     "cli",
     "wasm",
 ]

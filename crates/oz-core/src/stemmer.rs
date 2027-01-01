@@ -95,11 +95,25 @@ impl Stemmer {
             }
         }
 
-        // Some nouns drop their last vowel before a suffix that starts with a vowel
-        // (şehir → şehr+i, fikir → fikr+e). Put it back. (-Iyor has its own rule above.)
+        // Some nouns drop their last vowel before a case or possessive ending that starts
+        // with a vowel (şehir → şehr+i, fikir → fikr+e). Put it back. Verb endings are left
+        // out: -lA verbs before -Iyor have their own rule above.
         if let Some(last) = stripped.last() {
             let vowel_initial = last.surface.chars().next().is_some_and(is_vowel);
-            if vowel_initial && last.label != "Prog" {
+            let noun_ending = matches!(
+                last.label.as_str(),
+                "Acc"
+                    | "Dat"
+                    | "Gen"
+                    | "Poss1sg"
+                    | "Poss2sg"
+                    | "Poss3sg"
+                    | "Poss1pl"
+                    | "Poss2pl"
+                    | "NomVerb1sg"
+                    | "NomVerb1pl"
+            );
+            if vowel_initial && noun_ending {
                 if let Some(stem) = restore_dropped_vowel(&current) {
                     current = stem;
                 }
@@ -143,15 +157,25 @@ impl Stemmer {
 
 /// The negative `-mA` shrinks to `-m` before `-Iyor`: `bil+me+iyor` is written
 /// `bilmiyor`, `iste+me+iyor` is `istemiyor`. After `-Iyor` is removed, a final `m` is
-/// that negative. Returns the stem without it.
+/// usually that negative. Returns the stem without it.
+///
+/// A few verb roots end in m themselves (`göm`, `em`, `yum`). What is left of them (`gö`,
+/// `e`, `yu`) is a single open syllable, which a Turkish verb root never is except `de`
+/// and `ye`; such an `m` is kept.
 fn negative_before_prog(stem: &str) -> Option<String> {
     let rest = stem.strip_suffix('m')?;
+    let open_syllable = syllable_count(rest) == 1 && rest.chars().last().is_some_and(is_vowel);
+    if open_syllable && !matches!(rest, "de" | "ye") {
+        return None;
+    }
     (syllable_count(rest) >= 1).then(|| rest.to_owned())
 }
 
-/// Verbs made with `-lA` (`başla`, `söyle`, `bekle`, `dinle`) lose their last vowel before
-/// `-Iyor` (`başlıyor`, `söylüyor`). A Turkish verb root never ends in a consonant followed
-/// by `l`, so a stem like `başl` gets its `a` or `e` back, chosen by vowel harmony.
+/// Every verb that ends in `a` or `e` loses it before `-Iyor` (`ara` → `arıyor`, `iste` →
+/// `istiyor`). This rule covers only the verbs made with `-lA` (`başla`, `söyle`, `bekle`,
+/// `dinle` → `başlıyor`, `söylüyor`): a verb root never ends in a consonant followed by `l`,
+/// so a stem like `başl` gets its `a` or `e` back, chosen by vowel harmony. Other verbs
+/// (`ist` for `iste`) need a dictionary.
 fn restore_la_verb(stem: &str) -> Option<String> {
     let mut rev = stem.chars().rev();
     let (Some('l'), Some(before)) = (rev.next(), rev.next()) else {
@@ -168,15 +192,19 @@ fn restore_la_verb(stem: &str) -> Option<String> {
     Some(format!("{stem}{vowel}"))
 }
 
-/// Vowel drop: `şehir`, `fikir`, `isim`, `akıl`, `oğul`, `gönül` lose their last vowel
-/// before a suffix that starts with a vowel (`şehri`, `fikre`, `ismi`, `aklı`, `oğlu`,
-/// `gönlü`). A Turkish word cannot end in a consonant followed by a more sonorous r, l, n
-/// or m (hr, kr, sm, kl, ğl, nl), so when the stem ends in such a pair, the dropped vowel
-/// goes back between them. It is a high vowel that follows vowel harmony.
+/// Vowel drop: `şehir`, `fikir`, `isim`, `nehir`, `metin`, `ömür` lose their last vowel
+/// before a suffix that starts with a vowel (`şehri`, `fikre`, `ismi`, `nehre`, `metni`,
+/// `ömrü`). A native Turkish word cannot end in a consonant followed by a more sonorous
+/// r, l, n or m (hr, kr, sm, tn, mr), so when the stem ends in such a pair, the dropped
+/// vowel goes back between them. It is a high vowel that follows vowel harmony.
 ///
-/// `zm` is left alone for loanwords such as `turizm`. Known misses: a few Arabic loans
-/// take an unexpected vowel (`nakil`, `kabir`), and `beyin`, `boyun`, `burun`, `ağız`
-/// end in pairs this rule does not cover.
+/// `zm` is left alone for loanwords such as `turizm`. Known misses:
+/// - Nouns that end in a vowel after such a pair lose that vowel as if it were the dative
+///   and then get a wrong one: `metre`, `hücre`, `şifre`, `tekne` give `metir`, `hücür`,
+///   `şifir`, `tekin` (on `main` they gave `metr`, `hücr`, `şifr`, `tekn`).
+/// - `aklı`, `oğlu`, `gönlü` never get here: the longer `-lI` wins (`ak+lı`).
+/// - A few Arabic loans take an unexpected vowel (`nakil`, `kabir`), and `beyin`,
+///   `boyun`, `burun`, `ağız` end in pairs this rule does not cover.
 fn restore_dropped_vowel(stem: &str) -> Option<String> {
     let chars: Vec<char> = stem.chars().collect();
     let n = chars.len();
@@ -310,6 +338,15 @@ mod tests {
                 ("akşam", "akşam"),
             ],
         );
+        // the -DI or -sA before the ending must itself be well formed
+        check(
+            &stemmer(),
+            &[
+                ("insan", "insan"),
+                ("pratik", "pratik"),
+                ("kritik", "kritik"),
+            ],
+        );
         check(&aggressive(), &[("geldik", "gel"), ("gelsem", "gel")]);
     }
 
@@ -359,6 +396,40 @@ mod tests {
                 ("beklemiyor", "bekle"),
             ],
         );
+        // verb roots that end in m keep it; de and ye are the only open-syllable roots
+        check(
+            &aggressive(),
+            &[
+                ("gömüyor", "göm"),
+                ("emiyor", "em"),
+                ("yumuyor", "yum"),
+                ("demiyor", "de"),
+            ],
+        );
+    }
+
+    #[test]
+    fn copula_dir_after_a_vowel() {
+        check(
+            &aggressive(),
+            &[
+                ("gelmektedir", "gel"),
+                ("bulunmaktadır", "bul"),
+                ("evdedir", "ev"),
+            ],
+        );
+    }
+
+    #[test]
+    fn dropped_vowel_only_after_noun_endings() {
+        // -Irken is a verb ending; bekl and başl must not become bekil and başıl
+        assert_ne!(stemmer().stem("beklerken"), "bekil");
+        assert_ne!(stemmer().stem("başlarken"), "başıl");
+    }
+
+    #[test]
+    fn cok_and_gok_change_k_to_g_breve() {
+        check(&stemmer(), &[("çoğu", "çok"), ("göğe", "gök")]);
     }
 
     #[test]
@@ -406,6 +477,11 @@ mod tests {
     #[test]
     fn k_after_n_becomes_g() {
         check(&stemmer(), &[("dengi", "denk"), ("ahengi", "ahenk")]);
+        // loanwords keep their ng
+        check(
+            &stemmer(),
+            &[("mitinge", "miting"), ("holdingi", "holding")],
+        );
     }
 
     #[test]

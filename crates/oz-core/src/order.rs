@@ -27,7 +27,9 @@ enum Slot {
     /// The negative `-mA`, which is also the verbal noun (`okuma`).
     Negative,
     /// Tense, mood and the other verb-only endings: `-Iyor`, `-Ir`, `-mAz`, `-mAlI`,
-    /// `-ArAk`, `-IncA`, `-Irken`. They never take a case or possessive ending.
+    /// `-ArAk`, `-IncA`, `-Irken`. As verb endings they take no case or possessive ending.
+    /// Words such as `gelir`, `yazar`, `çıkmaz` that do are nouns of their own; telling
+    /// them apart needs a dictionary.
     Tense,
     /// The infinitive `-mAk` and the future `-AcAk`, which also work as nouns and
     /// adjectives and so can take case and possessive endings (`gel+mek+ten`).
@@ -60,7 +62,7 @@ fn slots(label: &str) -> &'static [Slot] {
 }
 
 /// `verbal` is true when `outer` can only be the verb ending, not the copula: the copula
-/// takes a buffer y after a vowel (`araba+y+dı`, `araba+y+mış`), so `-dI`, `-mIş` or `-sA`
+/// `-(y)DI`, `-(y)mIş`, `-(y)sA` takes a buffer y after a vowel (`araba+y+dı`, `araba+y+mış`), so `-dI`, `-mIş` or `-sA`
 /// right after a vowel belongs to a verb (`oku+du`, `söyle+miş`).
 fn slot_may_precede(inner: Slot, outer: Slot, verbal: bool) -> bool {
     use Slot::*;
@@ -88,8 +90,10 @@ pub fn may_precede(inner: &str, outer: &str) -> bool {
 
 /// Like [`may_precede`], where `stem` is what is left of the word once `outer` is removed.
 /// It decides whether `-DI`, `-mIş` and `-sA` can be the copula (see `slot_may_precede`).
+/// The copula `-DIr` takes no buffer y (`hasta+dır`, `gelmekte+dir`), so it is not affected.
 pub fn may_precede_after(inner: &str, outer: &str, stem: &str) -> bool {
-    let verbal = stem.chars().last().is_some_and(crate::harmony::is_vowel);
+    let verbal = matches!(outer, "PastDef" | "PastEv" | "Cond")
+        && stem.chars().last().is_some_and(crate::harmony::is_vowel);
     slots(inner)
         .iter()
         .any(|&i| slots(outer).iter().any(|&o| slot_may_precede(i, o, verbal)))
@@ -159,5 +163,8 @@ mod tests {
     fn dir_is_causative_and_copula() {
         assert!(may_precede("Caus", "Pass")); // yap+tır+ıl (causative)
         assert!(may_precede("PastEv", "Caus")); // gel+miş+tir (copula)
+                                                // the copula -DIr takes no buffer y, so it may follow a vowel-final case form
+        assert!(may_precede_after("Loc", "Caus", "evde")); // ev+de+dir
+        assert!(may_precede_after("Loc", "Caus", "gelmekte")); // gel+mek+te+dir
     }
 }

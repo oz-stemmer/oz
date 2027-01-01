@@ -5,4 +5,5 @@ dist/
 node_modules/
 __pycache__/
 *.pyc
+data/bench/*.txt
 .env

@@ -22,5 +22,12 @@ rayon    = { workspace = true, optional = true }
 serde    = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 
+[dev-dependencies]
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
+
+[[bench]]
+name    = "stem"
+harness = false
+
 [build-dependencies]
 # build.rs reads suffix-tables and emits FSM; no extra deps needed yet

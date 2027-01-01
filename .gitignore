@@ -12,6 +12,8 @@ __pycache__/
 # maturin develop puts the compiled module inside the Python source folder
 bindings/python/python/oz_stemmer/*.so
 bindings/python/python/oz_stemmer/*.pyd
+# Native Node.js module built by napi-rs
+bindings/node/*.node
 
 # Held-out test set: downloaded and built by scripts/fetch_heldout.py (CC BY-SA 4.0 data)
 data/heldout/raw/

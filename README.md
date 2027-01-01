@@ -4,8 +4,8 @@
 harmony and restores the final consonant (`kitabı` gives `kitap`, not `kitab`).
 
 **Status: early.** The rule engine, a built-in list of about 33,000 Turkish roots, the
-command-line tool and the Python package work. There is no package on PyPI, npm or crates.io. The
-Node.js and WASM bindings are open pull requests.
+command-line tool and the Python package work. The Node.js module builds from source (see below).
+There is no package on PyPI, npm or crates.io. The WASM binding is an open pull request.
 
 ## How well it works
 
@@ -160,12 +160,54 @@ Most of the time goes to the stemming itself, not to Python, so `stem_many` is o
 than a loop. It does let other Python threads run while it works. Reproduce with
 `python bindings/python/bench/bench_speed.py`.
 
+## Node.js
+
+The Node.js module in [`bindings/node`](bindings/node) is built with napi-rs. It gives the same
+stems as the `oz` command: its tests check all 218 test words in both modes. It is not on npm yet.
+The planned package name is `oz-stemmer`, because the `@oz` scope on npm belongs to another user.
+
+Build it from source. You need Rust and Node.js 22 or newer.
+
+```bash
+cd bindings/node
+npm install
+npm run build      # the native module for this computer
+npm test
+```
+
+```js
+const { stem, stemMany } = require("./index.js"); // "oz-stemmer" once installed
+
+stem("evler");                              // "ev"
+stem("kitaplardan", { aggressive: true });  // "kitap"
+stem("KAPILAR");                            // "kapı" (Turkish casing: I is ı)
+stemMany(["evler", "evde"]);                // ["ev", "ev"]
+```
+
+TypeScript types come with it. [`bindings/node/README.md`](bindings/node/README.md) lists all
+functions.
+
+Speed in million words per second: one million words (the 218 test words repeated), Node.js 24,
+median of 5 runs of `npm run bench` on GitHub's CI machines. Every stem is kept in an array.
+
+| Machine | `stem()` in a loop | `stemMany()` | `stem()`, aggressive | `stemMany()`, aggressive |
+|---|---|---|---|---|
+| Linux x64 (Intel Xeon Platinum 8573C) | 1.05 | 0.97 | 0.58 | 0.60 |
+| Linux arm64 | 1.00 | 0.91 | 0.57 | 0.58 |
+| Windows x64 (AMD EPYC 7763) | 0.67 | 0.65 | 0.39 | 0.41 |
+| Windows arm64 (Cobalt 200) | 1.00 | 0.93 | 0.57 | 0.59 |
+| macOS arm64 (Apple M1, virtual, busy) | 0.73 | 0.70 | 0.39 | 0.43 |
+
+`stemMany()` and `stem()` in a loop run at about the same speed. GitHub gives different
+processors from run to run, so take these numbers as a rough guide.
+
 ## Layout
 
 | Folder | State |
 |---|---|
 | `crates/oz-core` | The rule engine: suffix table, vowel harmony, consonant changes |
 | `cli` | The `oz` command |
+| `bindings/node` | The Node.js module (napi-rs); its own Cargo workspace |
 | `bindings/python` | The Python package `oz-stemmer` (import `oz_stemmer`) |
 | `crates/oz-dict` | The root word list, compiled into the binary; used by default |
 | `crates/oz-dict/data` | The word list as text, with its source (Zemberek-NLP, Apache 2.0), how to rebuild it and how to use another list |

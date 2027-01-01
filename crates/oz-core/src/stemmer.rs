@@ -23,6 +23,24 @@ impl Stemmer {
     }
 
     /// Stem a single word, returning the stem string.
+    ///
+    /// The word is trimmed and lower-cased with Turkish rules (`I` becomes `ı`, `İ` becomes `i`)
+    /// before suffixes are removed. The stem never has more characters than the input.
+    ///
+    /// Stemming the result again can remove more: in default mode each call removes at most one
+    /// suffix, so `stem(stem(w))` is not always `stem(w)`.
+    ///
+    /// ```
+    /// use oz_core::Stemmer;
+    ///
+    /// let stemmer = Stemmer::default();
+    /// assert_eq!(stemmer.stem("evler"), "ev");
+    /// assert_eq!(stemmer.stem("EVLER"), "ev");
+    ///
+    /// // One suffix per call in default mode.
+    /// assert_eq!(stemmer.stem("kitaplardan"), "kitaplar");
+    /// assert_eq!(stemmer.stem("kitaplar"), "kitap");
+    /// ```
     pub fn stem(&self, word: &str) -> String {
         self.analyze(word).stem
     }
@@ -35,6 +53,15 @@ impl Stemmer {
     }
 
     /// Full morphological analysis of a single word.
+    ///
+    /// ```
+    /// use oz_core::Stemmer;
+    ///
+    /// let analysis = Stemmer::default().analyze("evler");
+    /// assert_eq!(analysis.stem, "ev");
+    /// assert_eq!(analysis.suffixes[0].surface, "ler");
+    /// assert_eq!(analysis.suffixes[0].label, "Plural");
+    /// ```
     pub fn analyze(&self, word: &str) -> MorphAnalysis {
         let word = word.trim();
 

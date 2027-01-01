@@ -1,0 +1,31 @@
+# Python bindings for the Öz Turkish stemmer.
+#
+# This crate is its own Cargo workspace on purpose: it needs a Python
+# interpreter to build, and keeping it out of the main workspace means
+# `cargo build --workspace` and `cargo test --workspace` at the repository
+# root do not need Python. Build it with maturin (see README.md).
+[package]
+name        = "oz-stemmer-py"
+description = "Python bindings for the Öz Turkish stemmer"
+version     = "0.1.0"
+edition     = "2021"
+authors     = ["Öz Contributors"]
+license     = "Apache-2.0"
+repository  = "https://github.com/oz-stemmer/oz"
+publish     = false
+
+[lib]
+name       = "_oz_stemmer"
+crate-type = ["cdylib"]
+
+[dependencies]
+oz-core = { path = "../../crates/oz-core" }
+# abi3-py39: one wheel per platform that works on CPython 3.9 and newer.
+pyo3    = { version = "0.30", features = ["abi3-py39"] }
+
+[workspace]
+
+[profile.release]
+lto           = "fat"
+codegen-units = 1
+strip         = true

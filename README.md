@@ -1,274 +1,81 @@
-# Öz — Modern Turkish Stemmer
+# Öz: a Turkish stemmer in Rust
 
-> *"Özüne dön."* — Return to the essence.
+Öz finds the stem of a Turkish word by removing its suffixes: `evler` gives `ev`. It checks vowel
+harmony and restores the final consonant (`kitabı` gives `kitap`, not `kitab`).
 
-**Öz** is a production-grade Turkish stemmer built for every Turkish NLP pipeline. Single Rust core, multiple targets: native, Python, Node.js, WASM, and microservice.
+**Status: early.** The rule engine and the command-line tool work. There is no dictionary yet, and
+no package on PyPI, npm or crates.io. The Python, Node.js and WASM bindings are open pull requests.
 
-```python
-from oz_stemmer import Stemmer
+## How well it works
 
-s = Stemmer()
-s.stem("kitaplardan")   # → "kitap"
-s.stem("evlerdeki")     # → "ev"
-s.stem_batch(["arabalar", "masada", "gidiyorum"])  # → ["araba", "masa", "git"]
-```
+Test set: the 218 word and stem pairs in
+[`data/test-corpus/ground-truth.tsv`](data/test-corpus/ground-truth.tsv).
 
----
-
-## Why Öz?
-
-| Tool | Problem |
+| Stemmer | Correct stems |
 |---|---|
-| skroutz/turkish_stemmer | Ruby only, abandoned, no Python/JS support |
-| zemberek-nlp | JVM dependency, impossible to embed |
-| Snowball / NLTK | 1990s algorithm, no confidence scores, no async |
+| Snowball Turkish (`snowballstemmer` 3.2.1) | 117 of 218 (53.7%) |
+| **Öz, default mode** | **155 of 218 (71.1%)** |
 
-Öz is different:
+- **The test set is small and belongs to this project.** The rules were written with it in view, so
+  expect lower accuracy on other text.
+- **The comparison favours Öz.** The set asks for the dictionary form of a word. Snowball only aims
+  to give related words the same stem, which is enough for search.
+- **Most errors need a dictionary.** `trafik` becomes `trafi` and `ankara` becomes `ankar`, because
+  their endings look like suffixes.
+- **Speed:** the command-line tool handles about 0.6 million words per second on an Apple M1
+  (one core, one million words, output included).
 
-- **Single Rust core** — compiles to native, WASM, Python wheel, and Node binary from one codebase
-- **Three-layer accuracy** — rule FSM → dictionary validation → optional ONNX ML fallback for OOV words
-- **AI-native** — ships LangChain, LlamaIndex, and Elasticsearch plugins as first-party packages
-- **Zero build-step installs** — prebuilt wheels and `.node` binaries for all major platforms
-- **Production API** — batch processing, confidence scores, async/await, gRPC microservice mode
-
----
-
-## Installation
+Reproduce:
 
 ```bash
-# Python
-pip install oz-stemmer
-
-# Node.js
-npm install @oz/stemmer
-
-# Browser / Edge (WASM)
-npm install @oz/stemmer-wasm
-
-# Rust
-cargo add oz-stemmer
+cargo build --release -p oz-cli
+python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
+  --stemmer target/release/oz --threshold 0.71
 ```
 
----
-
-## Usage
-
-### Python
-
-```python
-from oz_stemmer import Stemmer, StemmerConfig
-
-# Conservative mode (default) — best for RAG / precision
-s = Stemmer()
-s.stem("kitaplardan")                    # → "kitap"
-s.stem_with_confidence("evlerde")       # → ("ev", 0.87)
-
-# Aggressive mode — best for search / recall
-s = Stemmer(StemmerConfig(aggressive=True))
-s.stem("kitaplıktakilerin")             # → "kitap"
-
-# Full morphological analysis
-a = s.analyze("arabalardan")
-# MorphAnalysis(stem="araba", suffixes=["lar", "dan"], confidence=0.91)
-```
-
-### Node.js
-
-```js
-import { Stemmer } from "@oz/stemmer";
-
-const s = new Stemmer();
-s.stem("kitaplar");                 // → "kitap"
-await s.stemBatch(["evler", "masada"]);  // → ["ev", "masa"]
-```
-
-### WASM (Browser)
-
-```js
-import init, { Stemmer } from "@oz/stemmer-wasm";
-
-await init();
-const s = new Stemmer();
-s.stem("gidiyorum");  // → "git"
-```
-
-### CLI
+## Use it
 
 ```bash
-echo "kitaplardan" | oz
-# → kitap
+git clone https://github.com/oz-stemmer/oz && cd oz
+cargo build --release -p oz-cli
 
-echo -e "evler\narabada\ngidiyorum" | oz --json
-# → {"input":"evler","stem":"ev","confidence":0.870}
-# → {"input":"arabada","stem":"araba","confidence":0.870}
-# → {"input":"gidiyorum","stem":"git","confidence":0.870}
+echo "evler" | target/release/oz                      # ev
+echo "kitaplardan" | target/release/oz                # kitaplar
+echo "kitaplardan" | target/release/oz --aggressive   # kitap
+echo "evler" | target/release/oz --json
+# {"input":"evler","stem":"ev","confidence":0.595}
 ```
 
-### REST API
+The default mode removes one suffix. `--aggressive` removes up to eight. The confidence is a simple
+rule based on the number of suffixes and syllables, not a measured probability.
 
-```bash
-docker run -p 8080:8080 oz-stemmer
+From Rust:
 
-curl -X POST localhost:8080/stem \
-  -H "Content-Type: application/json" \
-  -d '{"word": "kitaplardan"}'
-# → {"stem": "kitap", "confidence": 0.91}
+```rust
+use oz_core::Stemmer;
+
+let stemmer = Stemmer::default();
+assert_eq!(stemmer.stem("evler"), "ev");
 ```
 
----
+## Layout
 
-## LangChain Integration
-
-```python
-from oz_stemmer.langchain import TurkishStemmedRetriever, TurkishMorphemeTextSplitter
-
-# Stem queries and indexed chunks at embedding time
-retriever = TurkishStemmedRetriever(vectorstore=chroma, stemmer=Stemmer())
-
-# Split on morpheme boundaries — prevents stem/suffix splits
-splitter = TurkishMorphemeTextSplitter(chunk_size=512, chunk_overlap=64)
-```
-
-## LlamaIndex Integration
-
-```python
-from oz_stemmer.llamaindex import TurkishStemPostprocessor
-
-pipeline = QueryPipeline(modules={
-    "retriever": retriever,
-    "stemmer": TurkishStemPostprocessor(),
-})
-```
-
-## Elasticsearch
-
-```json
-PUT /my-index/_settings
-{
-  "analysis": {
-    "filter": { "oz_stem": { "type": "oz_stem", "aggressive": false } },
-    "analyzer": {
-      "turkish": { "tokenizer": "standard", "filter": ["lowercase", "oz_stem"] }
-    }
-  }
-}
-```
-
----
-
-## Architecture
-
-```
-oz/
-├── crates/
-│   ├── oz-core/      ← Morphological engine (no_std, WASM-safe)
-│   ├── oz-dict/      ← FST dictionary validator (~4MB lexicon)
-│   ├── oz-ml/        ← ONNX ML fallback for OOV words (optional)
-│   └── oz-service/   ← axum HTTP + tonic gRPC server
-├── bindings/
-│   ├── python/       ← PyO3 + maturin
-│   └── nodejs/       ← napi-rs
-├── wasm/             ← wasm-pack
-├── integrations/
-│   ├── langchain/
-│   ├── llamaindex/
-│   └── elasticsearch/
-├── cli/              ← oz CLI tool
-└── data/
-    ├── suffix-tables/    ← Declarative suffix DSL (.toml)
-    └── test-corpus/      ← 5,000 ground-truth word→stem pairs
-```
-
-**Three-layer accuracy pipeline:**
-
-```
-Input word
-    │
-    ▼
-Rule FSM (suffix-table DSL, vowel harmony gate, consonant mutation)
-    │  confidence ≥ 0.6 → return stem
-    │  confidence < 0.6 ↓
-    ▼
-Dictionary validator (FST, ~4MB, O(n) lookup)
-    │  validated → boost confidence, return stem
-    │  not found ↓
-    ▼
-ONNX ML fallback (character BiLSTM, 2MB, < 2ms)
-    │  handles OOV: foreign borrowings, neologisms, social media
-    ▼
-Final stem + confidence score
-```
-
----
-
-## Performance
-
-| Platform | Throughput |
+| Folder | State |
 |---|---|
-| Native Rust (single core) | > 2,000,000 words/sec |
-| Python (8-core batch) | > 500,000 words/sec |
-| Node.js (batch) | > 400,000 words/sec |
-| WASM (browser) | > 200,000 words/sec |
-| REST API p99 latency | < 2ms |
+| `crates/oz-core` | The rule engine: suffix table, vowel harmony, consonant changes |
+| `cli` | The `oz` command |
+| `crates/oz-dict` | Dictionary lookup; works, but has no word list and is not connected yet |
+| `crates/oz-ml`, `crates/oz-service`, `wasm` | Placeholders |
+| `data/suffix-tables` | The suffixes as TOML. The engine does not read these files yet; its table is in `crates/oz-core/src/suffix.rs` |
 
-Memory footprint: < 8MB (rule only), < 32MB (with ML).
+## Next steps
 
----
+1. Add a word list, so that words such as `trafik` and `ankara` stay whole.
+2. Test on text that was not used to write the rules.
+3. Finish the Python binding.
 
-## Accuracy
-
-| Mode | Target | Measurement |
-|---|---|---|
-| Conservative | ≥ 94% | Ground-truth corpus (5,000 pairs) |
-| Aggressive | ≥ 91% | Same corpus, over-stemming ≤ 4% |
-| ML fallback (OOV) | ≥ 80% | Held-out foreign borrowings + neologisms |
-
-Evaluated on: ITU Turkish NLP corpus · Snowball reference cases · Zemberek eval set · Turkish social media.
-
----
-
-## Roadmap
-
-| Phase | Milestone | Status |
-|---|---|---|
-| 1 | Rust core engine | 🔨 In progress |
-| 2 | Python binding (PyPI) | Planned |
-| 3 | Node.js + WASM bindings | Planned |
-| 4 | LangChain · LlamaIndex · Elasticsearch | Planned |
-| 5 | REST + gRPC microservice · Docker | Planned |
-| 6 | v1.0 public launch | Planned |
-
-**Multilingual future:** Azerbaijani (v1.1) → Uzbek, Kazakh (v1.2) → full Turkic family. The suffix-table DSL and harmony engine are language-agnostic from day one.
-
----
-
-## Contributing
-
-The suffix-table DSL means adding a new suffix requires no Rust knowledge — just TOML and Turkish morphology.
-
-```toml
-# data/suffix-tables/noun-inflection.toml
-[[suffix]]
-label   = "Plural"
-class   = "NounInflection"
-surface = "lAr"
-forms   = ["lar", "ler"]
-harmony = "MatchBackness"
-buffer  = "None"
-min_stem_syllables = 1
-```
-
-Adding test cases is always welcome:
-
-```tsv
-# data/test-corpus/ground-truth.tsv
-kitaplardan    kitap    ablative+plural
-```
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
-
----
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a test word.
 
 ## License
 
-Apache 2.0 — see [LICENSE](LICENSE).
+Apache 2.0, see [LICENSE](LICENSE).

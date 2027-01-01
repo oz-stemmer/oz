@@ -1,4 +1,4 @@
-use crate::harmony::{last_vowel, vowel_features, HarmonyReq, VowelKind};
+use crate::harmony::{last_vowel, vowel_features, HarmonyReq};
 
 /// Broad morphological class of a suffix.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -397,10 +397,10 @@ pub static SUFFIX_TABLE: &[SuffixDef] = &[
 ///
 /// Returns `Some((candidate_stem, suffix_label))` for the longest matching
 /// suffix that satisfies harmony, or `None` if no suffix applies.
-pub fn strip_one(word: &str, aggressive: bool) -> Option<(String, &'static str)> {
+pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
     let mut best: Option<(String, &'static str, usize)> = None; // (stem, label, form_len)
 
-    'outer: for def in SUFFIX_TABLE {
+    for def in SUFFIX_TABLE {
         for &form in def.forms {
             if !word.ends_with(form) {
                 continue;
@@ -431,14 +431,9 @@ pub fn strip_one(word: &str, aggressive: bool) -> Option<(String, &'static str)>
             }
 
             let form_len = form.len();
-            let is_better = best.as_ref().map_or(true, |(_, _, len)| form_len > *len);
+            let is_better = best.as_ref().is_none_or(|(_, _, len)| form_len > *len);
             if is_better {
                 best = Some((candidate.to_owned(), def.label, form_len));
-            }
-
-            if !aggressive {
-                // In conservative mode, stop after we find the first (longest) match.
-                break 'outer;
             }
         }
     }
@@ -452,14 +447,14 @@ mod tests {
 
     #[test]
     fn strip_plural_lar() {
-        let (stem, label) = strip_one("kitaplar", false).unwrap();
+        let (stem, label) = strip_one("kitaplar").unwrap();
         assert_eq!(stem, "kitap");
         assert_eq!(label, "Plural");
     }
 
     #[test]
     fn strip_plural_ler() {
-        let (stem, label) = strip_one("evler", false).unwrap();
+        let (stem, label) = strip_one("evler").unwrap();
         assert_eq!(stem, "ev");
         assert_eq!(label, "Plural");
     }
@@ -468,11 +463,11 @@ mod tests {
     fn harmony_guard_blocks_wrong_allomorph() {
         // "kitap" + "-ler" would fail harmony (back stem needs -lar).
         // strip_one should return the correct allomorph or nothing.
-        let result = strip_one("kitaplar", false);
+        let result = strip_one("kitaplar");
         assert!(result.is_some());
         // "kitapler" is not real Turkish but let's ensure no false match from -ler:
         // "kitapler" ends with "ler" but "kitap" is a back-vowel stem → harmony fails.
-        let bad = strip_one("kitapler", false);
+        let bad = strip_one("kitapler");
         // Could still strip -er (aorist) — just verify no "Plural" from -ler
         if let Some((_, label)) = bad {
             assert_ne!(label, "Plural");
@@ -481,21 +476,21 @@ mod tests {
 
     #[test]
     fn strip_locative() {
-        let (stem, label) = strip_one("evde", false).unwrap();
+        let (stem, label) = strip_one("evde").unwrap();
         assert_eq!(stem, "ev");
         assert_eq!(label, "Loc");
     }
 
     #[test]
     fn strip_ablative() {
-        let (stem, label) = strip_one("evden", false).unwrap();
+        let (stem, label) = strip_one("evden").unwrap();
         assert_eq!(stem, "ev");
         assert_eq!(label, "Abl");
     }
 
     #[test]
     fn no_strip_on_single_vowel_word() {
-        let result = strip_one("el", false);
+        let result = strip_one("el");
         if let Some((stem, _)) = result {
             assert!(!stem.is_empty());
             assert!(crate::harmony::syllable_count(&stem) >= 1);
@@ -506,14 +501,14 @@ mod tests {
 
     #[test]
     fn strip_progressive() {
-        let (stem, label) = strip_one("gidiyor", false).unwrap();
+        let (stem, label) = strip_one("gidiyor").unwrap();
         assert_eq!(stem, "gid");
         assert_eq!(label, "Prog");
     }
 
     #[test]
     fn strip_past_definite() {
-        let (stem, label) = strip_one("gitti", false).unwrap();
+        let (stem, label) = strip_one("gitti").unwrap();
         // "gitti" ends with "ti" (devoiced -di after t-final stem)
         assert_eq!(label, "PastDef");
         assert!(!stem.is_empty());
@@ -521,63 +516,63 @@ mod tests {
 
     #[test]
     fn strip_evidential_past() {
-        let (stem, label) = strip_one("gelmiş", false).unwrap();
+        let (stem, label) = strip_one("gelmiş").unwrap();
         assert_eq!(stem, "gel");
         assert_eq!(label, "PastEv");
     }
 
     #[test]
     fn strip_future() {
-        let (stem, label) = strip_one("gelecek", false).unwrap();
+        let (stem, label) = strip_one("gelecek").unwrap();
         assert_eq!(stem, "gel");
         assert_eq!(label, "Fut");
     }
 
     #[test]
     fn strip_infinitive() {
-        let (stem, label) = strip_one("gelmek", false).unwrap();
+        let (stem, label) = strip_one("gelmek").unwrap();
         assert_eq!(stem, "gel");
         assert_eq!(label, "Inf");
     }
 
     #[test]
     fn strip_necessitative() {
-        let (stem, label) = strip_one("gelmeli", false).unwrap();
+        let (stem, label) = strip_one("gelmeli").unwrap();
         assert_eq!(stem, "gel");
         assert_eq!(label, "Nec");
     }
 
     #[test]
     fn strip_gerund_arak() {
-        let (stem, label) = strip_one("gelerek", false).unwrap();
+        let (stem, label) = strip_one("gelerek").unwrap();
         assert_eq!(stem, "gel");
         assert_eq!(label, "GerDiv");
     }
 
     #[test]
     fn strip_causative() {
-        let (stem, label) = strip_one("yaptır", false).unwrap();
+        let (stem, label) = strip_one("yaptır").unwrap();
         assert_eq!(stem, "yap");
         assert_eq!(label, "Caus");
     }
 
     #[test]
     fn strip_passive() {
-        let (stem, label) = strip_one("yapıl", false).unwrap();
+        let (stem, label) = strip_one("yapıl").unwrap();
         assert_eq!(stem, "yap");
         assert_eq!(label, "Pass");
     }
 
     #[test]
     fn strip_agent_noun() {
-        let (stem, label) = strip_one("yazıcı", false).unwrap();
+        let (stem, label) = strip_one("yazıcı").unwrap();
         assert_eq!(stem, "yaz");
         assert_eq!(label, "VerbAgent");
     }
 
     #[test]
     fn strip_p2pl() {
-        let (stem, label) = strip_one("geliyorsunuz", false).unwrap();
+        let (stem, label) = strip_one("geliyorsunuz").unwrap();
         assert_eq!(label, "P2pl");
         assert!(!stem.is_empty());
     }

@@ -95,13 +95,13 @@ mod tests {
 
     #[test]
     fn devoice_stem_basic() {
-        assert_eq!(devoice_stem("kitab"),  "kitap");
-        assert_eq!(devoice_stem("ağac"),   "ağaç");
-        assert_eq!(devoice_stem("kanad"),  "kanat");
-        assert_eq!(devoice_stem("ayağ"),   "ayak");
+        assert_eq!(devoice_stem("kitab"), "kitap");
+        assert_eq!(devoice_stem("ağac"), "ağaç");
+        assert_eq!(devoice_stem("kanad"), "kanat");
+        assert_eq!(devoice_stem("ayağ"), "ayak");
         // Stems already in citation form are unchanged
-        assert_eq!(devoice_stem("kitap"),  "kitap");
-        assert_eq!(devoice_stem("gel"),    "gel");
-        assert_eq!(devoice_stem("ev"),     "ev");
+        assert_eq!(devoice_stem("kitap"), "kitap");
+        assert_eq!(devoice_stem("gel"), "gel");
+        assert_eq!(devoice_stem("ev"), "ev");
     }
 }

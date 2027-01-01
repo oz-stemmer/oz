@@ -7,17 +7,21 @@ per line.
 cargo install oz-cli
 
 echo "evler" | oz                      # ev
-echo "kitaplardan" | oz                # kitaplar
-echo "kitaplardan" | oz --aggressive   # kitap
+echo "kitaplardan" | oz                # kitap
+echo "evliler" | oz                    # evli
+echo "evliler" | oz --aggressive       # ev
 echo "evler" | oz --json
 # {"input":"evler","stem":"ev","confidence":0.595}
 ```
 
-The default mode removes one suffix. `--aggressive` removes up to eight. The confidence is a simple
-rule based on the number of suffixes and syllables, not a measured probability.
+The default mode removes suffixes until it reaches a word in the built-in list, and keeps that word.
+`--aggressive` also removes derivational suffixes such as `-li` while what is left is still in the
+list. A word with no known root goes to the rules alone: one suffix in the default mode, up to
+eight with `--aggressive`. The confidence is a simple rule based on the number of suffixes and
+syllables, not a measured probability.
 
-**Status: early.** There is no word list yet, so words that end like a suffix are cut too far.
-See the [project page](https://github.com/oz-stemmer/oz) for accuracy and limits.
+**Status: early.** See the [project page](https://github.com/oz-stemmer/oz) for accuracy and
+limits.
 
 To use the stemmer from Rust code, use the [`oz-core`](https://crates.io/crates/oz-core) crate.
 

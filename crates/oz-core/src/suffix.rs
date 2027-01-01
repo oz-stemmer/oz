@@ -42,52 +42,69 @@ pub struct SuffixDef {
 /// of the same length, the entry that comes first in the table wins.
 pub static SUFFIX_TABLE: &[SuffixDef] = include!(concat!(env!("OUT_DIR"), "/suffix_table.rs"));
 
+/// One way to remove a suffix from the end of a word.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Strip<'a> {
+    /// What is left of the word.
+    pub stem: &'a str,
+    /// Label of the suffix table entry.
+    pub label: &'static str,
+    /// The surface form that was removed.
+    pub form: &'static str,
+}
+
+/// Every suffix that can be removed from the end of `word`, in table order: each form that ends
+/// the word, leaves a non-empty stem with enough syllables and satisfies vowel harmony.
+pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
+    SUFFIX_TABLE.iter().flat_map(move |def| {
+        def.forms
+            .iter()
+            .filter_map(move |&form| accept(word, def, form))
+    })
+}
+
+fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Strip<'a>> {
+    if !word.ends_with(form) {
+        return None;
+    }
+
+    let candidate = &word[..word.len() - form.len()];
+    if candidate.is_empty() {
+        return None;
+    }
+
+    if crate::harmony::syllable_count(candidate) < def.min_stem_syllables {
+        return None;
+    }
+
+    // Vowel harmony check: compare last vowel of candidate vs first vowel of suffix.
+    // Voicing-assimilated locative/ablative (te/ta/de/da) are separate allomorphs in the table.
+    let stem_last_v = last_vowel(candidate);
+    if let Some(sv) = form.chars().find(|&c| crate::harmony::is_vowel(c)) {
+        if !crate::harmony::harmony_ok(stem_last_v, vowel_features(sv), def.harmony) {
+            return None;
+        }
+    }
+
+    Some(Strip {
+        stem: candidate,
+        label: def.label,
+        form,
+    })
+}
+
 /// Try to strip one suffix layer from `word`.
 ///
 /// Returns `Some((candidate_stem, suffix_label))` for the longest matching
 /// suffix that satisfies harmony, or `None` if no suffix applies.
 pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
-    let mut best: Option<(String, &'static str, usize)> = None; // (stem, label, form_len)
-
-    for def in SUFFIX_TABLE {
-        for &form in def.forms {
-            if !word.ends_with(form) {
-                continue;
-            }
-
-            let stem_end = word.len() - form.len();
-            let candidate = &word[..stem_end];
-
-            if candidate.is_empty() {
-                continue;
-            }
-
-            let stem_syllables = crate::harmony::syllable_count(candidate);
-            if stem_syllables < def.min_stem_syllables {
-                continue;
-            }
-
-            // Vowel harmony check: compare last vowel of candidate vs first vowel of suffix.
-            let stem_last_v = last_vowel(candidate);
-            let suf_first_v = form.chars().find(|&c| crate::harmony::is_vowel(c));
-            if let Some(sv) = suf_first_v {
-                let suf_features = vowel_features(sv);
-                if !crate::harmony::harmony_ok(stem_last_v, suf_features, def.harmony) {
-                    // Voicing-assimilated locative/ablative: te/ta/de/da
-                    // are handled via multiple allomorphs in the table already.
-                    continue;
-                }
-            }
-
-            let form_len = form.len();
-            let is_better = best.as_ref().is_none_or(|(_, _, len)| form_len > *len);
-            if is_better {
-                best = Some((candidate.to_owned(), def.label, form_len));
-            }
+    let mut best: Option<Strip> = None;
+    for s in strips(word) {
+        if best.is_none_or(|b| s.form.len() > b.form.len()) {
+            best = Some(s);
         }
     }
-
-    best.map(|(stem, label, _)| (stem, label))
+    best.map(|s| (s.stem.to_owned(), s.label))
 }
 
 #[cfg(test)]

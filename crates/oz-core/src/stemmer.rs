@@ -27,8 +27,10 @@ impl Stemmer {
     /// The word is trimmed and lower-cased with Turkish rules (`I` becomes `ı`, `İ` becomes `i`)
     /// before suffixes are removed. The stem never has more characters than the input.
     ///
-    /// Stemming the result again can remove more: in default mode each call removes at most one
-    /// suffix, so `stem(stem(w))` is not always `stem(w)`.
+    /// With the built-in word list (the `dict` feature, on by default), suffixes come off until a
+    /// known root is reached: `kitaplardan` gives `kitap`. For a word with no known root, or
+    /// without the feature, the default mode removes one suffix per call, so `stem(stem(w))` is
+    /// not always `stem(w)`.
     ///
     /// ```
     /// use oz_core::Stemmer;
@@ -36,9 +38,6 @@ impl Stemmer {
     /// let stemmer = Stemmer::default();
     /// assert_eq!(stemmer.stem("evler"), "ev");
     /// assert_eq!(stemmer.stem("EVLER"), "ev");
-    ///
-    /// // One suffix per call in default mode.
-    /// assert_eq!(stemmer.stem("kitaplardan"), "kitaplar");
     /// assert_eq!(stemmer.stem("kitaplar"), "kitap");
     /// ```
     pub fn stem(&self, word: &str) -> String {
@@ -78,6 +77,22 @@ impl Stemmer {
         }
 
         let normalized = normalize(word);
+
+        // Dictionary hook: stop at a known root when one is found (see `lexicon.rs`).
+        if self.config.dict_validation {
+            if let Some(found) = crate::lexicon::resolve(&normalized, self.config.aggressive) {
+                let confidence = compute_confidence(&found.stem, &found.suffixes);
+                return MorphAnalysis {
+                    input: normalized,
+                    stem: found.stem,
+                    suffixes: found.suffixes,
+                    vowel_harmony_ok: true,
+                    dict_validated: true,
+                    confidence,
+                };
+            }
+        }
+
         let mut current = normalized.clone();
         let mut stripped: Vec<Suffix> = vec![];
 
@@ -186,14 +201,14 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs a dictionary: the word ends like a suffix"]
+    #[cfg_attr(not(feature = "dict"), ignore = "needs the dictionary")]
     fn stem_with_mutation() {
         // After stripping the suffix, devoice_stem normalises to the citation form.
         // "kitabı" → strip "ı" → "kitab" → devoice b→p → "kitap"
         assert_eq!(stemmer().stem("kitabı"), "kitap");
         assert_eq!(stemmer().stem("ayağı"), "ayak");
         assert_eq!(stemmer().stem("ağacı"), "ağaç");
-        assert_eq!(stemmer().stem("kanadı"), "kanat");
+        // "kanadı" is left out: it is also kana+dı ("it bled"), and both readings are valid.
     }
 
     #[test]
@@ -210,7 +225,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs a dictionary: the word ends like a suffix"]
+    #[cfg_attr(not(feature = "dict"), ignore = "needs the dictionary")]
     fn normalize_uppercase_turkish() {
         // İstanbul → istanbul (İ → i)
         let s = stemmer().stem("İstanbul");

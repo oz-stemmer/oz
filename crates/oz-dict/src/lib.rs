@@ -1,5 +1,85 @@
-use fst::Set;
+//! Turkish root word list for the Öz stemmer.
+//!
+//! [`RootDict::embedded`] gives the built-in list: about 33,000 roots taken from the Zemberek-NLP
+//! lexicon (Apache-2.0; see `data/dict/README.md`). The list is compiled into an FST by `build.rs`
+//! and embedded in the binary, so there is nothing to load at run time.
+//!
+//! [`DictValidator`] is the older, general word-set type; it is kept for callers that bring their
+//! own list.
+
+use std::sync::OnceLock;
+
+use fst::{Map, Set};
 use thiserror::Error;
+
+/// Word classes a root belongs to, as a bit set returned by [`RootDict::kinds`].
+pub mod kind {
+    /// Noun, adjective or adverb.
+    pub const NOMINAL: u8 = 1;
+    /// Verb root (the infinitive without -mak/-mek: `gelmek` gives `gel`).
+    pub const VERB: u8 = 2;
+    /// Closed class: conjunction, pronoun, number, postposition, interjection and the like.
+    pub const CLOSED: u8 = 4;
+    /// Proper noun (country, city and other well-known names).
+    pub const PROPER: u8 = 8;
+}
+
+static ROOTS_FST: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/roots.fst"));
+static ALTERNATIONS_FST: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/alternations.fst"));
+include!(concat!(env!("OUT_DIR"), "/alternations.rs"));
+
+/// The built-in root list, with the word class of each root.
+pub struct RootDict {
+    roots: Map<&'static [u8]>,
+    alternations: Map<&'static [u8]>,
+}
+
+impl RootDict {
+    /// The list compiled into this binary. The first call checks the embedded FST header; later
+    /// calls are free.
+    pub fn embedded() -> &'static RootDict {
+        static DICT: OnceLock<RootDict> = OnceLock::new();
+        DICT.get_or_init(|| RootDict {
+            roots: Map::new(ROOTS_FST).expect("embedded roots.fst is valid"),
+            alternations: Map::new(ALTERNATIONS_FST).expect("embedded alternations.fst is valid"),
+        })
+    }
+
+    /// Word classes of `word` as [`kind`] bits, or 0 when it is not a known root.
+    /// `word` must be lowercase (Turkish `i`/`ı` already mapped).
+    pub fn kinds(&self, word: &str) -> u8 {
+        self.roots.get(word).map_or(0, |bits| bits as u8)
+    }
+
+    /// `true` when `word` is a known root.
+    pub fn contains(&self, word: &str) -> bool {
+        self.roots.contains_key(word)
+    }
+
+    /// The root behind a stem shape that differs from it: a dropped vowel (`şehr` gives `şehir`),
+    /// a doubled consonant (`hakk` gives `hak`) or a compound without its last suffix
+    /// (`hanımel` gives `hanımeli`).
+    pub fn alternation(&self, surface: &str) -> Option<&'static str> {
+        self.alternations
+            .get(surface)
+            .map(|i| ALTERNATION_ROOTS[i as usize])
+    }
+
+    /// Number of roots in the list.
+    pub fn len(&self) -> usize {
+        self.roots.len()
+    }
+
+    /// `true` when the list has no roots.
+    pub fn is_empty(&self) -> bool {
+        self.roots.is_empty()
+    }
+
+    /// Size of the two embedded FSTs (roots and stem shapes) in bytes.
+    pub fn fst_bytes(&self) -> usize {
+        ROOTS_FST.len() + ALTERNATIONS_FST.len()
+    }
+}
 
 #[derive(Debug, Error)]
 pub enum DictError {
@@ -62,5 +142,45 @@ mod tests {
     fn empty_dict() {
         let d = build(&[]);
         assert!(!d.contains("ev"));
+    }
+
+    #[test]
+    fn embedded_list_has_common_roots() {
+        let d = RootDict::embedded();
+        assert!(d.len() > 30_000, "only {} roots", d.len());
+        for w in [
+            "ev", "kitap", "trafik", "şehir", "ankara", "istanbul", "türkiye",
+        ] {
+            assert!(d.contains(w), "{w} missing");
+        }
+        assert!(!d.contains("trafi"));
+        assert!(!d.contains("ankar"));
+    }
+
+    #[test]
+    fn embedded_list_knows_word_classes() {
+        let d = RootDict::embedded();
+        assert_eq!(d.kinds("kitap"), kind::NOMINAL);
+        assert_eq!(d.kinds("gel"), kind::VERB);
+        assert_ne!(d.kinds("kap") & kind::NOMINAL, 0);
+        assert_ne!(d.kinds("kap") & kind::VERB, 0);
+        assert_ne!(d.kinds("ve") & kind::CLOSED, 0);
+        assert_ne!(d.kinds("ankara") & kind::PROPER, 0);
+        assert_eq!(
+            d.kinds("gelmek"),
+            0,
+            "verbs are stored as roots, not infinitives"
+        );
+        assert_eq!(d.kinds("xyz"), 0);
+    }
+
+    #[test]
+    fn embedded_alternations() {
+        let d = RootDict::embedded();
+        assert_eq!(d.alternation("şehr"), Some("şehir"));
+        assert_eq!(d.alternation("burn"), Some("burun"));
+        assert_eq!(d.alternation("hakk"), Some("hak"));
+        assert_eq!(d.alternation("hanımel"), Some("hanımeli"));
+        assert_eq!(d.alternation("şehir"), None);
     }
 }

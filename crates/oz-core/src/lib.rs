@@ -1,4 +1,5 @@
 pub mod harmony;
+mod lexicon;
 pub mod mutation;
 pub mod stemmer;
 pub mod suffix;

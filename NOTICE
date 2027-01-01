@@ -1,0 +1,7 @@
+Öz Turkish stemmer
+Copyright Öz Contributors. Licensed under the Apache License, Version 2.0.
+
+This product includes data derived from Zemberek-NLP
+(https://github.com/ahmetaa/zemberek-nlp), Copyright 2018 Ahmet A. Akın, Mehmet D. Akın,
+licensed under the Apache License, Version 2.0. The root word list in data/dict/ was converted
+from Zemberek's lexicon files; data/dict/README.md lists the exact files, commit and changes.

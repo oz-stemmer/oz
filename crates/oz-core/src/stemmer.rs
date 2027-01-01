@@ -51,6 +51,22 @@ impl Stemmer {
         }
 
         let normalized = normalize(word);
+
+        // Dictionary hook: stop at a known root when one is found (see `lexicon.rs`).
+        if self.config.dict_validation {
+            if let Some(found) = crate::lexicon::resolve(&normalized, self.config.aggressive) {
+                let confidence = compute_confidence(&found.stem, &found.suffixes);
+                return MorphAnalysis {
+                    input: normalized,
+                    stem: found.stem,
+                    suffixes: found.suffixes,
+                    vowel_harmony_ok: true,
+                    dict_validated: true,
+                    confidence,
+                };
+            }
+        }
+
         let mut current = normalized.clone();
         let mut stripped: Vec<Suffix> = vec![];
 
@@ -159,14 +175,14 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs a dictionary: the word ends like a suffix"]
+    #[cfg_attr(not(feature = "dict"), ignore = "needs the dictionary")]
     fn stem_with_mutation() {
         // After stripping the suffix, devoice_stem normalises to the citation form.
         // "kitabı" → strip "ı" → "kitab" → devoice b→p → "kitap"
         assert_eq!(stemmer().stem("kitabı"), "kitap");
         assert_eq!(stemmer().stem("ayağı"), "ayak");
         assert_eq!(stemmer().stem("ağacı"), "ağaç");
-        assert_eq!(stemmer().stem("kanadı"), "kanat");
+        // "kanadı" is left out: it is also kana+dı ("it bled"), and both readings are valid.
     }
 
     #[test]
@@ -183,7 +199,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs a dictionary: the word ends like a suffix"]
+    #[cfg_attr(not(feature = "dict"), ignore = "needs the dictionary")]
     fn normalize_uppercase_turkish() {
         // İstanbul → istanbul (İ → i)
         let s = stemmer().stem("İstanbul");

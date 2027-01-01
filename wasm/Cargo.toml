@@ -1,6 +1,6 @@
 [package]
 name        = "oz-wasm"
-description = "WASM binding for the Öz Turkish stemmer"
+description = "WebAssembly build of the Öz Turkish stemmer"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true
@@ -8,8 +8,18 @@ license.workspace    = true
 repository.workspace = true
 
 [lib]
-crate-type = ["cdylib"]
+# cdylib is the .wasm file; rlib lets the tests in tests/ call the functions directly.
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 oz-core      = { workspace = true }
-# wasm-bindgen added in Phase 3
+wasm-bindgen = "0.2"
+
+# Only needed for the WebAssembly tests, so native `cargo test` does not build it.
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3"
+
+# wasm-opt settings for `wasm-pack build --profile wasm-release` (wasm-pack uses the "custom"
+# entry for every profile given with --profile). These gave the smallest file of the options tried.
+[package.metadata.wasm-pack.profile.custom]
+wasm-opt = ["-Os", "--strip-producers", "--strip-target-features"]

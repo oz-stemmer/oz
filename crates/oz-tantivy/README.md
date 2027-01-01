@@ -15,7 +15,7 @@ token filters and a ready analyzer:
   two names: `oz_turkish` (default mode) and `oz_turkish_aggressive`.
 
 **For search, use the aggressive mode.** On the larger test set below (WebFAQ), it raised nDCG@10
-by 0.080 over no stemming. The default mode raised it by 0.075, Snowball by 0.060.
+by 0.081 over no stemming. The default mode raised it by 0.075, Snowball by 0.060.
 
 ## Use it
 
@@ -64,8 +64,8 @@ Things to know:
 ## Does it help search?
 
 Yes. On WebFAQ, a native Turkish test set with 10,000 questions, Snowball raises nDCG@10 by
-0.060 over no stemming and aggressive Öz by 0.080. Aggressive Öz is ahead of Snowball by a small
-but clear margin: +0.020 (95% interval +0.016 to +0.025).
+0.060 over no stemming and aggressive Öz by 0.081. Aggressive Öz is ahead of Snowball by a small
+but clear margin: +0.021 (95% interval +0.017 to +0.025).
 
 ### How we scored
 
@@ -125,12 +125,12 @@ have their section path as the title.
 | No stemming | 0.475 [0.467, 0.484] | | 0.820 [0.813, 0.828] | |
 | Turkish lowercase only | 0.478 [0.469, 0.486] | +0.002 [+0.001, +0.004] | 0.821 [0.814, 0.829] | +0.001 [−0.001, +0.003] |
 | Snowball | 0.535 [0.527, 0.544] | +0.060 [+0.055, +0.065] | 0.880 [0.874, 0.886] | +0.060 [+0.054, +0.066] |
-| Öz, default | 0.550 [0.541, 0.558] | +0.075 [+0.069, +0.080] | 0.886 [0.880, 0.892] | +0.066 [+0.060, +0.072] |
-| Öz, aggressive | 0.556 [0.547, 0.564] | +0.080 [+0.075, +0.086] | 0.896 [0.890, 0.902] | +0.076 [+0.069, +0.082] |
+| Öz, default | 0.550 [0.542, 0.559] | +0.075 [+0.070, +0.081] | 0.887 [0.881, 0.893] | +0.067 [+0.061, +0.073] |
+| Öz, aggressive | 0.556 [0.548, 0.565] | +0.081 [+0.075, +0.087] | 0.896 [0.890, 0.902] | +0.076 [+0.070, +0.082] |
 
-Aggressive Öz minus Snowball: nDCG@10 +0.020 [+0.016, +0.025], Recall@100 +0.016 [+0.011,
-+0.020]. Default Öz minus Snowball: nDCG@10 +0.015 [+0.010, +0.019], Recall@100 +0.006 [+0.001,
-+0.011]. All four ranges are above 0.
+Aggressive Öz minus Snowball: nDCG@10 +0.021 [+0.017, +0.025], Recall@100 +0.016 [+0.011,
++0.021]. Default Öz minus Snowball: nDCG@10 +0.015 [+0.011, +0.020], Recall@100 +0.007 [+0.002,
++0.012]. All four ranges are above 0.
 
 ### Results: Turkish RAG Eval, 58 questions
 
@@ -139,17 +139,17 @@ Aggressive Öz minus Snowball: nDCG@10 +0.020 [+0.016, +0.025], Recall@100 +0.01
 | No stemming | 0.394 [0.296, 0.496] | | 0.845 [0.741, 0.931] | |
 | Turkish lowercase only | 0.393 [0.295, 0.495] | −0.001 [−0.002, +0.000] | 0.845 [0.741, 0.931] | +0.000 [+0.000, +0.000] |
 | Snowball | 0.467 [0.359, 0.576] | +0.073 [−0.003, +0.155] | 0.897 [0.810, 0.966] | +0.052 [−0.034, +0.138] |
-| Öz, default | 0.527 [0.421, 0.633] | +0.133 [+0.044, +0.230] | 0.914 [0.828, 0.983] | +0.069 [−0.017, +0.172] |
-| Öz, aggressive | 0.527 [0.419, 0.636] | +0.133 [+0.043, +0.231] | 0.931 [0.862, 0.983] | +0.086 [+0.000, +0.172] |
+| Öz, default | 0.533 [0.427, 0.637] | +0.139 [+0.051, +0.235] | 0.914 [0.828, 0.983] | +0.069 [−0.017, +0.172] |
+| Öz, aggressive | 0.534 [0.428, 0.640] | +0.140 [+0.055, +0.234] | 0.931 [0.862, 0.983] | +0.086 [+0.000, +0.172] |
 
-Aggressive Öz minus Snowball: nDCG@10 +0.060 [+0.001, +0.122], Recall@100 +0.034 [−0.034,
-+0.103]. With only 58 questions the ranges are wide; the first only just stays above 0.
+Aggressive Öz minus Snowball: nDCG@10 +0.067 [+0.011, +0.128], Recall@100 +0.034 [−0.034,
++0.103]. With only 58 questions the ranges are wide.
 
 ### What the numbers say
 
 - **Stemming helps Turkish search.** On WebFAQ, Snowball adds 0.060 to nDCG@10 and Öz adds 0.075
-  (default) and 0.080 (aggressive). On the 58 reworded questions, both Öz modes have a clear gain
-  in nDCG@10 over no stemming (+0.133); Snowball's gain (+0.073) is not clear.
+  (default) and 0.081 (aggressive). On the 58 reworded questions, both Öz modes have a clear gain
+  in nDCG@10 over no stemming (+0.139 and +0.140); Snowball's gain (+0.073) is not clear.
 - **Öz is a little ahead of Snowball.** On WebFAQ the gap is small but clear in both modes. On
   the small set it is larger but less certain.
 - **The two Öz modes are close.** The built-in word list lets the default mode remove all the
@@ -160,8 +160,8 @@ Aggressive Öz minus Snowball: nDCG@10 +0.060 [+0.001, +0.122], Recall@100 +0.03
   as `KREDİ KARTI`. It breaks English words and brand names in capitals: `EXPEDIA` becomes
   `expedıa` and no longer matches `Expedia`.
 - **Öz merges more word forms than Snowball.** Distinct words in the WebFAQ index: no stemming
-  200,831; Turkish lowercase only 198,740; Snowball 96,791; Öz default 83,565; Öz aggressive
-  74,952.
+  200,831; Turkish lowercase only 198,740; Snowball 96,791; Öz default 84,637; Öz aggressive
+  75,993.
 
 ### Limits
 

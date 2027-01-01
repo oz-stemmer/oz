@@ -39,6 +39,59 @@ python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
   --stemmer target/release/oz --threshold 0.71
 ```
 
+### On new text (held-out test)
+
+Test set: 17,895 different words from real sentences, taken from the test part of eight
+Universal Dependencies Turkish treebanks (release 2.19). The lemma (dictionary form) of every
+word was marked by hand; in some treebanks it was converted from an older hand marking. The rules
+and the word list were not tuned on these sentences. Only 153 of the words (0.9%) also appear in
+the project's own set; without them Öz gets 75.9%.
+[`data/heldout/README.md`](data/heldout/README.md) gives the sources, the rules and the licence.
+
+| Stemmer | Matches the treebank lemma | 95% interval | Running words | Search view: precision | Search view: recall |
+|---|---|---|---|---|---|
+| Word returned unchanged | 4,044 of 17,895 (22.6%) | 21.4% to 24.0% | 49.6% | none joined | 0.0% |
+| Snowball Turkish (`snowballstemmer` 3.2.1) | 9,080 of 17,895 (50.7%) | 48.5% to 53.3% | 60.2% | 79.2% | 15.2% |
+| **Öz, default mode** | **13,606 of 17,895 (76.0%)** | 74.7% to 77.3% | 85.9% | 86.6% | 42.4% |
+| Öz, `--aggressive` | 13,530 of 17,895 (75.6%) | 74.2% to 76.9% | 85.3% | 82.9% | 45.1% |
+
+- **How to read it.** "Matches the treebank lemma" counts each different word once. "Running
+  words" counts every word of the text, so common words weigh more. The 95% intervals allow for
+  the fact that forms of the same lemma go together: they resample whole lemma groups.
+- **On new text Öz is well ahead of Snowball.** It gets 76.0% against Snowball's 50.7%, which is
+  25.3 points higher (95% interval 23.4 to 27.0). It is ahead in all eight treebanks, by 23.4 to
+  28.3 points. Before the word list it got 33.9%.
+- **On running text** Öz gets 85.9% of words right; returning every word unchanged gets 49.6%.
+- **Words that need no change are mostly left alone now.** 639 words that are already a lemma
+  still lose letters (724 with `--aggressive`), against 2,538 before the word list.
+- **Most errors left are endings the suffix table does not know.** The stem is longer than the
+  lemma for 2,765 words: `iyiydi`, `olan`, `olduğu`, and pronoun forms such as `bana` and
+  `senin`.
+- **`--aggressive` now stops at a known root.** Its stem is shorter than the lemma for 899 words
+  (6,167 before). It does not beat the default mode here, because the treebanks keep many derived
+  words whole (`satıcı`).
+- **Verbs:** Öz gets 64.2% of verbs right (66.0% with `--aggressive`), Snowball 14.5%.
+- **Search view.** This asks whether forms of the same word get the same stem (recall) and
+  whether words that get the same stem really belong together (precision), over every pair of
+  words. Öz's default mode joins 42.4% of the pairs that belong together, and 86.6% of the pairs
+  it joins are right. `--aggressive` gives 45.1% and 82.9%, Snowball 15.2% and 79.2%.
+- **The treebanks are not perfect.** A hand check of 100 words found 6 wrong lemmas, so no
+  stemmer can reach 100%. Treebanks also differ on derived words: BOUN keeps `güçlü` whole, Penn
+  often gives `güç`.
+- **The word list may flatter these numbers.** We did not check whether the treebank lemmas were
+  made with help from Zemberek, the source of the word list.
+- CI runs this test on every pull request and shows the numbers in the job summary. It does not
+  block a merge.
+
+Reproduce (the download is about 6 MB):
+
+```bash
+python3 scripts/fetch_heldout.py
+pip install snowballstemmer==3.2.1
+cargo build --release -p oz-cli
+python3 scripts/eval_heldout.py --stemmer target/release/oz --json heldout-results.json
+```
+
 ## Use it
 
 ```bash
@@ -82,9 +135,11 @@ assert_eq!(stemmer.stem("evler"), "ev");
 
 ## Next steps
 
-1. Test on text that was not used to write the rules.
-2. Add word frequencies, so that Öz can choose between two readings (`verdi`, a rare noun in the
+1. Add word frequencies, so that Öz can choose between two readings (`verdi`, a rare noun in the
    list, or `ver` with the past tense).
+2. Raise the held-out score further. Most errors left are endings missing from the suffix table
+   (`iyiydi`, `olan`, `olduğu`) and pronoun forms (`bana`, `senin`). Do not tune the rules on the
+   held-out set itself.
 3. Finish the Python binding.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a test word.

@@ -6,3 +6,9 @@ node_modules/
 __pycache__/
 *.pyc
 .env
+
+# Held-out test set: downloaded and built by scripts/fetch_heldout.py (CC BY-SA 4.0 data)
+data/heldout/raw/
+data/heldout/heldout.tsv
+data/heldout/build_stats.json
+heldout-results.json

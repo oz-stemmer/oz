@@ -1,11 +1,15 @@
 [package]
 name        = "oz-cli"
-description = "CLI tool for the Öz Turkish stemmer"
+description = "Command-line tool for the Öz Turkish stemmer: reads words, prints their stems"
+readme      = "README.md"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true
 license.workspace    = true
 repository.workspace = true
+rust-version.workspace = true
+keywords.workspace   = true
+categories  = ["command-line-utilities", "text-processing"]
 
 [[bin]]
 name = "oz"

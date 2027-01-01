@@ -1,0 +1,76 @@
+name: Release checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  docs:
+    name: Docs build without warnings
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: cargo doc
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --no-deps --all-features
+
+  features:
+    name: oz-core with each feature set
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: No default features
+        run: cargo test -p oz-core --no-default-features
+      - name: All features
+        run: cargo test -p oz-core --all-features
+
+  msrv:
+    name: Oldest supported Rust (1.82)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.82
+      - name: Check the published crates
+        run: cargo check -p oz-core -p oz-dict -p oz-cli
+
+  package:
+    name: crates.io dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Package and build oz-dict, oz-core and oz-cli as crates.io would
+        run: cargo publish --dry-run --locked -p oz-dict -p oz-core -p oz-cli
+
+  fuzz:
+    name: Fuzz the stemmer (2 minutes)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rustfmt
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-fuzz
+      - name: Format check
+        run: cargo fmt --manifest-path fuzz/Cargo.toml -- --check
+      - name: Fuzz
+        run: cargo fuzz run stem -- -max_total_time=120
+      - name: Keep the failing input
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fuzz-artifacts
+          path: fuzz/artifacts

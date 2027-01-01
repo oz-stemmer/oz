@@ -1,3 +1,5 @@
+#![doc = include_str!("../README.md")]
+
 pub mod harmony;
 pub mod mutation;
 pub mod stemmer;

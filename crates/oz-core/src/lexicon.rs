@@ -335,9 +335,8 @@ mod tests {
             .map(|s| (s.stem, s.label))
             .collect();
         assert!(found.contains(&("okul", "Dat")));
-        assert!(found.contains(&("oku", "Ins")));
-        // strip_one, used by the rules alone, picks the longest form that Turkish allows
-        // after the stem: the instrumental -la does not follow a vowel, so not oku+la.
+        // The instrumental -la does not follow a vowel, so okula is never oku+la.
+        assert!(!found.contains(&("oku", "Ins")));
         assert_eq!(crate::suffix::strip_one("okula").unwrap().0, "okul");
     }
 

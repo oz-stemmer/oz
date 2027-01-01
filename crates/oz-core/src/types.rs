@@ -7,7 +7,8 @@ pub struct StemmerConfig {
     /// When false (default), stops at the first valid stem (RAG/precision).
     pub aggressive: bool,
 
-    /// Maximum characters a word may have; longer tokens are returned as-is.
+    /// Maximum length of a word in bytes (UTF-8), measured after trimming; longer words are
+    /// returned as they are, without lower-casing.
     pub max_word_len: usize,
 
     /// Confidence below which the ML fallback is invoked (0.0–1.0).
@@ -41,11 +42,13 @@ pub struct Suffix {
 /// Full morphological decomposition of one word.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MorphAnalysis {
-    /// Original input word.
+    /// The input word after trimming and Turkish lower-casing. A word that is too long or has
+    /// no vowel is kept as it was, only trimmed.
     pub input: String,
     /// Identified stem.
     pub stem: String,
-    /// Ordered list of stripped suffixes (innermost first).
+    /// Stripped suffixes in the order they were removed: the last suffix of the word comes
+    /// first.
     pub suffixes: Vec<Suffix>,
     /// Harmony satisfied across the entire word.
     pub vowel_harmony_ok: bool,

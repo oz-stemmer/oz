@@ -15,13 +15,13 @@ edition     = "2021"
 authors     = ["Öz Contributors"]
 license     = "Apache-2.0"
 repository  = "https://github.com/oz-stemmer/oz"
-homepage    = "https://github.com/oz-stemmer/oz"
+rust-version = "1.82"
 keywords    = ["turkish", "nlp", "stemmer", "morphology", "text"]
 categories  = ["text-processing", "algorithms"]
 
 [workspace.dependencies]
-oz-core = { path = "crates/oz-core" }
-oz-dict = { path = "crates/oz-dict" }
+oz-core = { path = "crates/oz-core", version = "0.1.0" }
+oz-dict = { path = "crates/oz-dict", version = "0.1.0" }
 
 rayon    = "1.10"
 serde    = { version = "1", features = ["derive"] }

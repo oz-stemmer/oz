@@ -1,12 +1,19 @@
 [package]
 name        = "oz-dict"
-description = "Compiled FST dictionary validator for Öz Turkish stemmer"
+description = "Turkish root word list (compiled FST) for the Öz stemmer"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true
 license.workspace    = true
 repository.workspace = true
+rust-version.workspace = true
+keywords.workspace   = true
+categories.workspace = true
+build       = "build.rs"
 
 [dependencies]
 fst       = { workspace = true }
 thiserror = { workspace = true }
+
+[build-dependencies]
+fst       = { workspace = true }

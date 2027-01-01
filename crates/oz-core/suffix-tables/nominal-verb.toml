@@ -1,0 +1,31 @@
+# Turkish nominal-verb (copula) suffixes: öğretmen+im, evde+yiz.
+# The format is described in README.md in this folder.
+# These share forms with Poss1sg and the verb person endings; the entry read
+# first gives its label.
+
+[[suffix]]
+label   = "NomVerb1sg"
+class   = "NominalVerb"
+surface = "(y)Im"
+forms   = ["yim", "yım", "yum", "yüm", "im", "ım", "um", "üm"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "NomVerb2sg"
+class   = "NominalVerb"
+surface = "sIn"
+forms   = ["sin", "sın", "sun", "sün"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "NomVerb1pl"
+class   = "NominalVerb"
+surface = "(y)Iz"
+forms   = ["yiz", "yız", "yuz", "yüz", "iz", "ız", "uz", "üz"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

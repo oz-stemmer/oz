@@ -1,0 +1,39 @@
+# Changelog
+
+All notable changes to this project are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and version numbers follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+The first release is planned as 0.1.0. Nothing is on crates.io yet.
+
+### Added
+
+- `oz-core`: a rule-based Turkish stemmer. Its table has 40 suffix groups: plural, possessives,
+  noun cases, verb tenses, person endings and common derivations. It checks vowel harmony before
+  it removes a suffix, and it restores the final consonant afterwards (`kitab` becomes `kitap`).
+- Two modes. The default mode removes suffixes until it reaches a known root and keeps that word;
+  the aggressive mode also removes derivational suffixes (`evli` becomes `ev`). A word with no
+  known root goes to the rules alone: one suffix in the default mode, up to eight in the
+  aggressive mode.
+- `Stemmer::analyze` returns the stem, the removed suffixes and a simple confidence score.
+- `oz-cli`: the `oz` command. It reads one word per line and prints the stem, with
+  `--aggressive` and `--json` options.
+- `oz-dict`: a list of 32,758 Turkish roots converted from the Zemberek-NLP lexicon (Apache 2.0),
+  compiled into a finite-state transducer (FST) at build time. The stemmer uses it by default
+  (`dict` feature), so `trafik` and `ankara` stay whole and `şehre` gives `şehir`.
+  `scripts/build_dict.py --source` replaces it with another list.
+- A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
+  that accuracy on it stays at or above 71%.
+- Property tests and a fuzz target. They check that the stemmer never panics, always finishes,
+  never returns a stem longer than the input, and gives the same answer every time.
+- Package details for crates.io, a security policy and this changelog.
+
+### Known limits
+
+- The word list has no word frequencies, so it cannot choose between two readings: `sudan` is read
+  as the country, not `su` with a suffix.
+- For a word with no known root, stemming the stem again can remove more, because the default mode
+  then removes one suffix per call.
+- `oz-ml`, `oz-service` and `oz-wasm` are placeholders.

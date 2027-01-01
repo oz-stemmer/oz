@@ -34,389 +34,87 @@ pub struct SuffixDef {
 
 /// Built-in suffix table, covering the most frequent Turkish inflectional suffixes.
 ///
-/// Ordering: longer / more specific first within each conceptual group.
+/// It is generated at build time from the TOML files in
+/// `crates/oz-core/suffix-tables/` (see the README there), so the suffixes live
+/// in one place and cost nothing to load at run time.
+///
 /// The FSM walker tries each suffix and keeps the longest match that satisfies
-/// harmony and minimum-syllable constraints.
-pub static SUFFIX_TABLE: &[SuffixDef] = &[
-    // ── Plural ────────────────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Plural",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["ler", "lar"],
-        min_stem_syllables: 1,
-    },
-    // ── Possessive (3sg) ──────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Poss3sg",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::S, // vowel-final stems: araba+s+ı
-        forms: &["si", "sı", "su", "sü", "i", "ı", "u", "ü"],
-        min_stem_syllables: 1,
-    },
-    // ── Possessive (1sg) ──────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Poss1sg",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["im", "ım", "um", "üm"],
-        min_stem_syllables: 1,
-    },
-    // ── Possessive (2sg) ──────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Poss2sg",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["in", "ın", "un", "ün"],
-        min_stem_syllables: 1,
-    },
-    // ── Possessive (1pl, 2pl) ─────────────────────────────────────────────────
-    SuffixDef {
-        label: "Poss1pl",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["imiz", "ımız", "umuz", "ümüz", "miz", "mız", "muz", "müz"],
-        min_stem_syllables: 1,
-    },
-    SuffixDef {
-        label: "Poss2pl",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["iniz", "ınız", "unuz", "ünüz", "niz", "nız", "nuz", "nüz"],
-        min_stem_syllables: 1,
-    },
-    // ── Accusative ────────────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Acc",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::Y, // vowel-final stems: araba+y+ı
-        forms: &["yi", "yı", "yu", "yü", "i", "ı", "u", "ü"],
-        min_stem_syllables: 1,
-    },
-    // ── Dative ────────────────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Dat",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::Y,
-        forms: &["ye", "ya", "e", "a"],
-        min_stem_syllables: 1,
-    },
-    // ── Locative ──────────────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Loc",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["de", "da", "te", "ta"],
-        min_stem_syllables: 1,
-    },
-    // ── Ablative ──────────────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Abl",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["den", "dan", "ten", "tan"],
-        min_stem_syllables: 1,
-    },
-    // ── Genitive ──────────────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Gen",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["nin", "nın", "nun", "nün", "in", "ın", "un", "ün"],
-        min_stem_syllables: 1,
-    },
-    // ── Instrumental / Comitative ─────────────────────────────────────────────
-    SuffixDef {
-        label: "Ins",
-        class: SuffixClass::NounInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yle", "yla", "le", "la"],
-        min_stem_syllables: 1,
-    },
-    // ── Nominal-verb copular (present) ────────────────────────────────────────
-    SuffixDef {
-        label: "NomVerb1sg",
-        class: SuffixClass::NominalVerb,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yim", "yım", "yum", "yüm", "im", "ım", "um", "üm"],
-        min_stem_syllables: 1,
-    },
-    SuffixDef {
-        label: "NomVerb2sg",
-        class: SuffixClass::NominalVerb,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["sin", "sın", "sun", "sün"],
-        min_stem_syllables: 1,
-    },
-    SuffixDef {
-        label: "NomVerb1pl",
-        class: SuffixClass::NominalVerb,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yiz", "yız", "yuz", "yüz", "iz", "ız", "uz", "üz"],
-        min_stem_syllables: 1,
-    },
-    // ── Derivational: noun→noun diminutive ───────────────────────────────────
-    SuffixDef {
-        label: "Dim",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["cik", "cık", "cuk", "cük", "çik", "çık", "çuk", "çük"],
-        min_stem_syllables: 1,
-    },
-    // ── Derivational: noun→adjective -li ─────────────────────────────────────
-    SuffixDef {
-        label: "With",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["li", "lı", "lu", "lü"],
-        min_stem_syllables: 1,
-    },
-    // ── Derivational: noun→adjective -siz ────────────────────────────────────
-    SuffixDef {
-        label: "Without",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["siz", "sız", "suz", "süz"],
-        min_stem_syllables: 1,
-    },
-    // ── Derivational: noun→noun -lik ─────────────────────────────────────────
-    SuffixDef {
-        label: "Ness",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["lik", "lık", "luk", "lük"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: progressive -iyor ──────────────────────────────────────────────
-    SuffixDef {
-        label: "Prog",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::Any,
-        buffer: Buffer::None,
-        forms: &["iyor", "ıyor", "uyor", "üyor"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: definite past -dı ───────────────────────────────────────────────
-    SuffixDef {
-        label: "PastDef",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["di", "dı", "du", "dü", "ti", "tı", "tu", "tü"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: evidential past -miş ────────────────────────────────────────────
-    SuffixDef {
-        label: "PastEv",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["miş", "mış", "muş", "müş"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: aorist (positive) ───────────────────────────────────────────────
-    SuffixDef {
-        label: "AorPos",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["er", "ar", "ir", "ır", "ur", "ür"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: aorist negative -maz ────────────────────────────────────────────
-    SuffixDef {
-        label: "AorNeg",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["mez", "maz"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: future -acak ────────────────────────────────────────────────────
-    SuffixDef {
-        label: "Fut",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yacak", "yecek", "acak", "ecek"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: conditional -sa ─────────────────────────────────────────────────
-    SuffixDef {
-        label: "Cond",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["sa", "se"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: necessitative -malı ────────────────────────────────────────────
-    SuffixDef {
-        label: "Nec",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["malı", "meli"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: infinitive -mek ────────────────────────────────────────────────
-    SuffixDef {
-        label: "Inf",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["mek", "mak"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: negation -me ───────────────────────────────────────────────────
-    SuffixDef {
-        label: "Neg",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["me", "ma"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: gerund -arak ────────────────────────────────────────────────────
-    SuffixDef {
-        label: "GerDiv",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yarak", "yerek", "arak", "erek"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: gerund -ınca ────────────────────────────────────────────────────
-    SuffixDef {
-        label: "GerWhen",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &[
-            "yınca", "yince", "yunca", "yünce", "ınca", "ince", "unca", "ünce",
-        ],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: gerund -ırken ───────────────────────────────────────────────────
-    SuffixDef {
-        label: "GerWhile",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["ırken", "irken", "urken", "ürken", "arken", "erken"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb person endings ───────────────────────────────────────────────────
-    SuffixDef {
-        label: "P1sg",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yım", "yim", "yum", "yüm", "m"],
-        min_stem_syllables: 1,
-    },
-    SuffixDef {
-        label: "P2sg",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["sin", "sın", "sun", "sün", "n"],
-        min_stem_syllables: 1,
-    },
-    SuffixDef {
-        label: "P1pl",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yız", "yiz", "yuz", "yüz", "k"],
-        min_stem_syllables: 1,
-    },
-    SuffixDef {
-        label: "P2pl",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["siniz", "sınız", "sunuz", "sünüz"],
-        min_stem_syllables: 1,
-    },
-    SuffixDef {
-        label: "P3pl",
-        class: SuffixClass::VerbInflection,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["ler", "lar"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb derivational: causative -dır ────────────────────────────────────
-    SuffixDef {
-        label: "Caus",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb derivational: passive -il ───────────────────────────────────────
-    SuffixDef {
-        label: "Pass",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["ıl", "il", "ul", "ül"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb derivational: reflexive -in ─────────────────────────────────────
-    SuffixDef {
-        label: "Refl",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["ın", "in", "un", "ün"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb derivational: reciprocal -iş ────────────────────────────────────
-    SuffixDef {
-        label: "Recip",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["ış", "iş", "uş", "üş"],
-        min_stem_syllables: 1,
-    },
-    // ── Verb: agent noun -ıcı ─────────────────────────────────────────────────
-    SuffixDef {
-        label: "VerbAgent",
-        class: SuffixClass::Derivational,
-        harmony: HarmonyReq::MatchBackness,
-        buffer: Buffer::None,
-        forms: &["yıcı", "yici", "yucu", "yücü", "ıcı", "ici", "ucu", "ücü"],
-        min_stem_syllables: 1,
-    },
-];
+/// harmony and minimum-syllable constraints. When two entries match with forms
+/// of the same length, the entry that comes first in the table wins.
+pub static SUFFIX_TABLE: &[SuffixDef] = include!(concat!(env!("OUT_DIR"), "/suffix_table.rs"));
+
+/// One way to remove a suffix from the end of a word.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Strip<'a> {
+    /// What is left of the word.
+    pub stem: &'a str,
+    /// Label of the suffix table entry.
+    pub label: &'static str,
+    /// The surface form that was removed.
+    pub form: &'static str,
+}
+
+/// Every suffix that can be removed from the end of `word`, in table order: each form that ends
+/// the word, leaves a non-empty stem with enough syllables and satisfies vowel harmony.
+///
+/// The dictionary search (`lexicon.rs`) uses these and checks each stem against the root list.
+/// The rules alone ([`strip_one_where`]) also require `follows_suffix_rules`.
+pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
+    SUFFIX_TABLE.iter().flat_map(move |def| {
+        def.forms
+            .iter()
+            .filter_map(move |&form| accept(word, def, form))
+    })
+}
+
+fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Strip<'a>> {
+    if !word.ends_with(form) {
+        return None;
+    }
+
+    let candidate = &word[..word.len() - form.len()];
+    if candidate.is_empty() {
+        return None;
+    }
+
+    if crate::harmony::syllable_count(candidate) < def.min_stem_syllables {
+        return None;
+    }
+
+    // Vowel harmony check: compare last vowel of candidate vs first vowel of suffix.
+    // Voicing-assimilated locative/ablative (te/ta/de/da) are separate allomorphs in the table.
+    let stem_last_v = last_vowel(candidate);
+    if let Some(sv) = form.chars().find(|&c| crate::harmony::is_vowel(c)) {
+        if !crate::harmony::harmony_ok(stem_last_v, vowel_features(sv), def.harmony) {
+            return None;
+        }
+    }
+
+    Some(Strip {
+        stem: candidate,
+        label: def.label,
+        form,
+    })
+}
+
+/// The checks the rule engine adds to [`strips`] when no known root guides the split: rounding
+/// harmony for high suffix vowels, and the form Turkish uses after this stem ending (see
+/// `allomorph.rs`).
+fn follows_suffix_rules(def: &SuffixDef, strip: &Strip) -> bool {
+    if let Some(sv) = strip.form.chars().find(|&c| crate::harmony::is_vowel(c)) {
+        if def.harmony != HarmonyReq::Any && !roundness_ok(last_vowel(strip.stem), sv) {
+            return false;
+        }
+    }
+    // The form must be the one Turkish uses after this stem ending.
+    form_fits_stem(def.label, strip.form, strip.stem)
+}
 
 /// Try to strip one suffix layer from `word`.
 ///
 /// Returns `Some((candidate_stem, suffix_label))` for the longest matching
-/// suffix that satisfies harmony, or `None` if no suffix applies.
+/// suffix that satisfies harmony and the suffix rules in `allomorph.rs`, or `None`
+/// if no suffix applies.
 pub fn strip_one(word: &str) -> Option<(String, &'static str)> {
     strip_one_where(word, |_| true).map(|(stem, labels)| (stem, labels[0]))
 }
@@ -437,37 +135,10 @@ pub fn strip_one_where(
             continue;
         }
         for &form in def.forms {
-            if !word.ends_with(form) {
+            let Some(strip) = accept(word, def, form) else {
                 continue;
-            }
-
-            let stem_end = word.len() - form.len();
-            let candidate = &word[..stem_end];
-
-            if candidate.is_empty() {
-                continue;
-            }
-
-            let stem_syllables = crate::harmony::syllable_count(candidate);
-            if stem_syllables < def.min_stem_syllables {
-                continue;
-            }
-
-            // Vowel harmony check: compare last vowel of candidate vs first vowel of suffix.
-            let stem_last_v = last_vowel(candidate);
-            let suf_first_v = form.chars().find(|&c| crate::harmony::is_vowel(c));
-            if let Some(sv) = suf_first_v {
-                let suf_features = vowel_features(sv);
-                if !crate::harmony::harmony_ok(stem_last_v, suf_features, def.harmony) {
-                    continue;
-                }
-                if def.harmony != HarmonyReq::Any && !roundness_ok(stem_last_v, sv) {
-                    continue;
-                }
-            }
-
-            // The form must be the one Turkish uses after this stem ending.
-            if !form_fits_stem(def.label, form, candidate) {
+            };
+            if !follows_suffix_rules(def, &strip) {
                 continue;
             }
 

@@ -1,0 +1,114 @@
+# Turkish noun inflectional suffixes
+# The format is described in README.md in this folder.
+# Order matters: when two entries match with forms of the same length, the
+# entry read first gives its label (Poss3sg before Acc, Poss2sg before Gen).
+
+[[suffix]]
+label   = "Plural"
+class   = "NounInflection"
+surface = "lAr"
+forms   = ["ler", "lar"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Poss3sg"
+class   = "NounInflection"
+surface = "sI"
+forms   = ["si", "sı", "su", "sü", "i", "ı", "u", "ü"]
+harmony = "MatchBackness"
+buffer  = "S"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Poss1sg"
+class   = "NounInflection"
+surface = "Im"
+forms   = ["im", "ım", "um", "üm"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Poss2sg"
+class   = "NounInflection"
+surface = "In"
+forms   = ["in", "ın", "un", "ün"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# Plural possessives. After a vowel they lose their first vowel: ev+imiz but
+# oda+mız, ev+iniz but oda+nız.
+[[suffix]]
+label   = "Poss1pl"
+class   = "NounInflection"
+surface = "ImIz"
+forms   = ["imiz", "ımız", "umuz", "ümüz", "miz", "mız", "muz", "müz"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Poss2pl"
+class   = "NounInflection"
+surface = "InIz"
+forms   = ["iniz", "ınız", "unuz", "ünüz", "niz", "nız", "nuz", "nüz"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Acc"
+class   = "NounInflection"
+surface = "I"
+forms   = ["yi", "yı", "yu", "yü", "i", "ı", "u", "ü"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Dat"
+class   = "NounInflection"
+surface = "A"
+forms   = ["ye", "ya", "e", "a"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Loc"
+class   = "NounInflection"
+surface = "DA"
+forms   = ["de", "da", "te", "ta"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Abl"
+class   = "NounInflection"
+surface = "DAn"
+forms   = ["den", "dan", "ten", "tan"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Gen"
+class   = "NounInflection"
+surface = "nIn"
+forms   = ["nin", "nın", "nun", "nün", "in", "ın", "un", "ün"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Ins"
+class   = "NounInflection"
+surface = "ylA"
+forms   = ["yle", "yla", "le", "la"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

@@ -24,6 +24,23 @@ impl Stemmer {
     }
 
     /// Stem a single word, returning the stem string.
+    ///
+    /// The word is trimmed and lower-cased with Turkish rules (`I` becomes `ı`, `İ` becomes `i`)
+    /// before suffixes are removed. The stem never has more characters than the input.
+    ///
+    /// With the built-in word list (the `dict` feature, on by default), suffixes come off until a
+    /// known root is reached: `kitaplardan` gives `kitap`. For a word with no known root, or
+    /// without the feature, the default mode removes one suffix per call, so `stem(stem(w))` is
+    /// not always `stem(w)`.
+    ///
+    /// ```
+    /// use oz_core::Stemmer;
+    ///
+    /// let stemmer = Stemmer::default();
+    /// assert_eq!(stemmer.stem("evler"), "ev");
+    /// assert_eq!(stemmer.stem("EVLER"), "ev");
+    /// assert_eq!(stemmer.stem("kitaplar"), "kitap");
+    /// ```
     pub fn stem(&self, word: &str) -> String {
         self.analyze(word).stem
     }
@@ -36,6 +53,15 @@ impl Stemmer {
     }
 
     /// Full morphological analysis of a single word.
+    ///
+    /// ```
+    /// use oz_core::Stemmer;
+    ///
+    /// let analysis = Stemmer::default().analyze("evler");
+    /// assert_eq!(analysis.stem, "ev");
+    /// assert_eq!(analysis.suffixes[0].surface, "ler");
+    /// assert_eq!(analysis.suffixes[0].label, "Plural");
+    /// ```
     pub fn analyze(&self, word: &str) -> MorphAnalysis {
         let word = word.trim();
 
@@ -52,6 +78,22 @@ impl Stemmer {
         }
 
         let normalized = normalize(word);
+
+        // Dictionary hook: stop at a known root when one is found (see `lexicon.rs`).
+        if self.config.dict_validation {
+            if let Some(found) = crate::lexicon::resolve(&normalized, self.config.aggressive) {
+                let confidence = compute_confidence(&found.stem, &found.suffixes);
+                return MorphAnalysis {
+                    input: normalized,
+                    stem: found.stem,
+                    suffixes: found.suffixes,
+                    vowel_harmony_ok: true,
+                    dict_validated: true,
+                    confidence,
+                };
+            }
+        }
+
         let mut current = normalized.clone();
         let mut stripped: Vec<Suffix> = vec![];
 
@@ -274,9 +316,19 @@ mod tests {
         Stemmer::default()
     }
 
-    fn aggressive() -> Stemmer {
+    // The rule engine alone, without the root list. The rule tests below use these, because
+    // with the root list a known word never reaches the rules.
+    fn rules() -> Stemmer {
+        Stemmer::new(StemmerConfig {
+            dict_validation: false,
+            ..Default::default()
+        })
+    }
+
+    fn rules_aggressive() -> Stemmer {
         Stemmer::new(StemmerConfig {
             aggressive: true,
+            dict_validation: false,
             ..Default::default()
         })
     }
@@ -292,7 +344,7 @@ mod tests {
     #[test]
     fn one_syllable_stems_keep_g_breve() {
         check(
-            &stemmer(),
+            &rules(),
             &[
                 ("bağlar", "bağ"),
                 ("çağda", "çağ"),
@@ -301,13 +353,13 @@ mod tests {
             ],
         );
         // two or more syllables: the ğ comes from k
-        check(&stemmer(), &[("bıçağı", "bıçak"), ("yaprağa", "yaprak")]);
+        check(&rules(), &[("bıçağı", "bıçak"), ("yaprağa", "yaprak")]);
     }
 
     #[test]
     fn suffix_form_must_fit_the_stem_ending() {
         check(
-            &stemmer(),
+            &rules(),
             &[
                 // the instrumental -lA follows consonants only, so these are dative -A
                 ("yola", "yol"),
@@ -330,7 +382,7 @@ mod tests {
     #[test]
     fn short_person_endings_only_after_past_or_conditional() {
         check(
-            &stemmer(),
+            &rules(),
             &[
                 ("bebek", "bebek"),
                 ("erkek", "erkek"),
@@ -340,21 +392,21 @@ mod tests {
         );
         // the -DI or -sA before the ending must itself be well formed
         check(
-            &stemmer(),
+            &rules(),
             &[
                 ("insan", "insan"),
                 ("pratik", "pratik"),
                 ("kritik", "kritik"),
             ],
         );
-        check(&aggressive(), &[("geldik", "gel"), ("gelsem", "gel")]);
+        check(&rules_aggressive(), &[("geldik", "gel"), ("gelsem", "gel")]);
     }
 
     #[test]
     fn high_suffix_vowels_copy_roundness() {
-        check(&stemmer(), &[("kabul", "kabul"), ("sabun", "sabun")]);
+        check(&rules(), &[("kabul", "kabul"), ("sabun", "sabun")]);
         check(
-            &stemmer(),
+            &rules(),
             &[("gözü", "göz"), ("topu", "top"), ("kızı", "kız")],
         );
     }
@@ -362,7 +414,7 @@ mod tests {
     #[test]
     fn buffer_y_after_vowel_final_verbs() {
         check(
-            &stemmer(),
+            &rules(),
             &[
                 ("başlayacak", "başla"),
                 ("yürüyecek", "yürü"),
@@ -376,7 +428,7 @@ mod tests {
     #[test]
     fn la_verbs_get_their_vowel_back_before_iyor() {
         check(
-            &stemmer(),
+            &rules(),
             &[
                 ("başlıyor", "başla"),
                 ("dinliyor", "dinle"),
@@ -389,7 +441,7 @@ mod tests {
     #[test]
     fn negative_m_before_iyor() {
         check(
-            &aggressive(),
+            &rules_aggressive(),
             &[
                 ("gelmiyor", "gel"),
                 ("anlamıyor", "anla"),
@@ -398,7 +450,7 @@ mod tests {
         );
         // verb roots that end in m keep it; de and ye are the only open-syllable roots
         check(
-            &aggressive(),
+            &rules_aggressive(),
             &[
                 ("gömüyor", "göm"),
                 ("emiyor", "em"),
@@ -411,7 +463,7 @@ mod tests {
     #[test]
     fn copula_dir_after_a_vowel() {
         check(
-            &aggressive(),
+            &rules_aggressive(),
             &[
                 ("gelmektedir", "gel"),
                 ("bulunmaktadır", "bul"),
@@ -423,19 +475,19 @@ mod tests {
     #[test]
     fn dropped_vowel_only_after_noun_endings() {
         // -Irken is a verb ending; bekl and başl must not become bekil and başıl
-        assert_ne!(stemmer().stem("beklerken"), "bekil");
-        assert_ne!(stemmer().stem("başlarken"), "başıl");
+        assert_ne!(rules().stem("beklerken"), "bekil");
+        assert_ne!(rules().stem("başlarken"), "başıl");
     }
 
     #[test]
     fn cok_and_gok_change_k_to_g_breve() {
-        check(&stemmer(), &[("çoğu", "çok"), ("göğe", "gök")]);
+        check(&rules(), &[("çoğu", "çok"), ("göğe", "gök")]);
     }
 
     #[test]
     fn aggressive_mode_keeps_turkish_suffix_order() {
         check(
-            &aggressive(),
+            &rules_aggressive(),
             &[
                 ("odalar", "oda"),    // not od+a+lar: no case before the plural
                 ("kasaya", "kasa"),   // not ka+sa+ya: no -sA before a case
@@ -449,7 +501,7 @@ mod tests {
     #[test]
     fn plural_possessives() {
         check(
-            &stemmer(),
+            &rules(),
             &[
                 ("hepimiz", "hep"),
                 ("ülkemiz", "ülke"),
@@ -461,7 +513,7 @@ mod tests {
     #[test]
     fn dropped_vowel_comes_back() {
         check(
-            &stemmer(),
+            &rules(),
             &[
                 ("fikri", "fikir"),
                 ("ismi", "isim"),
@@ -471,17 +523,14 @@ mod tests {
             ],
         );
         // loanwords that end in such a pair keep it
-        check(&stemmer(), &[("filmi", "film"), ("turizmi", "turizm")]);
+        check(&rules(), &[("filmi", "film"), ("turizmi", "turizm")]);
     }
 
     #[test]
     fn k_after_n_becomes_g() {
-        check(&stemmer(), &[("dengi", "denk"), ("ahengi", "ahenk")]);
+        check(&rules(), &[("dengi", "denk"), ("ahengi", "ahenk")]);
         // loanwords keep their ng
-        check(
-            &stemmer(),
-            &[("mitinge", "miting"), ("holdingi", "holding")],
-        );
+        check(&rules(), &[("mitinge", "miting"), ("holdingi", "holding")]);
     }
 
     #[test]
@@ -496,14 +545,14 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "needs a dictionary: the word ends like a suffix"]
+    #[cfg_attr(not(feature = "dict"), ignore = "needs the dictionary")]
     fn stem_with_mutation() {
         // After stripping the suffix, devoice_stem normalises to the citation form.
         // "kitabı" → strip "ı" → "kitab" → devoice b→p → "kitap"
         assert_eq!(stemmer().stem("kitabı"), "kitap");
         assert_eq!(stemmer().stem("ayağı"), "ayak");
         assert_eq!(stemmer().stem("ağacı"), "ağaç");
-        assert_eq!(stemmer().stem("kanadı"), "kanat");
+        // "kanadı" is left out: it is also kana+dı ("it bled"), and both readings are valid.
     }
 
     #[test]

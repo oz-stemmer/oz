@@ -1,0 +1,9 @@
+# The suffix files, in the order the engine reads them.
+# Order matters only when two entries match with forms of the same length:
+# the entry read first gives its label. See README.md in this folder.
+files = [
+    "noun-inflection.toml",
+    "nominal-verb.toml",
+    "derivational.toml",
+    "verb-inflection.toml",
+]

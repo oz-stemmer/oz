@@ -1,4 +1,4 @@
-//! Compiles `data/dict/roots.tsv` (root -> word classes) and `data/dict/alternations.tsv`
+//! Compiles `data/roots.tsv` (root -> word classes) and `data/alternations.tsv`
 //! (stem shape -> index of its root) into FST maps in `OUT_DIR`, plus the list of those roots as
 //! Rust code. `src/lib.rs` embeds all three.
 
@@ -12,7 +12,7 @@ fn kind_bits(kinds: &str) -> u64 {
             'V' => 2,
             'C' => 4,
             'P' => 8,
-            other => panic!("unknown kind {other:?} in data/dict/roots.tsv"),
+            other => panic!("unknown kind {other:?} in data/roots.tsv"),
         }
     })
 }
@@ -30,14 +30,14 @@ fn rows(text: &str) -> impl Iterator<Item = (&str, &str)> {
 
 fn main() {
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
-    let data = manifest.join("..").join("..").join("data").join("dict");
+    let data = manifest.join("data");
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
     let roots_path = data.join("roots.tsv");
     let alts_path = data.join("alternations.tsv");
     println!("cargo:rerun-if-changed={}", roots_path.display());
     println!("cargo:rerun-if-changed={}", alts_path.display());
 
-    let text = fs::read_to_string(&roots_path).expect("cannot read data/dict/roots.tsv");
+    let text = fs::read_to_string(&roots_path).expect("cannot read data/roots.tsv");
     let mut builder = fst::MapBuilder::memory();
     for (word, kinds) in rows(&text) {
         builder
@@ -46,7 +46,7 @@ fn main() {
     }
     fs::write(out.join("roots.fst"), builder.into_inner().unwrap()).unwrap();
 
-    let text = fs::read_to_string(&alts_path).expect("cannot read data/dict/alternations.tsv");
+    let text = fs::read_to_string(&alts_path).expect("cannot read data/alternations.tsv");
     let mut builder = fst::MapBuilder::memory();
     let mut code = String::from("static ALTERNATION_ROOTS: &[&str] = &[\n");
     for (i, (surface, root)) in rows(&text).enumerate() {

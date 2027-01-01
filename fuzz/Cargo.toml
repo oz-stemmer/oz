@@ -1,0 +1,23 @@
+[package]
+name = "oz-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+oz-core = { path = "../crates/oz-core" }
+
+# Kept out of the main workspace: cargo-fuzz needs a nightly compiler.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "stem"
+path = "fuzz_targets/stem.rs"
+test = false
+doc = false
+bench = false

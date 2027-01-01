@@ -1,7 +1,7 @@
 //! Turkish root word list for the Öz stemmer.
 //!
 //! [`RootDict::embedded`] gives the built-in list: about 33,000 roots taken from the Zemberek-NLP
-//! lexicon (Apache-2.0; see `data/dict/README.md`). The list is compiled into an FST by `build.rs`
+//! lexicon (Apache-2.0; see `data/README.md`). The list is compiled into an FST by `build.rs`
 //! and embedded in the binary, so there is nothing to load at run time.
 //!
 //! [`DictValidator`] is the older, general word-set type; it is kept for callers that bring their

@@ -1,5 +1,5 @@
 # Turkish verb inflectional suffixes
-# DSL keys match noun-inflection.toml schema.
+# The format is described in README.md in this folder.
 
 # ── Tense / aspect ────────────────────────────────────────────────────────────
 
@@ -75,18 +75,7 @@ harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
 
-# ── Negation ──────────────────────────────────────────────────────────────────
-
-[[suffix]]
-label   = "Neg"
-class   = "VerbInflection"
-surface = "mA"
-forms   = ["me", "ma"]
-harmony = "MatchBackness"
-buffer  = "None"
-min_stem_syllables = 1
-
-# ── Non-finite forms ──────────────────────────────────────────────────────────
+# ── Non-finite forms and negation ────────────────────────────────────────────
 
 [[suffix]]
 label   = "Inf"
@@ -98,6 +87,18 @@ buffer  = "None"
 min_stem_syllables = 1
 
 [[suffix]]
+label   = "Neg"
+class   = "VerbInflection"
+surface = "mA"
+forms   = ["me", "ma"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# Written but not used yet: same forms as Neg, PastEv and Fut, which come
+# first and so would keep their labels. Turning these on changes nothing today.
+
+[[suffix]]
 label   = "VerbNoun"
 class   = "VerbInflection"
 surface = "mA"
@@ -105,6 +106,7 @@ forms   = ["me", "ma"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+enabled = false
 
 [[suffix]]
 label   = "PartFut"
@@ -114,6 +116,7 @@ forms   = ["acak", "ecek"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+enabled = false
 
 [[suffix]]
 label   = "PartPast"
@@ -123,6 +126,7 @@ forms   = ["miş", "mış", "muş", "müş"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+enabled = false
 
 [[suffix]]
 label   = "GerDiv"
@@ -193,7 +197,7 @@ min_stem_syllables = 1
 label   = "P3pl"
 class   = "VerbInflection"
 surface = "lAr"
-forms   = ["lar", "ler"]
+forms   = ["ler", "lar"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
@@ -213,10 +217,22 @@ min_stem_syllables = 1
 label   = "Pass"
 class   = "Derivational"
 surface = "Il"
-forms   = ["ıl", "il", "ul", "ül", "l"]
+forms   = ["ıl", "il", "ul", "ül"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# Passive after a vowel-final stem (oku+l+du). Not used yet: a bare "l" would
+# also cut the final l off plain words such as gel and kol.
+[[suffix]]
+label   = "Pass"
+class   = "Derivational"
+surface = "l"
+forms   = ["l"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+enabled = false
 
 [[suffix]]
 label   = "Refl"
@@ -232,6 +248,17 @@ label   = "Recip"
 class   = "Derivational"
 surface = "Iş"
 forms   = ["ış", "iş", "uş", "üş"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# ── Verb → noun ───────────────────────────────────────────────────────────────
+
+[[suffix]]
+label   = "VerbAgent"
+class   = "Derivational"
+surface = "IcI"
+forms   = ["ıcı", "ici", "ucu", "ücü"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1

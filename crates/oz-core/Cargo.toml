@@ -1,14 +1,18 @@
 [package]
 name        = "oz-core"
-description = "Turkish morphological stemmer — Rust core engine"
+description = "Rule-based Turkish stemmer: removes suffixes, checks vowel harmony and restores the final consonant"
+readme      = "README.md"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true
 license.workspace    = true
 repository.workspace = true
-homepage.workspace   = true
+rust-version.workspace = true
 keywords.workspace   = true
 categories.workspace = true
+
+[package.metadata.docs.rs]
+all-features = true
 
 [features]
 default  = ["dict"]
@@ -22,5 +26,8 @@ rayon    = { workspace = true, optional = true }
 serde    = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 
+[dev-dependencies]
+proptest = { version = "1.12", default-features = false, features = ["std"] }
+
 [build-dependencies]
-# build.rs reads suffix-tables and emits FSM; no extra deps needed yet
+# build.rs turns suffix-tables/*.toml into SUFFIX_TABLE; it needs no dependencies

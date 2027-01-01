@@ -65,10 +65,11 @@ mod imp {
         Some(match label {
             "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Acc" | "Dat" | "Loc" | "Abl"
             | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg" | "NomVerb1pl" | "Dim" | "With"
-            | "Without" | "Ness" => Needs::Nominal,
+            | "Without" | "Ness" | "Agent" | "Adv" => Needs::Nominal,
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
-            | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" => Needs::Verb,
+            | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
+            | "VerbNoun" => Needs::Verb,
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).
             "P1sg" | "P2sg" => Needs::Any,
             _ => return None,
@@ -267,6 +268,11 @@ mod imp {
             }
         }
 
+        // A stem shape adds at most one letter where at least one was removed, so this never
+        // fires; it keeps the rule "a stem is never longer than its word" true by construction.
+        if stem.chars().count() > word.chars().count() {
+            return None;
+        }
         Some(Found { stem, suffixes })
     }
 

@@ -129,9 +129,9 @@ assert_eq!(stemmer.stem("evler"), "ev");
 | `crates/oz-core` | The rule engine: suffix table, vowel harmony, consonant changes |
 | `cli` | The `oz` command |
 | `crates/oz-dict` | The root word list, compiled into the binary; used by default |
-| `data/dict` | The word list as text, with its source (Zemberek-NLP, Apache 2.0) and how to rebuild it |
+| `crates/oz-dict/data` | The word list as text, with its source (Zemberek-NLP, Apache 2.0), how to rebuild it and how to use another list |
 | `crates/oz-ml`, `crates/oz-service`, `wasm` | Placeholders |
-| `data/suffix-tables` | The suffixes as TOML. The engine does not read these files yet; its table is in `crates/oz-core/src/suffix.rs` |
+| `crates/oz-core/suffix-tables` | The suffixes as TOML, the only copy. The engine reads them when it is built; the README there explains the format |
 
 ## Next steps
 

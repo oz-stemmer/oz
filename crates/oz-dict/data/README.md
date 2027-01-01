@@ -17,7 +17,7 @@ interjection and the like); `P` proper noun. A root can have several kinds (`kap
 The alternations cover three kinds of change: a dropped vowel (`şehr` for `şehir`), a doubled
 consonant (`hakk` for `hak`) and a compound without its last suffix (`hanımel` for `hanımeli`).
 
-`crates/oz-dict/build.rs` turns both files into FSTs (189,781 and 11,129 bytes) when the crate is
+`build.rs` in this crate turns both files into FSTs (189,781 and 11,129 bytes) when the crate is
 built, and they are embedded in the binary, so nothing is loaded at run time. The release `oz`
 command grew from 336,160 to 583,888 bytes (Apple M1, measured once).
 
@@ -63,7 +63,7 @@ From Zemberek, checked out at the commit above:
 
 ```bash
 python3 scripts/build_dict.py \
-  --zemberek path/to/zemberek-nlp/morphology/src/main/resources/tr --out data/dict
+  --zemberek path/to/zemberek-nlp/morphology/src/main/resources/tr --out crates/oz-dict/data
 ```
 
 The script prints the number of roots and the SHA-256 of each input file, so you can check them
@@ -79,6 +79,6 @@ cargo build --release -p oz-cli
 `my-roots.txt` is UTF-8 text with one root per line: `kitap` alone (a noun), or `gel<TAB>V` with
 the kinds listed above. Give verbs as roots (`gel`, not `gelmek`). Lines starting with `#` are
 skipped. `my-shapes.tsv` is optional, with `şehr<TAB>şehir` lines. Without it, `şehre` gives
-`şehr`, not `şehir`. The script overwrites the two files in `data/dict`, and the next build uses
-them. A word that is not in the list goes to the rules alone. The tests in `crates/oz-dict` check
-for common words of the default list, so they fail with a very small list.
+`şehr`, not `şehir`. The script overwrites the two files in this folder, and the next build uses
+them. A word that is not in the list goes to the rules alone. The tests in this crate check for
+common words of the default list, so they fail with a very small list.

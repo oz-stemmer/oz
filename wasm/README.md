@@ -25,7 +25,7 @@ wasm-opt 130 (gzip figures from `gzip -9`):
 | Build | Bytes | After gzip |
 |---|---|---|
 | **`--profile wasm-release`, the one to use** (opt-level 3, then `wasm-opt -Os`) | **37,063** | **17,475** |
-| The same build with the built-in root list (about 33,000 roots), measured on 2027-01-02 | 295,976 | 183,409 |
+| The same build with the built-in root list (about 33,000 roots) and all the rule changes, measured on 2027-01-02 | 296,457 | 183,927 |
 | Same, but opt-level `"s"` | 38,943 | 18,456 |
 | Same, but opt-level `"z"` | 39,547 | 18,791 |
 | Plain `--release`, where wasm-opt cannot run (see below) | 39,969 | 18,449 |

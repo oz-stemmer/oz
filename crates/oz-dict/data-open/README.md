@@ -60,8 +60,8 @@ The `morphophonemics` column gives the stem shapes: `?` marks a dropped vowel (`
 doubled consonant (`hak"`), and for a compound (`is_compound` is `TRUE`) the column holds the stem
 without its last suffix (`hanımel` for `hanımeli`). A doubled consonant that is also voiced
 (`ret~"`) is spelled voiced (`redd`), as it appears before a suffix. Other voicing marks are not
-needed. An entry whose column does not spell its headword (two such typos exist) gives no stem
-shape.
+needed. An entry whose column does not spell its headword gives no stem shape. Three common
+words have such a typo: `hemşehri`, `üzer` and `veçih`.
 
 **TRmorph.** Each continuation class is mapped to a kind in the same way. The lexc marks are
 turned into letters: `^k ^t ^p ^c ^g` (a consonant that is voiced before a vowel), `^pA` and the

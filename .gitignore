@@ -7,6 +7,7 @@ wasm/pkg/
 node_modules/
 __pycache__/
 *.pyc
+data/bench/*.txt
 .env
 .venv/
 .pytest_cache/

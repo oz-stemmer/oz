@@ -32,6 +32,27 @@ pub struct SuffixDef {
     pub min_stem_syllables: usize,
 }
 
+/// Same result as `word.ends_with(form)`, but faster here: it compares bytes from the
+/// end, so for most forms it stops after one byte instead of calling `memcmp`.
+#[inline]
+fn ends_with(word: &str, form: &str) -> bool {
+    let (word, form) = (word.as_bytes(), form.as_bytes());
+    let mut pairs = word.iter().rev().zip(form.iter().rev());
+    word.len() >= form.len() && pairs.all(|(a, b)| a == b)
+}
+
+#[cfg(test)]
+#[test]
+fn ends_with_matches_std() {
+    let words = ["", "a", "ı", "lar", "evler", "ağacı", "evlerden"];
+    for word in words {
+        for form in ["", "r", "ı", "ler", "lar", "acı", "ğacı", "den", "evlerden"] {
+            let same = ends_with(word, form) == word.ends_with(form);
+            assert!(same, "{word:?} {form:?}");
+        }
+    }
+}
+
 /// Built-in suffix table, covering the most frequent Turkish inflectional suffixes.
 ///
 /// It is generated at build time from the TOML files in
@@ -68,7 +89,7 @@ pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
 }
 
 fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Strip<'a>> {
-    if !word.ends_with(form) {
+    if !ends_with(word, form) {
         return None;
     }
 

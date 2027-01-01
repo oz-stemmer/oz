@@ -26,10 +26,10 @@ Test set: the 218 word and stem pairs in
   `şehre` gives `şehir`. Most errors left are suffixes missing from the table (`-CI` in `kitapçı`,
   ordinals like `birinci`) and words with two readings: `sudan` is read as the country and `evin`
   as a rare word in the list, not as `su` and `ev` with a suffix.
-- **Speed:** on an Apple M1 (one core, one million words of real Turkish text, output included) the
-  command-line tool handles about 285,000 words per second in the default mode and 170,000 with
-  `--aggressive`. Looking words up in the list makes it a little under half as fast as the rules
-  alone (510,000 and 307,000 in the same run).
+- **Speed:** on one core of an Apple M1 (one million words of Turkish text, output written to a
+  file, median of 5 runs on a shared machine) the command-line tool stems about 480,000 words per
+  second in the default mode and 330,000 with `--aggressive`. `cargo bench -p oz-core` measures
+  the library; see [`crates/oz-core/benches/stem.rs`](crates/oz-core/benches/stem.rs).
 
 Reproduce:
 

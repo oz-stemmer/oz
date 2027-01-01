@@ -17,7 +17,18 @@ pub fn is_voiceless(c: char) -> bool {
 const PAST_OR_CONDITIONAL: &[&str] = &["di", "dı", "du", "dü", "ti", "tı", "tu", "tü", "se", "sa"];
 
 /// May the suffix form `form` (from the table entry `label`) follow the stem `stem`?
+///
+/// This is every check below. The rules use it when no known root guides the split.
 pub fn form_fits_stem(label: &str, form: &str, stem: &str) -> bool {
+    sound_fits_stem(label, form, stem) && short_ending_fits(label, form, stem)
+}
+
+/// Checks 1 to 4 and the plural possessive: does the form suit the sound at the end of the stem?
+///
+/// The search through the root list uses these, but not [`short_ending_fits`]. That search needs
+/// the short `-m` and `-n` after a vowel for possession (`araba+m`, `araba+n`), which check 5
+/// forbids.
+pub fn sound_fits_stem(label: &str, form: &str, stem: &str) -> bool {
     let (Some(first), Some(last)) = (form.chars().next(), stem.chars().last()) else {
         return false;
     };
@@ -55,10 +66,11 @@ pub fn form_fits_stem(label: &str, form: &str, stem: &str) -> bool {
 
     // The 1st and 2nd person plural possessives lose their first vowel after a vowel:
     // ev+imiz but oda+mız, ev+iniz but oda+nız.
-    if matches!(label, "Poss1pl" | "Poss2pl") && matches!(first, 'm' | 'n') && !stem_ends_in_vowel {
-        return false;
-    }
+    !(matches!(label, "Poss1pl" | "Poss2pl") && matches!(first, 'm' | 'n') && !stem_ends_in_vowel)
+}
 
+/// Check 5 alone, for the rules: the short person endings `-m`, `-n`, `-k`.
+pub fn short_ending_fits(label: &str, form: &str, stem: &str) -> bool {
     // 5. The short person endings -m, -n, -k follow only the past -DI or the conditional -sA,
     //    and that -DI or -sA must itself fit the stem before it by harmony and voicing
     //    (geldi+k, gelse+m; but insan is not insa+n, pratik is not prati+k).
@@ -135,5 +147,16 @@ mod tests {
         assert!(!form_fits_stem("P2sg", "n", "insa")); // in+sa breaks harmony
         assert!(!form_fits_stem("P1pl", "k", "prati")); // no t after a vowel: pratik
         assert!(form_fits_stem("P1pl", "k", "yaptı")); // yap+tı+k
+    }
+
+    #[test]
+    fn root_search_keeps_short_possessives_after_a_vowel() {
+        // araba+m "my car" and araba+n "your car": check 5 is for the rules only.
+        assert!(sound_fits_stem("P1sg", "m", "araba"));
+        assert!(sound_fits_stem("P2sg", "n", "araba"));
+        assert!(!form_fits_stem("P1sg", "m", "araba"));
+        assert!(!form_fits_stem("P2sg", "n", "araba"));
+        // The sound checks still apply: okul+a, never oku+la.
+        assert!(!sound_fits_stem("Ins", "la", "oku"));
     }
 }

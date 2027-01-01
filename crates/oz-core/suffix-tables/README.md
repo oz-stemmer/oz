@@ -61,17 +61,21 @@ For each word, the engine tries every form of every entry that is turned on.
 A form counts when:
 
 1. the word ends with it and something is left in front of it,
-2. what is left has at least `min_stem_syllables` vowels, and
-3. the harmony check above passes.
+2. what is left has at least `min_stem_syllables` vowels,
+3. the harmony check above passes, and
+4. the form suits the sound at the end of what is left (`src/allomorph.rs`):
+   a high suffix vowel (ı i u ü) matches the roundness of the stem's last
+   vowel, and the form is the one Turkish uses after that sound (`-la` only
+   after a consonant, `-ta` only after a voiceless consonant, and so on).
 
 With the built-in root list (the default), the engine first removes forms
 that count, layer by layer, until what is left is a word in the list, and
 keeps that word. Only a word with no known root goes on to the rules below.
 
-For the rules alone, a form must also pass the checks in `src/allomorph.rs`:
-a high suffix vowel (ı i u ü) matches the roundness of the stem's last vowel,
-and the form is the one Turkish uses after that stem ending (`-la` only after
-a consonant, `-ta` only after a voiceless consonant, and so on).
+The rules alone add one more check: the short person endings `-m`, `-n` and
+`-k` count only after the past `-DI` or the conditional `-sA` (`geldi+m`,
+`gelse+n`). The root-list search does not use this check, because it needs
+`-m` and `-n` after a vowel for possession (`araba+m`, `araba+n`).
 
 The longest form that counts is removed. If two entries both count with forms
 of the same length, the entry read first gives its label. Files are read in

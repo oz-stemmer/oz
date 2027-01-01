@@ -1,4 +1,4 @@
-use crate::allomorph::form_fits_stem;
+use crate::allomorph::{short_ending_fits, sound_fits_stem};
 use crate::harmony::{last_vowel, roundness_ok, vowel_features, HarmonyReq};
 
 /// Broad morphological class of a suffix.
@@ -76,15 +76,17 @@ pub struct Strip<'a> {
 }
 
 /// Every suffix that can be removed from the end of `word`, in table order: each form that ends
-/// the word, leaves a non-empty stem with enough syllables and satisfies vowel harmony.
+/// the word, leaves a non-empty stem with enough syllables, satisfies vowel harmony and suits the
+/// sound at the end of the stem (`fits_by_sound`).
 ///
 /// The dictionary search (`lexicon.rs`) uses these and checks each stem against the root list.
-/// The rules alone ([`strip_one_where`]) also require `follows_suffix_rules`.
+/// The rules alone ([`strip_one_where`]) also limit the short person endings `-m`, `-n`, `-k`.
 pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
     SUFFIX_TABLE.iter().flat_map(move |def| {
         def.forms
             .iter()
             .filter_map(move |&form| accept(word, def, form))
+            .filter(move |strip| fits_by_sound(def, strip))
     })
 }
 
@@ -118,17 +120,22 @@ fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Stri
     })
 }
 
-/// The checks the rule engine adds to [`strips`] when no known root guides the split: rounding
-/// harmony for high suffix vowels, and the form Turkish uses after this stem ending (see
-/// `allomorph.rs`).
-fn follows_suffix_rules(def: &SuffixDef, strip: &Strip) -> bool {
+/// The checks that [`strips`] adds, for the root-list search and the rules alike: rounding
+/// harmony for high suffix vowels, and the form Turkish uses after the sound at the end of the
+/// stem (see `allomorph.rs`).
+fn fits_by_sound(def: &SuffixDef, strip: &Strip) -> bool {
     if let Some(sv) = strip.form.chars().find(|&c| crate::harmony::is_vowel(c)) {
         if def.harmony != HarmonyReq::Any && !roundness_ok(last_vowel(strip.stem), sv) {
             return false;
         }
     }
-    // The form must be the one Turkish uses after this stem ending.
-    form_fits_stem(def.label, strip.form, strip.stem)
+    sound_fits_stem(def.label, strip.form, strip.stem)
+}
+
+/// Every check, for the rules when no known root guides the split: [`fits_by_sound`] and the
+/// limit on the short person endings `-m`, `-n`, `-k`.
+fn follows_suffix_rules(def: &SuffixDef, strip: &Strip) -> bool {
+    fits_by_sound(def, strip) && short_ending_fits(def.label, strip.form, strip.stem)
 }
 
 /// Try to strip one suffix layer from `word`.

@@ -65,12 +65,31 @@ Each rule comes from Turkish grammar. Each has unit tests with words that are **
 | 12 | The 1st and 2nd person plural possessives `-ImIz`, `-InIz` added to the table | `suffix.rs` | `hepimiz`, `ülkemiz`, `evleriniz` give `hep`, `ülke`, `evler` |
 | 13 | Aggressive mode keeps Turkish suffix order: no case ending before the plural, no case or possessive ending on a bare verb, no person ending inside a word. `-dI`, `-mIş`, `-sA` right after a vowel are verb endings, because the copula would be `-ydI`; the copula `-DIr` takes no y and is not affected | `order.rs` | aggressive `odalar`, `kasaya`, `duvarda`, `aradı`, `yakıyor`, `gelmektedir` give `oda`, `kasa`, `duvar`, `ara`, `yak`, `gel` |
 
-Rules 1 to 5 live in one function, `allomorph::form_fits_stem`, which `suffix::strip_one_where`
-calls for every candidate split. The check that `-mIz` and `-nIz` (rule 12) follow only vowels is
-in the same function.
+Rules 1 to 5 live in `allomorph.rs`, which `suffix::strip_one_where` calls for every candidate
+split. The check that `-mIz` and `-nIz` (rule 12) follow only vowels is in the same file.
 
-The suffix table in `crates/oz-core/src/suffix.rs` changed in two places (rules 9 and 12).
-The TOML files in `data/suffix-tables/` are not read by the engine yet and were not changed.
+The suffix table changed in two places (rules 9 and 12). The new forms are in the TOML files in
+`crates/oz-core/suffix-tables/`.
+
+### With the built-in root list
+
+The root list answers first, so the rules only see words with no known root. Rules 2 to 6 and
+the `-mIz`/`-nIz` check also filter the splits that the root-list search tries. Rule 1 does not:
+that search needs `-m` and `-n` after a vowel for possession (`araba+m`, `araba+n`), which rule 1
+forbids.
+
+Measured on the held-out test (17,895 words) and on a development set built the same way from
+the BOUN development split (5,222 words), words right in the default mode:
+
+| Where rules 2 to 6 apply | Where rule 1 applies | Held-out | Development set |
+|---|---|---|---|
+| `main` before this branch (root list, none of these rules) | | 13,606 | 3,960 |
+| rules only | rules only | 13,693 | 3,975 |
+| rules and root-list search | rules and root-list search | 13,111 | 3,792 |
+| **rules and root-list search** | **rules only** | **13,751** | **3,998** |
+
+The last row is what this branch does. With `--aggressive` the same rows give 13,530, 13,649,
+13,155 and 13,713 on the held-out test.
 
 ### Known misses of these rules
 

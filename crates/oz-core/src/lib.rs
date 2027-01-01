@@ -1,8 +1,10 @@
 #![doc = include_str!("../README.md")]
 
+pub mod allomorph;
 pub mod harmony;
 mod lexicon;
 pub mod mutation;
+pub mod order;
 pub mod stemmer;
 pub mod suffix;
 pub mod types;

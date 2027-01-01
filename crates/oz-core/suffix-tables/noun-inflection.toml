@@ -39,6 +39,26 @@ harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
 
+# Plural possessives. After a vowel they lose their first vowel: ev+imiz but
+# oda+mız, ev+iniz but oda+nız.
+[[suffix]]
+label   = "Poss1pl"
+class   = "NounInflection"
+surface = "ImIz"
+forms   = ["imiz", "ımız", "umuz", "ümüz", "miz", "mız", "muz", "müz"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+[[suffix]]
+label   = "Poss2pl"
+class   = "NounInflection"
+surface = "InIz"
+forms   = ["iniz", "ınız", "unuz", "ünüz", "niz", "nız", "nuz", "nüz"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
 [[suffix]]
 label   = "Acc"
 class   = "NounInflection"

@@ -1,11 +1,22 @@
 target/
 dist/
+# wasm-pack output
+wasm/pkg/
 *.onnx
 *.fst
 node_modules/
 __pycache__/
 *.pyc
+data/bench/*.txt
 .env
+.venv/
+.pytest_cache/
+.mypy_cache/
+# maturin develop puts the compiled module inside the Python source folder
+bindings/python/python/oz_stemmer/*.so
+bindings/python/python/oz_stemmer/*.pyd
+# Native Node.js module built by napi-rs
+bindings/node/*.node
 
 # Held-out test set: downloaded and built by scripts/fetch_heldout.py (CC BY-SA 4.0 data)
 data/heldout/raw/

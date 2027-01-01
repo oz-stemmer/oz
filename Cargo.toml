@@ -5,6 +5,7 @@ members = [
     "crates/oz-ml",
     "crates/oz-dict",
     "crates/oz-service",
+    "crates/oz-tantivy",
     "cli",
     "wasm",
 ]
@@ -33,6 +34,14 @@ ort      = { version = "=2.0.0-rc.10", default-features = false, features = ["co
 lto           = "fat"
 codegen-units = 1
 strip         = true
+
+# WebAssembly build: `wasm-pack build wasm --target web --profile wasm-release`.
+# Like release, but not stripped: wasm-bindgen and wasm-opt read the list of WebAssembly features
+# from a section that stripping removes, and wasm-opt drops the debug names itself. opt-level "z"
+# and "s" gave a larger file than the default 3 after wasm-opt, so it stays at 3.
+[profile.wasm-release]
+inherits = "release"
+strip    = false
 
 [profile.bench]
 inherits  = "release"

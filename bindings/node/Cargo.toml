@@ -1,0 +1,30 @@
+[package]
+name         = "oz-stemmer-node"
+description  = "Node.js binding for the Öz Turkish stemmer (napi-rs)"
+version      = "0.1.0"
+edition      = "2021"
+authors      = ["Öz Contributors"]
+license      = "Apache-2.0"
+repository   = "https://github.com/oz-stemmer/oz"
+publish      = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Same features as the `oz` command, so both give the same answers.
+oz-core     = { path = "../../crates/oz-core" }
+napi        = "3"
+napi-derive = "3"
+
+[build-dependencies]
+napi-build = "2"
+
+# This folder is its own Cargo workspace. The napi crates then stay out of the
+# main workspace: `cargo test --workspace` and the main Cargo.lock do not change.
+[workspace]
+
+[profile.release]
+lto           = "fat"
+codegen-units = 1
+strip         = "symbols"

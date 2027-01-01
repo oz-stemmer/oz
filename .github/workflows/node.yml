@@ -1,0 +1,154 @@
+name: Node.js binding
+
+# Builds the native Node.js module for six platforms, tests it against the
+# `oz` command and measures its speed. It does not publish anything.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "bindings/node/**"
+      - "crates/oz-core/**"
+      - "crates/oz-dict/**"
+      - "cli/**"
+      - "data/test-corpus/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/node.yml"
+  pull_request:
+    paths:
+      - "bindings/node/**"
+      - "crates/oz-core/**"
+      - "crates/oz-dict/**"
+      - "cli/**"
+      - "data/test-corpus/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - ".github/workflows/node.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: node-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux builds use the napi-rs cross toolchain (glibc 2.17), so the
+          # module also loads on older Linux versions.
+          - { os: ubuntu-latest,    target: x86_64-unknown-linux-gnu,  flags: --use-napi-cross }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu, flags: --use-napi-cross }
+          - { os: macos-latest,     target: aarch64-apple-darwin }
+          # Built on the arm64 Mac, tested with x64 Node.js under Rosetta.
+          - { os: macos-latest,     target: x86_64-apple-darwin,       node-arch: x64 }
+          - { os: windows-latest,   target: x86_64-pc-windows-msvc }
+          - { os: windows-11-arm,   target: aarch64-pc-windows-msvc }
+    defaults:
+      run:
+        working-directory: bindings/node
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          architecture: ${{ matrix.node-arch }}
+          cache: npm
+          cache-dependency-path: bindings/node/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+          workspaces: |
+            . -> target
+            bindings/node -> target
+
+      - name: Install build tools
+        run: npm ci
+
+      - name: Build the native module
+        run: npm run build -- --target ${{ matrix.target }} ${{ matrix.flags }}
+
+      - name: Check the committed index.js and index.d.ts are up to date
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: git diff --exit-code -- index.js index.d.ts
+
+      - name: Format, lint and type check
+        if: matrix.target == 'x86_64-unknown-linux-gnu'
+        run: |
+          cargo fmt -- --check
+          cargo clippy -- -D warnings
+          npm run test:types
+
+      - name: Show the newest glibc version the module needs
+        if: runner.os == 'Linux'
+        run: objdump -T *.node | grep -o 'GLIBC_[0-9.]*' | sort -uV | tail -1
+
+      - name: Build the oz command (the tests compare against it)
+        working-directory: .
+        run: cargo build --release -p oz-cli
+
+      - name: Test
+        env:
+          OZ_REQUIRE_CLI: "1"
+        run: npm test
+
+      - name: Speed check (1 million words)
+        run: npm run bench
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: oz-stemmer-${{ matrix.target }}
+          path: bindings/node/*.node
+          if-no-files-found: error
+
+  node-versions:
+    name: Test on Node.js ${{ matrix.node }} (Linux x64)
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 26]
+    defaults:
+      run:
+        working-directory: bindings/node
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: oz-stemmer-x86_64-unknown-linux-gnu
+          path: bindings/node
+
+      - name: Build the oz command (the tests compare against it)
+        working-directory: .
+        run: cargo build --release -p oz-cli
+
+      - name: Test
+        env:
+          OZ_REQUIRE_CLI: "1"
+        run: npm test

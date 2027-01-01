@@ -63,9 +63,11 @@ mod imp {
     /// `None` for a label this module does not know (for example one added to the table later).
     fn needs(label: &str) -> Option<Needs> {
         Some(match label {
-            "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Acc" | "Dat" | "Loc" | "Abl"
-            | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg" | "NomVerb1pl" | "Dim" | "With"
-            | "Without" | "Ness" | "Agent" | "Adv" => Needs::Nominal,
+            "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Poss1pl" | "Poss2pl" | "Acc"
+            | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg"
+            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Adv" => {
+                Needs::Nominal
+            }
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
@@ -338,9 +340,9 @@ mod tests {
             .map(|s| (s.stem, s.label))
             .collect();
         assert!(found.contains(&("okul", "Dat")));
-        assert!(found.contains(&("oku", "Ins")));
-        // strip_one still picks the longest form, as before.
-        assert_eq!(crate::suffix::strip_one("okula").unwrap().0, "oku");
+        // The instrumental -la does not follow a vowel, so okula is never oku+la.
+        assert!(!found.contains(&("oku", "Ins")));
+        assert_eq!(crate::suffix::strip_one("okula").unwrap().0, "okul");
     }
 
     #[test]
@@ -419,8 +421,8 @@ mod tests {
             dict_validation: false,
             ..Default::default()
         });
-        let b = off.analyze("trafik");
-        assert_eq!(b.stem, "trafi", "rules alone cut the k");
+        let b = off.analyze("kapı");
+        assert_eq!(b.stem, "kap", "rules alone take the ı for a suffix");
         assert!(!b.dict_validated);
     }
 

@@ -61,8 +61,21 @@ For each word, the engine tries every form of every entry that is turned on.
 A form counts when:
 
 1. the word ends with it and something is left in front of it,
-2. what is left has at least `min_stem_syllables` vowels, and
-3. the harmony check above passes.
+2. what is left has at least `min_stem_syllables` vowels,
+3. the harmony check above passes, and
+4. the form suits the sound at the end of what is left (`src/allomorph.rs`):
+   a high suffix vowel (ı i u ü) matches the roundness of the stem's last
+   vowel, and the form is the one Turkish uses after that sound (`-la` only
+   after a consonant, `-ta` only after a voiceless consonant, and so on).
+
+With the built-in root list (the default), the engine first removes forms
+that count, layer by layer, until what is left is a word in the list, and
+keeps that word. Only a word with no known root goes on to the rules below.
+
+The rules alone add one more check: the short person endings `-m`, `-n` and
+`-k` count only after the past `-DI` or the conditional `-sA` (`geldi+m`,
+`gelse+n`). The root-list search does not use this check, because it needs
+`-m` and `-n` after a vowel for possession (`araba+m`, `araba+n`).
 
 The longest form that counts is removed. If two entries both count with forms
 of the same length, the entry read first gives its label. Files are read in
@@ -70,8 +83,8 @@ the order of `index.toml`, and entries in the order they appear in each file.
 So order matters only for entries that share a form, for example `Poss3sg` and
 `Acc` both have `i`, and `Poss3sg` is read first.
 
-By default the engine removes one suffix. With `--aggressive` it repeats up to
-eight times. After the last step, the final consonant of the stem goes back to
+By default the rules remove one suffix. With `--aggressive` they repeat up to
+eight times, in the order Turkish puts suffixes (`src/order.rs`). After the last step, the final consonant of the stem goes back to
 its dictionary form (`kitab` becomes `kitap`); that rule is in the Rust code,
 not in these files.
 

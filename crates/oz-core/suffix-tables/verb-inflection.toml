@@ -51,8 +51,8 @@ min_stem_syllables = 1
 [[suffix]]
 label   = "Fut"
 class   = "VerbInflection"
-surface = "AcAk"
-forms   = ["acak", "ecek"]
+surface = "(y)AcAk"
+forms   = ["yacak", "yecek", "acak", "ecek"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
@@ -131,8 +131,8 @@ enabled = false
 [[suffix]]
 label   = "GerDiv"
 class   = "VerbInflection"
-surface = "ArAk"
-forms   = ["arak", "erek"]
+surface = "(y)ArAk"
+forms   = ["yarak", "yerek", "arak", "erek"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
@@ -140,8 +140,10 @@ min_stem_syllables = 1
 [[suffix]]
 label   = "GerWhen"
 class   = "VerbInflection"
-surface = "IncA"
-forms   = ["ınca", "ince", "unca", "ünce"]
+surface = "(y)IncA"
+forms   = [
+    "yınca", "yince", "yunca", "yünce", "ınca", "ince", "unca", "ünce",
+]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
@@ -257,8 +259,8 @@ min_stem_syllables = 1
 [[suffix]]
 label   = "VerbAgent"
 class   = "Derivational"
-surface = "IcI"
-forms   = ["ıcı", "ici", "ucu", "ücü"]
+surface = "(y)IcI"
+forms   = ["yıcı", "yici", "yucu", "yücü", "ıcı", "ici", "ucu", "ücü"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1

@@ -6,3 +6,5 @@ node_modules/
 __pycache__/
 *.pyc
 .env
+# Native Node.js module built by napi-rs
+bindings/node/*.node

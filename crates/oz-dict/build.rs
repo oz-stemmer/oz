@@ -1,6 +1,9 @@
-//! Compiles `data/roots.tsv` (root -> word classes) and `data/alternations.tsv`
-//! (stem shape -> index of its root) into FST maps in `OUT_DIR`, plus the list of those roots as
-//! Rust code. `src/lib.rs` embeds all three.
+//! Compiles `roots.tsv` (root -> word classes) and `alternations.tsv` (stem shape -> index of its
+//! root) into FST maps in `OUT_DIR`, plus the list of those roots as Rust code. `src/lib.rs`
+//! embeds all three.
+//!
+//! The environment variable `OZ_DICT` chooses the list at build time: `zemberek` (the default)
+//! reads `data/`, `open` reads `data-open/`.
 
 use std::{env, fmt::Write as _, fs, path::PathBuf};
 
@@ -12,7 +15,7 @@ fn kind_bits(kinds: &str) -> u64 {
             'V' => 2,
             'C' => 4,
             'P' => 8,
-            other => panic!("unknown kind {other:?} in data/roots.tsv"),
+            other => panic!("unknown kind {other:?} in roots.tsv"),
         }
     })
 }
@@ -29,15 +32,27 @@ fn rows(text: &str) -> impl Iterator<Item = (&str, &str)> {
 }
 
 fn main() {
+    println!("cargo:rerun-if-env-changed=OZ_DICT");
+    // Unset or empty means the default list.
+    let source = env::var("OZ_DICT")
+        .ok()
+        .filter(|s| !s.is_empty())
+        .unwrap_or_else(|| "zemberek".to_owned());
+    let folder = match source.as_str() {
+        "zemberek" => "data",
+        "open" => "data-open",
+        other => panic!("OZ_DICT must be `zemberek` or `open`, not {other:?}"),
+    };
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
-    let data = manifest.join("data");
+    let data = manifest.join(folder);
     let out = PathBuf::from(env::var("OUT_DIR").unwrap());
     let roots_path = data.join("roots.tsv");
     let alts_path = data.join("alternations.tsv");
     println!("cargo:rerun-if-changed={}", roots_path.display());
     println!("cargo:rerun-if-changed={}", alts_path.display());
 
-    let text = fs::read_to_string(&roots_path).expect("cannot read data/roots.tsv");
+    let text = fs::read_to_string(&roots_path)
+        .unwrap_or_else(|e| panic!("cannot read {}: {e}", roots_path.display()));
     let mut builder = fst::MapBuilder::memory();
     for (word, kinds) in rows(&text) {
         builder
@@ -46,7 +61,8 @@ fn main() {
     }
     fs::write(out.join("roots.fst"), builder.into_inner().unwrap()).unwrap();
 
-    let text = fs::read_to_string(&alts_path).expect("cannot read data/alternations.tsv");
+    let text = fs::read_to_string(&alts_path)
+        .unwrap_or_else(|e| panic!("cannot read {}: {e}", alts_path.display()));
     let mut builder = fst::MapBuilder::memory();
     let mut code = String::from("static ALTERNATION_ROOTS: &[&str] = &[\n");
     for (i, (surface, root)) in rows(&text).enumerate() {
@@ -56,6 +72,7 @@ fn main() {
         writeln!(code, "    {root:?},").unwrap();
     }
     code.push_str("];\n");
+    writeln!(code, "const SOURCE: &str = {source:?};").unwrap();
     fs::write(out.join("alternations.fst"), builder.into_inner().unwrap()).unwrap();
     fs::write(out.join("alternations.rs"), code).unwrap();
 }

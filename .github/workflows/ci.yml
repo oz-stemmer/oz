@@ -38,6 +38,11 @@ jobs:
       - name: Tests
         run: cargo test --workspace
 
+      - name: Tests with the open-licence word list
+        run: cargo test -p oz-dict -p oz-core
+        env:
+          OZ_DICT: open
+
   accuracy:
     name: Accuracy gate (≥ 71%, today's level)
     runs-on: ubuntu-latest

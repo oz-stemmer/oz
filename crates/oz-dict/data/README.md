@@ -56,6 +56,8 @@ in the list.
   examples or other dictionary text.
 - If a rights holder asks, we will remove or replace the list. Replacing it takes one command and
   a rebuild (see below); no code changes.
+- A second list, made only from sources that put an open licence on their word files (Google
+  turkish-morphology and TRmorph), is in `../data-open/`. Build with `OZ_DICT=open` to use it.
 
 ## Rebuild
 

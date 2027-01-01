@@ -24,6 +24,9 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   compiled into a finite-state transducer (FST) at build time. The stemmer uses it by default
   (`dict` feature), so `trafik` and `ankara` stay whole and `şehre` gives `şehir`.
   `scripts/build_dict.py --source` replaces it with another list.
+- `oz-dict`: a second root list made from Google turkish-morphology (Apache 2.0) and TRmorph
+  (MIT), for builds that need word files with an explicit open licence. Build with
+  `OZ_DICT=open` to use it; the default is still the Zemberek list.
 - A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
   that accuracy on it stays at or above 71%.
 - Property tests and a fuzz target. They check that the stemmer never panics, always finishes,

@@ -130,6 +130,7 @@ assert_eq!(stemmer.stem("evler"), "ev");
 | `cli` | The `oz` command |
 | `crates/oz-dict` | The root word list, compiled into the binary; used by default |
 | `crates/oz-dict/data` | The word list as text, with its source (Zemberek-NLP, Apache 2.0), how to rebuild it and how to use another list |
+| `crates/oz-dict/data-open` | A second list made from Google turkish-morphology (Apache 2.0) and TRmorph (MIT). Build with `OZ_DICT=open cargo build --release -p oz-cli` to use it |
 | `crates/oz-ml`, `crates/oz-service`, `wasm` | Placeholders |
 | `crates/oz-core/suffix-tables` | The suffixes as TOML, the only copy. The engine reads them when it is built; the README there explains the format |
 

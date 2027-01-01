@@ -57,3 +57,36 @@ jobs:
             --corpus data/test-corpus/ground-truth.tsv \
             --stemmer target/release/oz \
             --threshold 0.71
+
+  heldout:
+    name: Held-out test (reports only, never fails the build)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build oz CLI
+        run: cargo build --release -p oz-cli
+
+      - name: Install Snowball for comparison
+        run: python -m pip install snowballstemmer==3.2.1
+
+      - name: Download and build the held-out set (UD 2.19 test splits, CC BY-SA 4.0)
+        run: python scripts/fetch_heldout.py
+
+      - name: Score the stemmers
+        run: |
+          python scripts/eval_heldout.py --stemmer target/release/oz --json heldout-results.json
+          python scripts/eval_heldout.py --stemmer target/release/oz --markdown >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the full results
+        uses: actions/upload-artifact@v4
+        with:
+          name: heldout-results
+          path: heldout-results.json

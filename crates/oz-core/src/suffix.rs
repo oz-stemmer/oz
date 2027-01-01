@@ -33,9 +33,9 @@ pub struct SuffixDef {
 
 /// Built-in suffix table, covering the most frequent Turkish inflectional suffixes.
 ///
-/// It is generated at build time from the TOML files in `data/suffix-tables/`
-/// (see the README there), so the suffixes live in one place and cost nothing
-/// to load at run time.
+/// It is generated at build time from the TOML files in
+/// `crates/oz-core/suffix-tables/` (see the README there), so the suffixes live
+/// in one place and cost nothing to load at run time.
 ///
 /// The FSM walker tries each suffix and keeps the longest match that satisfies
 /// harmony and minimum-syllable constraints. When two entries match with forms

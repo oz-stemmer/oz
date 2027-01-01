@@ -1,6 +1,6 @@
-//! Builds `SUFFIX_TABLE` from the TOML files in `data/suffix-tables/`.
+//! Builds `SUFFIX_TABLE` from the TOML files in `suffix-tables/` (next to this file).
 //!
-//! The files listed in `data/suffix-tables/index.toml` are read in that order
+//! The files listed in `suffix-tables/index.toml` are read in that order
 //! and written to `$OUT_DIR/suffix_table.rs`, which `src/suffix.rs` includes.
 //! A mistake in a table stops the build with the file and line.
 
@@ -21,7 +21,7 @@ fn main() {
 fn run() -> Result<(), String> {
     let manifest =
         PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").ok_or("CARGO_MANIFEST_DIR is not set")?);
-    let dir = manifest.join("../../data/suffix-tables");
+    let dir = manifest.join("suffix-tables");
     // A directory here makes Cargo rerun this script when any file in it changes.
     println!("cargo:rerun-if-changed={}", dir.display());
 

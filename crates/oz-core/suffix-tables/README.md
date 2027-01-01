@@ -4,7 +4,8 @@ The stemmer's suffixes live here, in TOML files. This is the only copy: when
 the engine is built, a build script reads these files and turns them into Rust
 code. Nothing is read at run time, so the table costs nothing to load.
 
-You can add or change a suffix here without touching Rust.
+You can add or change a suffix here without touching Rust. The folder sits
+inside the `oz-core` crate so that it is packaged and published with it.
 
 ## Files
 
@@ -96,7 +97,8 @@ entry.
 
 1. Add an entry to the right file, or turn on an entry with `enabled = false`.
 2. Add at least two test words to `data/test-corpus/ground-truth.tsv`.
-3. Build and measure the accuracy before and after your change:
+3. From the top folder of the repository, build and measure the accuracy
+   before and after your change:
 
    ```bash
    cargo build --release -p oz-cli

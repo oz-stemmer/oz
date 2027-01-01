@@ -15,7 +15,7 @@ token filters and a ready analyzer:
   two names: `oz_turkish` (default mode) and `oz_turkish_aggressive`.
 
 **For search, use the aggressive mode.** On the larger test set below (WebFAQ), it raised nDCG@10
-by 0.057 over no stemming. The default mode raised it by 0.013.
+by 0.080 over no stemming. The default mode raised it by 0.075, Snowball by 0.060.
 
 ## Use it
 
@@ -58,15 +58,14 @@ Things to know:
 - Text must use precomposed letters (Unicode NFC), because a combining accent also splits a
   word. `TurkishLowerCaser` itself handles a decomposed `İ` if your tokenizer keeps it in one
   word.
-- Öz sometimes removes endings that only look like suffixes. At commit `35b039b`, `kadın`
-  (woman) becomes `kat`, the same stem as `kat` (floor), in both modes. In search, such an
-  error matters only when two different words end up with the same stem.
+- Öz can still cut a word that is not in its word list and only ends like a suffix. In search,
+  such an error matters only when two different words end up with the same stem.
 
 ## Does it help search?
 
-Yes. On WebFAQ, a native Turkish test set with 10,000 questions, aggressive Öz and Snowball
-both raise nDCG@10 by about 0.06 over no stemming. We found no clear difference between the
-two.
+Yes. On WebFAQ, a native Turkish test set with 10,000 questions, Snowball raises nDCG@10 by
+0.060 over no stemming and aggressive Öz by 0.080. Aggressive Öz is ahead of Snowball by a small
+but clear margin: +0.020 (95% interval +0.016 to +0.025).
 
 ### How we scored
 
@@ -113,7 +112,7 @@ They differ only in the steps after that. Snowball is the widely used rule-based
 | No stemming | `none` | Tantivy's lowercaser (Tantivy's default analyzer) |
 | Turkish lowercase only | `tr-lower` | `TurkishLowerCaser` |
 | Snowball | `snowball` | `TurkishLowerCaser`, then Snowball Turkish (`rust-stemmers` 2.0.0, Snowball 3.2.1) |
-| Öz, default | `oz` | `TurkishLowerCaser`, then Öz default mode (`oz-core` at `35b039b`) |
+| Öz, default | `oz` | `TurkishLowerCaser`, then Öz default mode (`oz-core` with its built-in word list) |
 | Öz, aggressive | `oz-aggressive` | `TurkishLowerCaser`, then Öz aggressive mode |
 
 Each document is indexed as its title and text. WebFAQ answers have no titles; RAG Eval passages
@@ -126,11 +125,12 @@ have their section path as the title.
 | No stemming | 0.475 [0.467, 0.484] | | 0.820 [0.813, 0.828] | |
 | Turkish lowercase only | 0.478 [0.469, 0.486] | +0.002 [+0.001, +0.004] | 0.821 [0.814, 0.829] | +0.001 [−0.001, +0.003] |
 | Snowball | 0.535 [0.527, 0.544] | +0.060 [+0.055, +0.065] | 0.880 [0.874, 0.886] | +0.060 [+0.054, +0.066] |
-| Öz, default | 0.489 [0.480, 0.497] | +0.013 [+0.009, +0.017] | 0.828 [0.821, 0.836] | +0.008 [+0.003, +0.013] |
-| Öz, aggressive | 0.532 [0.524, 0.541] | +0.057 [+0.051, +0.063] | 0.875 [0.868, 0.881] | +0.055 [+0.048, +0.061] |
+| Öz, default | 0.550 [0.541, 0.558] | +0.075 [+0.069, +0.080] | 0.886 [0.880, 0.892] | +0.066 [+0.060, +0.072] |
+| Öz, aggressive | 0.556 [0.547, 0.564] | +0.080 [+0.075, +0.086] | 0.896 [0.890, 0.902] | +0.076 [+0.069, +0.082] |
 
-Aggressive Öz minus Snowball: nDCG@10 −0.003 [−0.008, +0.002], too small to tell apart from
-chance. Recall@100 −0.005 [−0.011, +0.000]: the range ends exactly at 0, so this is on the edge.
+Aggressive Öz minus Snowball: nDCG@10 +0.020 [+0.016, +0.025], Recall@100 +0.016 [+0.011,
++0.020]. Default Öz minus Snowball: nDCG@10 +0.015 [+0.010, +0.019], Recall@100 +0.006 [+0.001,
++0.011]. All four ranges are above 0.
 
 ### Results: Turkish RAG Eval, 58 questions
 
@@ -139,28 +139,29 @@ chance. Recall@100 −0.005 [−0.011, +0.000]: the range ends exactly at 0, so 
 | No stemming | 0.394 [0.296, 0.496] | | 0.845 [0.741, 0.931] | |
 | Turkish lowercase only | 0.393 [0.295, 0.495] | −0.001 [−0.002, +0.000] | 0.845 [0.741, 0.931] | +0.000 [+0.000, +0.000] |
 | Snowball | 0.467 [0.359, 0.576] | +0.073 [−0.003, +0.155] | 0.897 [0.810, 0.966] | +0.052 [−0.034, +0.138] |
-| Öz, default | 0.438 [0.335, 0.542] | +0.044 [−0.019, +0.111] | 0.914 [0.828, 0.983] | +0.069 [+0.000, +0.155] |
-| Öz, aggressive | 0.530 [0.420, 0.637] | +0.136 [+0.049, +0.224] | 0.931 [0.862, 0.983] | +0.086 [+0.000, +0.172] |
+| Öz, default | 0.527 [0.421, 0.633] | +0.133 [+0.044, +0.230] | 0.914 [0.828, 0.983] | +0.069 [−0.017, +0.172] |
+| Öz, aggressive | 0.527 [0.419, 0.636] | +0.133 [+0.043, +0.231] | 0.931 [0.862, 0.983] | +0.086 [+0.000, +0.172] |
 
-Aggressive Öz minus Snowball: nDCG@10 +0.062 [−0.002, +0.128], Recall@100 +0.034 [−0.052,
-+0.121]. Both ranges include 0, the first only just.
+Aggressive Öz minus Snowball: nDCG@10 +0.060 [+0.001, +0.122], Recall@100 +0.034 [−0.034,
++0.103]. With only 58 questions the ranges are wide; the first only just stays above 0.
 
 ### What the numbers say
 
-- **Stemming helps Turkish search.** On WebFAQ, Snowball and aggressive Öz each add between
-  0.055 and 0.060 to nDCG@10 and to Recall@100. On the 58 reworded questions, only aggressive
-  Öz has a clear gain in nDCG@10 over no stemming (+0.136).
-- **Aggressive Öz and Snowball score about the same.** Neither set shows a clear difference
-  between them.
-- **The default Öz mode is weak for search.** It removes only one suffix, so many forms of the
-  same word stay apart. It added 0.013 to nDCG@10 on WebFAQ.
+- **Stemming helps Turkish search.** On WebFAQ, Snowball adds 0.060 to nDCG@10 and Öz adds 0.075
+  (default) and 0.080 (aggressive). On the 58 reworded questions, both Öz modes have a clear gain
+  in nDCG@10 over no stemming (+0.133); Snowball's gain (+0.073) is not clear.
+- **Öz is a little ahead of Snowball.** On WebFAQ the gap is small but clear in both modes. On
+  the small set it is larger but less certain.
+- **The two Öz modes are close.** The built-in word list lets the default mode remove all the
+  endings down to a known word, so it is no longer weak for search. The aggressive mode is still
+  a little higher on WebFAQ.
 - **Turkish lowercasing alone has a clear but tiny effect on WebFAQ:** +0.002 nDCG@10. It made
   nDCG@10 better for 178 questions and worse for 174. It fixes Turkish words in capitals, such
   as `KREDİ KARTI`. It breaks English words and brand names in capitals: `EXPEDIA` becomes
   `expedıa` and no longer matches `Expedia`.
-- **Aggressive Öz merges the most word forms.** Distinct words in the WebFAQ index: no stemming
-  200,831; Turkish lowercase only 198,740; Snowball 96,791; Öz default 123,614; Öz aggressive
-  68,492.
+- **Öz merges more word forms than Snowball.** Distinct words in the WebFAQ index: no stemming
+  200,831; Turkish lowercase only 198,740; Snowball 96,791; Öz default 83,565; Öz aggressive
+  74,952.
 
 ### Limits
 
@@ -171,8 +172,9 @@ Aggressive Öz minus Snowball: nDCG@10 +0.062 [−0.002, +0.128], Recall@100 +0.
   analyzer, so the missing labels favour none of them.
 - Only BM25 was tested, with one tokenizer. Stop words, apostrophe handling and other
   tokenizers were not tested.
-- The numbers hold for `oz-core` at `35b039b`. A change to the suffix rules changes them; run the
-  benchmark again after one.
+- The numbers hold for `oz-core` with its built-in word list and the rule changes of January
+  2027. A change to the suffix rules or the word list changes them; run the benchmark again
+  after one.
 
 ### Reproduce
 

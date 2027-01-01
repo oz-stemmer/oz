@@ -23,4 +23,4 @@ serde    = { workspace = true, features = ["derive"] }
 thiserror = { workspace = true }
 
 [build-dependencies]
-# build.rs reads suffix-tables and emits FSM; no extra deps needed yet
+# build.rs turns data/suffix-tables/*.toml into SUFFIX_TABLE; it needs no dependencies

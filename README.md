@@ -28,7 +28,7 @@ Test set: the 218 word and stem pairs in
   as a rare word in the list, not as `su` and `ev` with a suffix.
 - **Speed:** on one core of an Apple M1 (one million words of Turkish text, output written to a
   file, median of 5 runs on a shared machine) the command-line tool stems about 500,000 words per
-  second in the default mode and 320,000 with `--aggressive`. `cargo bench -p oz-core` measures
+  second in the default mode and 325,000 with `--aggressive`. `cargo bench -p oz-core` measures
   the library; see [`crates/oz-core/benches/stem.rs`](crates/oz-core/benches/stem.rs).
 
 Reproduce:
@@ -44,16 +44,19 @@ python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
 Test set: 17,895 different words from real sentences, taken from the test part of eight
 Universal Dependencies Turkish treebanks (release 2.19). The lemma (dictionary form) of every
 word was marked by hand; in some treebanks it was converted from an older hand marking. The rules
-and the word list were not tuned on these sentences. Only 153 of the words (0.9%) also appear in
-the project's own set; without them Öz gets 84.5%.
+and the word list were not tuned on these sentences. But the suffixes added in
+[`docs/ERRORS.md`](docs/ERRORS.md#suffixes-added-after-the-root-list) were chosen by a study that
+had also read the errors on this set, so the set is no longer new; the next round needs a fresh
+one. Only 153 of the words (0.9%) also appear in the project's own set; without them Öz gets
+84.5%.
 [`data/heldout/README.md`](data/heldout/README.md) gives the sources, the rules and the licence.
 
 | Stemmer | Matches the treebank lemma | 95% interval | Running words | Search view: precision | Search view: recall |
 |---|---|---|---|---|---|
 | Word returned unchanged | 4,044 of 17,895 (22.6%) | 21.4% to 24.0% | 49.6% | none joined | 0.0% |
 | Snowball Turkish (`snowballstemmer` 3.2.1) | 9,080 of 17,895 (50.7%) | 48.5% to 53.3% | 60.2% | 79.2% | 15.2% |
-| **Öz, default mode** | **15,139 of 17,895 (84.6%)** | 83.7% to 85.5% | 92.2% | 87.2% | 72.2% |
-| Öz, `--aggressive` | 15,002 of 17,895 (83.8%) | 82.9% to 84.7% | 91.4% | 83.7% | 73.7% |
+| **Öz, default mode** | **15,141 of 17,895 (84.6%)** | 83.7% to 85.5% | 92.2% | 87.2% | 72.2% |
+| Öz, `--aggressive` | 15,004 of 17,895 (83.8%) | 82.9% to 84.7% | 91.4% | 83.7% | 73.7% |
 
 - **How to read it.** "Matches the treebank lemma" counts each different word once. "Running
   words" counts every word of the text, so common words weigh more. The 95% intervals allow for
@@ -63,13 +66,13 @@ the project's own set; without them Öz gets 84.5%.
   39.2 points. Before the word list it got 33.9%, and before the suffixes listed in
   [`docs/ERRORS.md`](docs/ERRORS.md#suffixes-added-after-the-root-list) were added, 76.8%.
 - **On running text** Öz gets 92.2% of words right; returning every word unchanged gets 49.6%.
-- **Words that need no change are mostly left alone now.** 623 words that are already a lemma
-  still lose letters (710 with `--aggressive`), against 2,538 before the word list.
+- **Words that need no change are mostly left alone now.** 622 words that are already a lemma
+  still lose letters (709 with `--aggressive`), against 2,538 before the word list.
 - **The largest group of errors left: the stem is longer than the lemma.** This happens for
-  1,335 words (2,717 before the suffix additions). Many of the most frequent are verb forms that
+  1,336 words (2,717 before the suffix additions). Many of the most frequent are verb forms that
   the list also has as words of their own (`verdi`, `girdi`, `olur`, `eder`), so the search stops
   at once.
-- **`--aggressive` now stops at a known root.** Its stem is shorter than the lemma for 932 words
+- **`--aggressive` now stops at a known root.** Its stem is shorter than the lemma for 929 words
   (6,167 before). It does not beat the default mode here, because the treebanks keep many derived
   words whole (`satıcı`).
 - **Verbs:** Öz gets 80.7% of verbs right (81.3% with `--aggressive`), Snowball 14.5%.

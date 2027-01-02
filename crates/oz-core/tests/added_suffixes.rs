@@ -120,7 +120,7 @@ fn future_and_participle_acak_before_a_vowel() {
         // nouns, some made from this participle, are in the root list
         ("bacağı", "bacak"),
         ("içeceği", "içecek"),
-        ("yakacağı", "yakacak"),
+        ("tutacağı", "tutacak"),
         ("giyeceği", "giyecek"),
     ]);
 }
@@ -195,7 +195,7 @@ fn participle_an() {
     check(&[
         ("yöneten", "yönet"),
         ("sayan", "say"),
-        ("kesen", "kes"),
+        ("çizen", "çiz"),
         ("şişen", "şiş"),
         ("uzayan", "uza"),
         ("olandır", "ol"),
@@ -348,7 +348,7 @@ fn optative_alim() {
         ("dönelim", "dön"),
         ("içelim", "iç"),
         ("yalım", "yalım"),
-        ("salım", "salım"),
+        ("çalım", "çalım"),
     ]);
 }
 

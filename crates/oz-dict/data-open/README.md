@@ -22,9 +22,18 @@ binary holds (`"open"` or `"zemberek"`).
 | `wikidata-names.tsv` | The Wikidata names: 1,683 rows (1,498 different words), downloaded on 2 January 2027. |
 | `LICENSE-TRmorph` | TRmorph's MIT licence, which must travel with data taken from it. |
 
-The kinds (`N`, `V`, `C`, `P`) and the three kinds of stem change (dropped vowel, doubled
-consonant, compound without its last suffix) mean the same as in `../data/README.md`. Final
-consonant voicing (`kitab` for `kitap`) needs no table; the stemmer tries it for every stem.
+The kinds (`N`, `V`, `C`, `P`), the mark `F` and the three kinds of stem change (dropped vowel,
+doubled consonant, compound without its last suffix) mean the same as in `../data/README.md`.
+Final consonant voicing (`kitab` for `kitap`) needs no table; the stemmer tries it for every stem.
+
+`F` marks a root that takes front-vowel suffixes although its last vowel is back (`saat+te`,
+`hal+i`, `gol+ü`). Both sources mark such a vowel themselves: Google with `%`, `{`, `}` or `[` in
+the `morphophonemics` column (`sa{t`, `kontr%l`, `h[l`), TRmorph with `^pA` and the other
+palatal vowels. A root gets `F` when either source marks its last vowel this way, with or
+without circumflex (`helak` and `helâk`). A Google mark counts only when the marked spelling is
+the root itself. A mark on a name goes only on a root that is a name and nothing else, because
+some names are also common words that take back-vowel suffixes (`malum`, `sebat`). 546 roots
+carry it; 466 of them also carry it in the Zemberek list, which has 538.
 
 Most of the roots are derived verbs added by rule (see below). Without them
 (`--derive none`) the list has 32,830 roots.
@@ -208,7 +217,8 @@ common words. The Wikidata groups add back the well-known names at almost no cos
 ## Results
 
 On the held-out test (17,895 different words from the UD test splits, see
-`data/heldout/README.md`), with the same stemmer code:
+`data/heldout/README.md`), with the same stemmer code, from before the suffix additions
+described in `docs/ERRORS.md`:
 
 | | Zemberek list | This list | Difference (95% interval) |
 |---|---|---|---|

@@ -26,8 +26,9 @@ pub mod kind {
     /// Proper noun (country, city and other well-known names).
     pub const PROPER: u8 = 8;
     /// Not a word class but a mark on a root of any class: it takes front-vowel suffixes although
-    /// its last vowel is back (`saat+te`, `hal+i`, `gol+ü`). Zemberek calls this
-    /// `InverseHarmony`.
+    /// its last vowel is back (`saat+te`, `hal+i`, `gol+ü`). Both lists carry it: the default
+    /// list takes it from the marks Google turkish-morphology and TRmorph put on such a vowel,
+    /// the Zemberek list from Zemberek's `InverseHarmony`.
     pub const FRONT_HARMONY: u8 = 16;
 }
 

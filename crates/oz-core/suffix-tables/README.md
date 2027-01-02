@@ -16,6 +16,7 @@ inside the `oz-core` crate so that it is packaged and published with it.
 | `nominal-verb.toml` | Copula endings on nouns (`öğretmen+im`, `evde+yiz`) |
 | `derivational.toml` | Suffixes that make a new noun or adjective (`göz+lük`, `tuz+suz`) |
 | `verb-inflection.toml` | Tense and person endings, and the voice suffixes (`gel+iyor`, `yap+tır`) |
+| `late-entries.toml` | Participles, converbs, modal and copula forms and a few noun endings, read last so they lose every tie (`ol+duğ+u`, `yap+abil+ir`) |
 
 To add a new file, put its name in `files` in `index.toml`. The build stops
 with a message if a `.toml` file in this folder is not listed there.

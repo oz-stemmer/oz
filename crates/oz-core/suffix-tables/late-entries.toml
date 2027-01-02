@@ -1,0 +1,23 @@
+# Participles, converbs, modal and copula forms, and noun endings that the
+# files above do not have. The format is described in README.md in this folder.
+#
+# This file is read last, so its entries lose every tie with the entries
+# above: the same form length in the rules, the same score in the root-list
+# search. Each entry was measured on its own on the BOUN training and
+# development data before it was kept; docs/ERRORS.md lists the numbers.
+#
+# The class of root each label needs (verb or noun) is set in
+# `src/lexicon.rs` (`needs`), and its place in the suffix order in
+# `src/order.rs` (`slots`).
+
+# The participle -DIK before a vowel, where k becomes ğ: ol+duğ+u,
+# yap+tığ+ımız, ol+ma+dığ+ı+nı. It needs a verb root. A noun that ends in the
+# same letters (kördüğüm, antepfıstığı) is in the root list and stays whole.
+[[suffix]]
+label   = "PartDIk"
+class   = "VerbInflection"
+surface = "DIğ"
+forms   = ["dığ", "diğ", "duğ", "düğ", "tığ", "tiğ", "tuğ", "tüğ"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

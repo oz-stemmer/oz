@@ -54,7 +54,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "Pass" | "Refl" | "Recip" => &[Voice],
         "Neg" => &[Negative],
         "VerbAgent" => &[VerbToNoun],
-        "Inf" | "Fut" => &[Participle],
+        "Inf" | "Fut" | "PartDIk" => &[Participle],
         // Prog, AorPos, AorNeg, Nec, GerDiv, GerWhen, GerWhile and any label added
         // later: treat as a verb-only ending.
         _ => &[Tense],

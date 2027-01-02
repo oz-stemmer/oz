@@ -6,4 +6,5 @@ files = [
     "nominal-verb.toml",
     "derivational.toml",
     "verb-inflection.toml",
+    "late-entries.toml",
 ]

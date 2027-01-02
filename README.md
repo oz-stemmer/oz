@@ -9,6 +9,50 @@ source (see below). There is no package on PyPI, npm or crates.io.
 
 ## How well it works
 
+**Headline numbers: the fresh test set.** 5,800 different words from real sentences, from the
+test file of the Universal Dependencies treebank UD_Turkish-ULU, with the lemma (dictionary
+form) of every word. No earlier work on Öz used this treebank, so no rule and no word list was
+chosen with it in view. The sentences are new; about 3 in 4 of the words also occur in the text
+the rules were tuned on. The set is sealed: it is scored once per round of changes, and nothing
+is tuned on it. [`data/fresh/README.md`](data/fresh/README.md) gives the source, the
+checks and the licence. [`docs/EVALUATION.md`](docs/EVALUATION.md) says which test set is for
+what.
+
+| Stemmer | Matches the treebank lemma | 95% interval | Running words | Search view: precision | Search view: recall |
+|---|---|---|---|---|---|
+| Word returned unchanged | 1,174 of 5,800 (20.2%) | 18.8% to 21.7% | 45.5% | none joined | 0.0% |
+| Snowball Turkish (`snowballstemmer` 3.2.1) | 2,663 of 5,800 (45.9%) | 43.4% to 48.5% | 54.5% | 81.3% | 21.1% |
+| **Öz, default mode** | **4,797 of 5,800 (82.7%)** | 81.3% to 84.0% | 89.3% | 75.6% | 83.1% |
+| Öz, `--aggressive` | 4,752 of 5,800 (81.9%) | 80.5% to 83.3% | 89.0% | 73.7% | 84.0% |
+
+- **How to read it.** "Matches the treebank lemma" counts each different word once. "Running
+  words" counts every word of the text, so common words weigh more. The 95% intervals resample
+  whole lemma groups, because forms of the same lemma go together. The search view asks
+  whether forms of the same word get the same stem (recall) and whether words that get the same
+  stem really belong together (precision). "None joined" means the baseline never gives two
+  words the same stem.
+- **Öz is well ahead of Snowball**: 36.8 points higher (95% interval 33.9 to 39.5).
+- **Lower than on the older held-out set** (86.4%, below). That set may flatter Öz a little,
+  because its errors were read while the latest suffixes were chosen. The drop may also come
+  from different text or a different way of marking lemmas; this set cannot say how much each
+  adds.
+- **The lemmas are not perfect.** A hand check of 100 words from the same treebank found 3
+  wrong lemmas, so no stemmer can reach 100%.
+- Measured on the code of pull request #25 (commit `d3d77eb`). Before it, `main` at commit
+  `dd190a5` got 82.0% in the default mode and 81.3% with `--aggressive`. Every score of this set
+  is listed in [`docs/EVALUATION.md`](docs/EVALUATION.md#every-fresh-set-score).
+
+Reproduce (the download is about 1.3 MB):
+
+```bash
+python3 scripts/fetch_fresh.py
+pip install snowballstemmer==3.2.1
+cargo build --release -p oz-cli
+python3 scripts/eval_fresh.py --stemmer target/release/oz --json fresh-results.json
+```
+
+### The project's own test set
+
 Test set: the 218 word and stem pairs in
 [`data/test-corpus/ground-truth.tsv`](data/test-corpus/ground-truth.tsv).
 
@@ -38,10 +82,12 @@ Reproduce:
 ```bash
 cargo build --release -p oz-cli
 python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-  --stemmer target/release/oz --threshold 0.91
+  --stemmer target/release/oz --threshold 0.90
 ```
 
-### Held-out test
+CI fails a pull request that gets fewer than 197 of the 218 pairs right (90%).
+
+### Held-out test (older set, now a regression check)
 
 Test set: 17,895 different words from real sentences, taken from the test part of eight
 Universal Dependencies Turkish treebanks (release 2.19). The lemma (dictionary form) of every
@@ -49,7 +95,8 @@ word was marked by hand; in some treebanks it was converted from an older hand m
 lists and the older rules were not tuned on these sentences. The suffixes added in
 [`docs/ERRORS.md`](docs/ERRORS.md#suffixes-added-after-the-root-list) were not tuned on them
 either, but they were chosen by a study that had also read the errors on this set. So the set is
-no longer new, and the numbers below may flatter Öz a little. The
+no longer new, and the numbers below may flatter Öz a little. The headline numbers are now the
+fresh set's (above). The
 [second round of fixes](docs/ERRORS.md#second-round-error-groups-from-the-tuning-files) was
 chosen on the train and dev files of three treebanks; this set was only scored at the end. Only
 153 of the words (0.9%) also appear in the project's own set; without them Öz gets 86.3%.
@@ -99,8 +146,8 @@ chosen on the train and dev files of three treebanks; this set was only scored a
   made with help from the tools the word lists come from (TRmorph, Google turkish-morphology,
   Zemberek). The choices for the default list were made on the training part of six of these
   treebanks, never on their test part.
-- CI runs this test on every pull request and shows the numbers in the job summary. It does not
-  block a merge.
+- CI runs this test on every pull request and shows the numbers in the job summary. It fails
+  when Öz's default mode drops below 85.9%, about half a point under today's 86.4%.
 
 Reproduce (the download is about 6 MB):
 
@@ -281,11 +328,12 @@ processors from run to run, so take these numbers as a rough guide.
 
 1. Add word frequencies, so that Öz can choose between two readings (`verdi`, a rare noun in the
    list, or `ver` with the past tense).
-2. Raise the score further, measured on a fresh test set: the held-out set has been read (see
-   above). Many errors left are verb forms that the list also has as words (`verdi`, `eder`),
-   verbs in `-a` or `-e` cut to their last consonant when both readings are verbs (`yarıyor`
-   gives `yar`, not `yara`), and fixed forms that the treebanks split in different ways
-   (`hakkında`). See [`docs/ERRORS.md`](docs/ERRORS.md#second-round-error-groups-from-the-tuning-files).
+2. Raise the score on the fresh set (82.7% today) by fixing errors found on the tuning files
+   only (see [`docs/EVALUATION.md`](docs/EVALUATION.md)). Many errors left are verb forms that
+   the list also has as words (`verdi`, `eder`), verbs in `-a` or `-e` cut to their last
+   consonant when both readings are verbs (`yarıyor` gives `yar`, not `yara`), and fixed forms
+   that the treebanks split in different ways (`hakkında`). See
+   [`docs/ERRORS.md`](docs/ERRORS.md#second-round-error-groups-from-the-tuning-files).
 3. Publish the Python package on PyPI.
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a test word.

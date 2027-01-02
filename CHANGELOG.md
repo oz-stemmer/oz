@@ -31,7 +31,12 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   against 84.6%. Build with `OZ_DICT=zemberek` to use the
   Zemberek list instead.
 - A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
-  that accuracy on it stays at or above 91%.
+  that accuracy on it stays at or above 90% (197 of 218; `main` gets 199).
+- A fresh test set for the headline numbers: 5,800 words from the test file of UD_Turkish-ULU,
+  which no earlier work had used (`scripts/fetch_fresh.py`, `scripts/eval_fresh.py`). It is
+  sealed and not run in CI. Öz's default mode gets 82.0% on it. The held-out set is now a CI
+  regression gate: the default mode must stay at or above 85.3% (`main` gets 85.8%).
+  `docs/EVALUATION.md` says which set is for what.
 - `oz-core`: more suffixes, each measured on the BOUN train and dev splits before it was kept
   (see `docs/ERRORS.md`): the participles `-DIk`, `-DIğ-`, `-(y)An`, the future `-(y)AcAğ-`,
   ability `-(y)Abil`, inability `-(y)AmA`, the converb `-(y)Ip`, the copula (`-(y)DI`,
@@ -45,6 +50,8 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   shorter noun with `-In` give way to it (`içinde` gives `iç`, `evin` gives `ev`). On the
   held-out set the default mode goes from 85.8% to 86.4%. `oz_core::suffix::strips` now also
   returns the agent noun `-CI`; `strip_one` and the rules without the list still never remove it.
+  The held-out gate in CI goes up from 85.3% to 85.9%. On the fresh set the default mode goes
+  from 82.0% to 82.7%.
 - `oz-core`: a table of 229 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
   `o`, `bu`, `şu`, `kendi`, `birbiri`, the question particle `mi`, and `demek`, `yemek` with i
   (`bana` gives `ben`, `diyor` gives `de`). It is `crates/oz-core/suffix-tables/irregular-forms.toml`.

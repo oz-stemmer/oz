@@ -23,3 +23,9 @@ data/heldout/raw/
 data/heldout/heldout.tsv
 data/heldout/build_stats.json
 heldout-results.json
+
+# Fresh test set: downloaded and built by scripts/fetch_fresh.py (CC BY-SA 4.0 data)
+data/fresh/raw/
+data/fresh/fresh.tsv
+data/fresh/build_stats.json
+fresh-results.json

@@ -23,8 +23,11 @@ Usage:
     cargo build --release -p oz-cli
     python3 scripts/eval_heldout.py --stemmer target/release/oz --json heldout-results.json
     python3 scripts/eval_heldout.py --stemmer target/release/oz --markdown   # tables only
+    python3 scripts/eval_heldout.py --stemmer target/release/oz --min-default 0.853   # CI gate
 
-No threshold: this script reports numbers and never fails on a low score.
+With --min-default the script fails (exit code 1) when Öz's default mode matches fewer than
+that share of the words. Without it, it only reports numbers. scripts/eval_fresh.py runs the
+same scoring on the fresh set.
 """
 
 from __future__ import annotations
@@ -235,14 +238,22 @@ def pct(x) -> str:
     return "n/a" if x is None else f"{100 * x:.1f}%"
 
 
+def describe_heldout(s: dict) -> str:
+    return (f"Held-out set: {s['unique_words']} unique words ({s['tokens']} running words) from the test "
+            f"splits of {len(s['treebanks'])} Universal Dependencies {s['ud_release']} Turkish treebanks.")
+
+
 def markdown(res: dict) -> str:
     s = res["set"]
     names = res["systems"]
     heads = " | ".join(res["results"][n]["label"] for n in names)
-    lines = [
-        f"Held-out set: {s['unique_words']} unique words ({s['tokens']} running words) from the test "
-        f"splits of {len(s['treebanks'])} Universal Dependencies {s['ud_release']} Turkish treebanks.",
-        "",
+    lines = [s["description"], ""]
+    gate = res.get("gate")
+    if gate:
+        verdict = "passes" if gate["passed"] else "**fails**"
+        lines += [f"Regression gate: Öz's default mode must match at least {pct(gate['min_default'])} of the "
+                  f"words. It matches {100 * gate['default_accuracy']:.2f}%, so the gate {verdict}.", ""]
+    lines += [
         "| Stemmer | Matches the treebank lemma | 95% interval | Running words | "
         "Search view: precision | Search view: recall |",
         "|---|---|---|---|---|---|",
@@ -281,10 +292,17 @@ def markdown(res: dict) -> str:
     return "\n".join(lines)
 
 
-def main() -> None:
+def main(set_name: str = "Held-out set", data_file: str = "data/heldout/heldout.tsv",
+         fetch_script: str = "scripts/fetch_heldout.py", describe=describe_heldout,
+         word_lists: bool = True, doc: str = __doc__) -> None:
+    """Score the stemmers on one set.
+
+    `word_lists=False` leaves out the list of the most frequent wrong words, for a sealed set
+    whose errors must not be read one by one.
+    """
     root = Path(__file__).resolve().parent.parent
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--data", default=str(root / "data" / "heldout" / "heldout.tsv"))
+    ap = argparse.ArgumentParser(description=doc.split("\n")[0])
+    ap.add_argument("--data", default=str(root / data_file))
     ap.add_argument("--stemmer", required=True, help="path to the oz command-line tool")
     ap.add_argument("--json", help="write full results to this JSON file")
     ap.add_argument("--markdown", action="store_true", help="print only the Markdown tables")
@@ -292,11 +310,13 @@ def main() -> None:
     ap.add_argument("--no-snowball", action="store_true", help="skip Snowball")
     ap.add_argument("--dev-set", default=str(root / "data" / "test-corpus" / "ground-truth.tsv"),
                     help="the project's own test set, to report overlap with it")
+    ap.add_argument("--min-default", type=float,
+                    help="fail if Öz's default mode matches fewer than this share of the words (e.g. 0.853)")
     args = ap.parse_args()
 
     data = Path(args.data)
     if not data.exists():
-        sys.exit(f"ERROR: {data} not found; run scripts/fetch_heldout.py first")
+        sys.exit(f"ERROR: {data} not found; run {fetch_script} first")
     rows, merged = load(data)
     words = sorted(merged)
 
@@ -342,8 +362,6 @@ def main() -> None:
         by_tb_out = {tb: acc_block(v) for tb, v in sorted(by_tb.items(), key=lambda kv: -len(kv[1]))}
 
         tok_ok = sum(t for f, t in zip(flags, tokens) if f)
-        errors = sorted(((tokens[i], words[i], p[i], gold_main[i]) for i in range(len(words)) if not flags[i]),
-                        reverse=True)[:40]
         accuracy = acc_block(flags)
         accuracy["ci95"] = boot["accuracy"][name]
         results[name] = {
@@ -356,8 +374,12 @@ def main() -> None:
             "error_types": error_types(words, p, gold_sets),
             "by_upos": by_upos_out,
             "by_treebank": by_tb_out,
-            "most_frequent_errors": [{"word": w, "stem": s, "lemma": g, "tokens": t} for t, w, s, g in errors],
         }
+        if word_lists:
+            errors = sorted(((tokens[i], words[i], p[i], gold_main[i]) for i in range(len(words)) if not flags[i]),
+                            reverse=True)[:40]
+            results[name]["most_frequent_errors"] = [{"word": w, "stem": s, "lemma": g, "tokens": t}
+                                                     for t, w, s, g in errors]
 
     comparisons = {}
     for a, b in compare:
@@ -371,6 +393,7 @@ def main() -> None:
     build_stats = json.loads(stats_path.read_text(encoding="utf-8")) if stats_path.exists() else {}
     res = {
         "set": {
+            "name": set_name,
             "ud_release": build_stats.get("ud_release"),
             "treebanks": sorted({r[0] for r in rows}),
             "unique_words": len(words),
@@ -387,6 +410,13 @@ def main() -> None:
         "results": results,
         "paired_differences": comparisons,
     }
+    res["set"]["description"] = describe(res["set"])
+
+    gate = None
+    if args.min_default is not None:
+        got = results["oz"]["accuracy"]["accuracy"]
+        gate = {"min_default": args.min_default, "default_accuracy": got, "passed": got >= args.min_default}
+        res["gate"] = gate
 
     if args.json:
         Path(args.json).write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -396,10 +426,11 @@ def main() -> None:
             f.write(md + "\n")
     if args.markdown:
         print(md)
+        finish_gate(gate)
         return
 
     s = res["set"]
-    print(f"Held-out set: {s['unique_words']} unique words in {s['lemma_groups']} lemma groups, "
+    print(f"{set_name}: {s['unique_words']} unique words in {s['lemma_groups']} lemma groups, "
           f"{s['tokens']} running words, {s['words_with_more_than_one_lemma']} words with more than one "
           f"lemma, {s['words_also_in_project_test_set']} words also in the project's own test set")
     print("'words' counts each unique word once; 'running' weights it by how often it occurs.")
@@ -424,6 +455,16 @@ def main() -> None:
               f"running words {100 * v['running_words_difference']:+.1f} ({100 * tlo:+.1f} to {100 * thi:+.1f})")
     if args.json:
         print(f"wrote {args.json}")
+    finish_gate(gate)
+
+
+def finish_gate(gate: dict | None) -> None:
+    if gate is None:
+        return
+    got, floor = 100 * gate["default_accuracy"], 100 * gate["min_default"]
+    if not gate["passed"]:
+        sys.exit(f"FAIL: Öz default mode matches {got:.2f}% of the words, below the floor of {floor:.2f}%")
+    print(f"PASS: Öz default mode matches {got:.2f}% of the words (floor {floor:.2f}%)")
 
 
 if __name__ == "__main__":

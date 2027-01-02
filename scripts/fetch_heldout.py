@@ -131,11 +131,19 @@ def tokens(path: Path):
         yield cols[1], cols[2], cols[3], cols[5], False
 
 
-def build(raw_files: list[tuple[str, Path]], out: Path, stats_out: Path) -> dict:
+HEADER = [
+    f"Held-out test set built from Universal Dependencies {UD_RELEASE} Turkish test splits.",
+    "Data licence: CC BY-SA 4.0 (see data/heldout/README.md). Do not tune rules on it.",
+]
+
+
+def build(raw_files: list[tuple[str, Path]], out: Path, stats_out: Path,
+          release: str = UD_RELEASE, header: list[str] = HEADER) -> dict:
+    """Build the word -> lemma table. `release` and `header` describe the source in the output."""
     # (treebank, word) -> Counters of lemma and word class
     lemmas: dict[tuple[str, str], Counter] = defaultdict(Counter)
     upos: dict[tuple[str, str], Counter] = defaultdict(Counter)
-    stats: dict = {"ud_release": UD_RELEASE, "treebanks": {}}
+    stats: dict = {"ud_release": release, "treebanks": {}}
 
     for tb, path in raw_files:
         read = kept = from_mwt = 0
@@ -185,8 +193,8 @@ def build(raw_files: list[tuple[str, Path]], out: Path, stats_out: Path) -> dict
 
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", encoding="utf-8", newline="\n") as f:
-        f.write(f"# Held-out test set built from Universal Dependencies {UD_RELEASE} Turkish test splits.\n")
-        f.write("# Data licence: CC BY-SA 4.0 (see data/heldout/README.md). Do not tune rules on it.\n")
+        for line in header:
+            f.write(f"# {line}\n")
         f.write("# word\tlemmas (lemma:count|...)\tword classes (UPOS:count|...)\ttokens\ttreebank\n")
         for (tb, w) in sorted(lemmas, key=lambda k: (k[0], k[1])):
             lc = "|".join(f"{k}:{v}" for k, v in lemmas[(tb, w)].most_common())

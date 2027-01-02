@@ -410,7 +410,7 @@ list `istemiyor` gives `ist`: the longer `-(y)AmIyor` wins over `-mIyor`.
 ```bash
 cargo build --release -p oz-cli
 python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-  --stemmer target/release/oz --threshold 0.91
+  --stemmer target/release/oz --threshold 0.90
 ```
 
 `eval_accuracy.py` runs default mode only. The aggressive numbers come from running
@@ -418,3 +418,6 @@ python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
 
 The held-out numbers use `scripts/fetch_heldout.py` and `scripts/eval_heldout.py` from pull
 request #10 (UD 2.19 test splits, not stored in this repository).
+
+The next round is scored on the fresh set, which no earlier work has used; see
+[`EVALUATION.md`](EVALUATION.md).

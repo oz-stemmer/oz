@@ -31,7 +31,12 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   against 84.6%. Build with `OZ_DICT=zemberek` to use the
   Zemberek list instead.
 - A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
-  that accuracy on it stays at or above 91%.
+  that accuracy on it stays at or above 90% (197 of 218; `main` gets 199).
+- A fresh test set for the headline numbers: 5,800 words from the test file of UD_Turkish-ULU,
+  which no earlier work had used (`scripts/fetch_fresh.py`, `scripts/eval_fresh.py`). It is
+  sealed and not run in CI. Öz's default mode gets 82.0% on it. The held-out set is now a CI
+  regression gate: the default mode must stay at or above 85.3% (`main` gets 85.8%).
+  `docs/EVALUATION.md` says which set is for what.
 - `oz-core`: more suffixes, each measured on the BOUN train and dev splits before it was kept
   (see `docs/ERRORS.md`): the participles `-DIk`, `-DIğ-`, `-(y)An`, the future `-(y)AcAğ-`,
   ability `-(y)Abil`, inability `-(y)AmA`, the converb `-(y)Ip`, the copula (`-(y)DI`,

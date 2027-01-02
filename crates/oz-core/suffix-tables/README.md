@@ -147,7 +147,7 @@ entry.
    ```bash
    cargo build --release -p oz-cli
    python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-       --stemmer target/release/oz --threshold 0.90
+       --stemmer target/release/oz --threshold 0.91
    ```
 
 A new suffix also cuts words that only happen to end in the same letters, so a

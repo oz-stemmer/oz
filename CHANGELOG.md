@@ -26,11 +26,12 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   `scripts/build_dict.py --source` replaces it with another list.
 - `oz-dict`: a second root list, now the default, made from Google turkish-morphology
   (Apache 2.0) and TRmorph (MIT), with about 650 well-known names from Wikidata (CC0). It has
-  about 82,500 roots, most of them verbs built by rule. On the held-out test it gets 78.0% of
-  words right, against 76.8% with the Zemberek list. Build with `OZ_DICT=zemberek` to use the
+  about 82,500 roots, most of them verbs built by rule. Before the suffix additions below, it got
+  78.0% of the held-out words right, against 76.8% with the Zemberek list; with them it gets 85.8%,
+  against 84.6%. Build with `OZ_DICT=zemberek` to use the
   Zemberek list instead.
 - A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
-  that accuracy on it stays at or above 90%.
+  that accuracy on it stays at or above 91%.
 - `oz-core`: more suffixes, each measured on the BOUN train and dev splits before it was kept
   (see `docs/ERRORS.md`): the participles `-DIk`, `-DIğ-`, `-(y)An`, the future `-(y)AcAğ-`,
   ability `-(y)Abil`, inability `-(y)AmA`, the converb `-(y)Ip`, the copula (`-(y)DI`,
@@ -40,8 +41,10 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
 - `oz-core`: a table of 201 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
   `o`, `bu`, `şu`, `kendi`, the question particle `mi`, and `demek`, `yemek` with i (`bana` gives
   `ben`, `diyor` gives `de`). It is `crates/oz-core/suffix-tables/irregular-forms.toml`.
-- `oz-dict`: 538 roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
-  carry the mark `F`. `kinds()` can now return this bit, so test kinds with `&`, not `==`.
+- `oz-dict`: roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
+  carry the mark `F`: 546 in the default list, taken from the marks Google turkish-morphology and
+  TRmorph put on these vowels, and 538 in the Zemberek list. `kinds()` can now return this bit,
+  so test kinds with `&`, not `==`.
 - Property tests and a fuzz target. They check that the stemmer never panics, always finishes,
   never returns a stem longer than the input, and gives the same answer every time.
 - Package details for crates.io, a security policy and this changelog.

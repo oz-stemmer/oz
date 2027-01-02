@@ -25,8 +25,8 @@ wasm-opt 130 (gzip figures from `gzip -9`):
 | Build | Bytes | After gzip |
 |---|---|---|
 | **`--profile wasm-release`, the one to use** (opt-level 3, then `wasm-opt -Os`) | **37,063** | **17,475** |
-| The same build with the default root list (about 82,500 roots) and all the rule changes, measured on 2027-01-02 | 344,725 | 214,787 |
-| The same build with the Zemberek root list (`OZ_DICT=zemberek`, about 33,000 roots), measured on 2027-01-02 | 296,490 | 183,946 |
+| The same build with the default root list (about 82,500 roots), all the rule changes and the suffixes in `docs/ERRORS.md`, measured on 2027-01-02 | 355,903 | 219,087 |
+| The same build with the Zemberek root list (`OZ_DICT=zemberek`, about 33,000 roots), measured on 2027-01-02 | 308,168 | 188,850 |
 | Same, but opt-level `"s"` | 38,943 | 18,456 |
 | Same, but opt-level `"z"` | 39,547 | 18,791 |
 | Plain `--release`, where wasm-opt cannot run (see below) | 39,969 | 18,449 |
@@ -41,7 +41,7 @@ The rows other than the two root-list rows were measured before the root list wa
 root list makes the file about 9 times larger; almost all of it is the list itself.
 
 The JavaScript glue `oz_wasm.js` adds 10,892 bytes (3,039 after gzip). The CI fails if the
-`.wasm` file grows past 400,000 bytes, about a third above today's size, so that growth is a
+`.wasm` file grows past 400,000 bytes, about 12% above today's size, so that growth is a
 choice and not an accident.
 
 ## Use

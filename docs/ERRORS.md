@@ -206,7 +206,9 @@ These rows were not changed here. They should be looked at before the set is use
 A study of the suffixes the stemmer did not know proposed 24 additions, in a fixed order (here
 `kendi` is part of row 3, so the table has 23 rows). Each was added on its own, in that order, and
 measured against the step before it on the BOUN train and dev splits (27,672 different words,
-default mode). The rule for keeping one:
+default mode), with the Zemberek list, the default list at the time. Each was then checked again
+with today's default list (see [With the default list](#with-the-default-list)). The rule for
+keeping one:
 
 - fixed − broken > 2·√(fixed + broken), or an exact sign test when fewer than 10 words changed;
 - the changed words were read by hand;
@@ -217,10 +219,12 @@ default mode). The rule for keeping one:
 
 **The held-out set is no longer new.** The study that proposed the list also sorted the errors
 on the held-out set and estimated each addition's gain on it. Here the held-out set was only
-scored: once when the list was done, and once more after the review fixes below. No rule was
-changed because of either run. The next round needs a fresh test set.
+scored: once when the list was done, once more after the review fixes below, and once after the
+switch to today's default list. No rule was changed because of any of these runs. The next round
+needs a fresh test set.
 
-"Net" is fixed minus broken. Numbers in brackets are fixed / broken.
+"Net" is fixed minus broken. Numbers in brackets are fixed / broken. This first table is with
+the Zemberek list.
 
 | # | Addition | BOUN, default | BOUN, aggressive: net | Kenet: net | Penn: net | Kept |
 |---|---|---|---|---|---|---|
@@ -271,27 +275,96 @@ item 14: ranking `-(y)ken` below a suffix that fits its root (no change on BOUN)
 check that the y belongs to the root was measured alone: 4 / 0 on BOUN (`kolaydı`, `saraydı`,
 `şeydi`, `doydukları`), 5 / 0 on Kenet, 3 / 1 on Penn.
 
+### With the default list
+
+The default list is now the open-licence list (Google turkish-morphology, TRmorph and names from
+Wikidata; `OZ_DICT=zemberek` gives the Zemberek list). Every item was checked again with it, in a
+different way from the first round: in the finished code, each item was switched off alone, and
+the BOUN train+dev words were compared with and without it. So each number below is what the
+item adds when all the others are there. The keeping rule is the same.
+
+The front-harmony mark of item 7 came from Zemberek. The open list has its own now: both of its
+sources mark such a vowel themselves (Google writes `sa{t`, TRmorph `^pA`), and
+`scripts/build_dict_open.py` turns that mark into `F`. 546 roots carry it; 466 of them carry it
+in the Zemberek list too, which has 538.
+
+| # | Item switched off | BOUN, default: net (fixed / broken) | BOUN, aggressive: net | Kenet: net | Penn: net |
+|---|---|---|---|---|---|
+| 1 | Participle `-DIk` before a vowel (`-DIğ-`) | +774 (774 / 0) | +780 | +714 | +575 |
+| 2 | Ability `-(y)Abil` | +356 (356 / 0) | +366 | +250 (253 / 3) | +356 (357 / 1) |
+| 3 | Possessive + n + case as one unit | +242 (250 / 8) | +96 | +246 (283 / 37) | +204 (212 / 8) |
+| 3 | `kendi` forms (37) | +4 (4 / 0) | +4 | +4 | +3 |
+| 4 | Converb `-(y)Ip` | +220 (220 / 0) | +227 | +331 (333 / 2) | +70 |
+| 5 | Future `-(y)AcAğ-` before a vowel | +238 (238 / 0) | +240 | +225 (226 / 1) | +289 |
+| 6 | Relative `-ki` | +158 (159 / 1) | +157 | +173 (177 / 4) | +190 (196 / 6) |
+| 7 | Front-harmony mark `F` (546 roots in the open list) | +133 (143 / 10) | +134 | +211 (251 / 40) | +137 (153 / 16) |
+| 8 | Copula `-(y)DI` after a vowel | +127 (127 / 0) | +112 | +206 | +162 |
+| 8 | its check that the y is not part of the root | +2 (2 / 0) | +2 | +1 | +1 (2 / 1) |
+| 9 | Participle `-DIk` | +50 (50 / 0) | +17 | +56 | +34 (35 / 1) |
+| 10 | Participle `-(y)An` | +35 (59 / 24) | +20 | +67 (80 / 13) | +30 (46 / 16) |
+| 11 | Equative `-CA` | +52 (53 / 1) | +51 | +121 (130 / 9) | +29 (32 / 3) |
+| 13 | `demek`, `yemek` with i | +26 (26 / 0) | +26 | +27 | +13 |
+| 14 | Copula `-(y)ken` | +25 (25 / 0) | +24 | +36 (37 / 1) | +8 (12 / 4) |
+| 15 | Copula `-(y)sA` after a vowel | +27 (27 / 0) | +24 | +19 | +12 |
+| 16 | `o`, `bu`, `şu` with n | +22 (22 / 0) | +22 | +19 | +18 |
+| 17 | Inability `-(y)AmA` and `-(y)AmIyor` | +56 (72 / 16) | +37 | +93 (111 / 18) | +36 (48 / 12) |
+| 18 | Negative `-mIyor` | +23 (23 / 0) | +23 | +28 | +21 |
+| 19 | Question particle `mi` | +19 (19 / 0) | +19 | +23 | +13 |
+| 20 | Optative `-(y)AlIm` | +11 (11 / 0) | +9 | +11 (13 / 2) | 0 |
+| 21 | Copula `-(y)mIş` after a vowel | +12 (12 / 0) | +11 | +16 | +2 |
+| 23 | `ben`, `sen` | +4 (4 / 0) | +4 | +2 | +2 |
+| fix | `-(y)AmA` never ends a word | +6 (6 / 0) | +6 | +11 (12 / 1) | +2 |
+| fix | tighter `-ki` and copula-y checks | +2 (2 / 0) | +2 | +5 | +3 |
+
+All items are kept. Four of them change too few words to pass the count test:
+
+- the `kendi` forms and the `ben`, `sen` forms (4 fixed, 0 broken each). They are exceptions
+  taken from the grammar, which the rule keeps without the count test;
+- the check that the y of a copula belongs to the root (item 8; 2 / 0 on BOUN, 1 / 0 on Kenet,
+  2 / 1 on Penn);
+- the tighter `-ki` and copula-y checks (2 / 0 on BOUN, 5 / 0 on Kenet, 3 / 0 on Penn).
+
+The last two are not grammar exceptions, so the written rule does not cover them. They are kept
+because they only block a reading that the grammar does not allow (`kola+ydı` for `kolaydı`,
+`san+ki`), they were measured as part of their item in the first round, and together they fix 15
+words and break 1 over the three treebanks.
+
+`-(y)ken` passes on BOUN and Kenet but just fails the count test on Penn (12 fixed, 4 broken:
+a net of 8, where more than 8 is needed), and loses 2 running words there. It is kept, as in the
+first round, because Penn is only the cross-check and the item does not make Penn worse
+overall. `-mAdAn` (item 22) was not tried again. On the 218-pair set only `-CA` changes the count:
+without it the default mode gets 198 instead of 199.
+
+The broken words are of the same kinds as with the Zemberek list: derived words that BOUN keeps
+whole (`saatli`, `kontrollü`; item 7), passives of verbs in `-a` (`yıkanan` gives `yık`; item
+10) and verbs in `-a` before the inability suffix (`bulamayan` gives `bul`; item 17). Nouns in
+`-CI` with the genitive that the list does not have are more frequent with the open list
+(`futbolcunun` gives `futbolç`; 8 words on BOUN, item 3); with the Zemberek list they showed up on
+the held-out set (`oyuncunun` gives `oyunç`).
+
 ### Result
 
-| | `main` | With the additions |
-|---|---|---|
-| BOUN train+dev, default | 20,911 (75.6%) | 23,431 (84.7%) |
-| BOUN train+dev, aggressive | 21,059 (76.1%) | 23,387 (84.5%) |
-| Kenet train+dev, default | 31,217 (76.7%) | 34,060 (83.7%) |
-| Penn train+dev, default | 18,299 (74.7%) | 20,452 (83.5%) |
-| 218-pair set, default | 196 (89.9%) | 198 (90.8%) |
-| 218-pair set, aggressive | 200 (91.7%) | 202 (92.7%) |
-| Held-out, default | 13,751 (76.8%), 75.6% to 78.1% | 15,141 (84.6%), 83.7% to 85.5% |
-| Held-out, aggressive | 13,713 (76.6%), 75.4% to 77.9% | 15,004 (83.8%), 82.9% to 84.7% |
-| Held-out running words, default | 86.6% | 92.2% |
+| | `main`, default list | With the additions, default list | `main`, Zemberek list | With the additions, Zemberek list |
+|---|---|---|---|---|
+| BOUN train+dev, default | 21,320 (77.0%) | 23,873 (86.3%) | 20,911 (75.6%) | 23,431 (84.7%) |
+| BOUN train+dev, aggressive | 21,225 (76.7%) | 23,532 (85.0%) | 21,059 (76.1%) | 23,387 (84.5%) |
+| Kenet train+dev, default | 31,243 (76.8%) | 34,077 (83.8%) | 31,217 (76.7%) | 34,060 (83.7%) |
+| Penn train+dev, default | 18,383 (75.0%) | 20,499 (83.7%) | 18,299 (74.7%) | 20,452 (83.5%) |
+| 218-pair set, default | 198 (90.8%) | 199 (91.3%) | 196 (89.9%) | 198 (90.8%) |
+| 218-pair set, aggressive | 201 (92.2%) | 202 (92.7%) | 200 (91.7%) | 202 (92.7%) |
+| Held-out, default | 13,957 (78.0%), 76.7% to 79.2% | 15,356 (85.8%), 84.9% to 86.7% | 13,751 (76.8%), 75.6% to 78.1% | 15,141 (84.6%), 83.7% to 85.5% |
+| Held-out, aggressive | 13,826 (77.3%), 76.1% to 78.4% | 15,116 (84.5%), 83.4% to 85.4% | 13,713 (76.6%), 75.4% to 77.9% | 15,004 (83.8%), 82.9% to 84.7% |
+| Held-out running words, default / aggressive | 87.1% / 86.4% | 92.8% / 91.8% | 86.6% / 86.1% | 92.2% / 91.4% |
 
-On the held-out set the change is +7.8 points in the default mode (95% interval +6.8 to +8.7)
-and +7.2 with `--aggressive` (+6.2 to +8.1). The intervals resample whole lemma groups. 1,482
-words were fixed and 92 broken (default mode). The first run, before the review fixes, gave
-15,139 and 15,002.
+On the held-out set, with the default list, the change is +7.8 points in the default mode (95%
+interval +6.8 to +8.8; 1,494 words fixed, 95 broken) and +7.2 with `--aggressive` (+6.2 to
++8.1). With the Zemberek list it is +7.8 (+6.8 to +8.7; 1,482 fixed, 92 broken) and +7.2 (+6.2
+to +8.1). The intervals resample whole lemma groups. With the additions, the default list is 1.2
+points ahead of the Zemberek list (0.7 to 1.7), and 0.6 with `--aggressive` (0.2 to 1.1). The
+first Zemberek-list run, before the review fixes, gave 15,139 and 15,002.
 
 **The rules alone** (no root list: the build without the `dict` feature, and words with no known
-root) also gain on BOUN train+dev: 9,883 → 12,226 words in the default mode (35.7% → 44.2%;
+root; the choice of list does not matter here) also gain on BOUN train+dev: 9,883 → 12,226 words in the default mode (35.7% → 44.2%;
 2,630 fixed, 287 broken) and 15,855 → 17,809 with `--aggressive` (57.3% → 64.4%; 3,014 fixed,
 1,060 broken). But they now cut more nouns that only end like a new suffix: `zaman` gives `zam`
 and `hemen` gives `hem` (`-(y)An`), `gece` gives `ge` (`-CA`), `erken` gives `er` (`-ken`),
@@ -300,27 +373,34 @@ list `istemiyor` gives `ist`: the longer `-(y)AmIyor` wins over `-mIyor`.
 
 ### What got worse
 
-- **Speed.** The command-line tool stems one million words in 2.01 s instead of 1.79 s (default,
-  about 11% slower) and in 3.08 s instead of 2.68 s (aggressive, about 13% slower); median of 5,
-  Apple M1, both builds measured in the same session.
-- **Size.** The WebAssembly file grew from 296,490 to 308,168 bytes (183,946 to 188,851 after
-  gzip). The release `oz` command grew from 600,480 to 633,584 bytes.
-- **Aggressive mode gains less than the default mode.** It was 0.2 points below the default mode
-  on the held-out set and is now 0.8 points below.
-- **Words broken on BOUN that were kept as a cost.** Item 3: 19, item 7: 8 (derived words such as
-  `saatli` and `kontrollü` now lose their suffix, which BOUN keeps). Item 10: 16, mostly passive
-  verbs whose `-n` after a vowel is not in the table (`atanan` gives `at`, `incelendi` gives
-  `incel`). Item 17: 22; the review fix above gave 6 of them back (`kanama`, `odama`,
+- **Speed.** With the default list the command-line tool stems one million words in 2.03 s
+  instead of 1.80 s (default mode, about 11% fewer words per second) and in 3.10 s instead of
+  2.69 s (aggressive, about 13% fewer). With the Zemberek list: 2.00 s instead of 1.79 s and
+  3.08 s instead of 2.68 s. Median of 5, Apple M1, each pair measured in the same session.
+- **Size.** The WebAssembly file grew from 344,725 to 355,903 bytes with the default list
+  (214,787 to 219,087 after gzip), and from 296,490 to 308,168 with the Zemberek list. The
+  release `oz` command grew from 666,528 to 683,120 bytes (default list) and from 600,480 to
+  633,584 (Zemberek list).
+- **Aggressive mode gains less than the default mode.** With the default list it was 0.7 points
+  below the default mode on the held-out set and is now 1.3 points below (Zemberek list: 0.2,
+  now 0.8).
+- **Words broken on BOUN that were kept as a cost.** With the default list, each item switched
+  off alone in the finished code: item 3 breaks 8, item 7 breaks 10 (derived words such as
+  `saatli` and `kontrollü` now lose their suffix, which BOUN keeps), item 10 breaks 24 (mostly
+  passive verbs whose `-n` after a vowel is not in the table: `atanan` gives `at`, `yıkanan`
+  gives `yık`), item 17 breaks 16. With the Zemberek list, added one by one in the first round:
+  19, 8, 16 and 22; the review fix of item 17 then gave back 6 of its 22 (`kanama`, `odama`,
   `inceleme`).
-- **The 92 held-out words that got worse**, sorted by a simple script, so the groups are rough:
-  - 36 where the treebank keeps a participle in the lemma (`gittiğim` has the lemma `gittik`);
+- **The 95 held-out words that got worse** with the default list, sorted by a simple script, so
+  the groups are rough (the 92 with the Zemberek list fall into the same groups):
+  - 38 where the treebank keeps a participle in the lemma (`gittiğim` has the lemma `gittik`);
     the stemmer now gives the verb.
-  - 26 where the stem is shorter than the treebank lemma; 12 of them are `-(y)Ip` forms that the
+  - 28 where the stem is shorter than the treebank lemma; 12 of them are `-(y)Ip` forms that the
     treebank keeps whole (`bilip`, `yıkayıp`).
-  - 16 verbs and nouns in `-a` or `-e` cut to their last consonant (`atamıyoruz` gives `at`, not
+  - 20 verbs and nouns in `-a` or `-e` cut to their last consonant (`atamıyoruz` gives `at`, not
     `ata`; `yaramadı` gives `yar`).
-  - 14 others. Among them, words in `-CI` with the genitive that are not in the root list
-    (`oyuncunun` gives `oyunç`, `yatırımcının` gives `yatırımç`). They are left for the next
+  - 9 others. Among them, words in `-CI` with the genitive that are not in the root list
+    (`yatırımcının` gives `yatırımç`, `pastacının` gives `pastaç`). They are left for the next
     round.
 - **Not changed here and wrong on `main` too:** `seninki` gives `se` and `beninki` gives `be`
   (the genitive `-nin` after the short root `se` wins over `-in` after `sen`).
@@ -330,7 +410,7 @@ list `istemiyor` gives `ist`: the longer `-(y)AmIyor` wins over `-mIyor`.
 ```bash
 cargo build --release -p oz-cli
 python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-  --stemmer target/release/oz --threshold 0.90
+  --stemmer target/release/oz --threshold 0.91
 ```
 
 `eval_accuracy.py` runs default mode only. The aggressive numbers come from running

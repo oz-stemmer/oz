@@ -44,7 +44,7 @@ jobs:
           OZ_DICT: zemberek
 
   accuracy:
-    name: Accuracy gate (≥ 90%, just below today's 90.8%)
+    name: Accuracy gate (≥ 91%, just below today's 91.3%)
     runs-on: ubuntu-latest
     needs: test
 
@@ -61,7 +61,7 @@ jobs:
           python3 scripts/eval_accuracy.py \
             --corpus data/test-corpus/ground-truth.tsv \
             --stemmer target/release/oz \
-            --threshold 0.90
+            --threshold 0.91
 
   heldout:
     name: Held-out test (reports only, never fails the build)

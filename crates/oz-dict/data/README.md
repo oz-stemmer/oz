@@ -21,7 +21,7 @@ although its last vowel is back (`saat+te`, `hal+i`, `gol+ü`). 538 roots carry 
 The alternations cover three kinds of change: a dropped vowel (`şehr` for `şehir`), a doubled
 consonant (`hakk` for `hak`) and a compound without its last suffix (`hanımel` for `hanımeli`).
 
-`build.rs` in this crate turns both files into FSTs (189,781 and 11,129 bytes) when the crate is
+`build.rs` in this crate turns both files into FSTs (191,172 and 11,129 bytes) when the crate is
 built, and they are embedded in the binary, so nothing is loaded at run time. The release `oz`
 command grew from 336,160 to 583,888 bytes (Apple M1, measured once).
 

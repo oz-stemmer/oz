@@ -201,12 +201,113 @@ These rows were not changed here. They should be looked at before the set is use
 6. **A note with the wrong direction.** The note for `gidiyor` says "d→t before -iyor"; the change
    is t → d (`git` → `gidiyor`). The stem `git` is right.
 
+## Suffixes added after the root list
+
+A study of the suffixes the stemmer did not know proposed 24 additions, in a fixed order. Each
+was added on its own, in that order, and measured against the step before it on the BOUN train
+and dev splits (27,672 different words, default mode). The rule for keeping one:
+
+- fixed − broken > 2·√(fixed + broken), or an exact sign test when fewer than 10 words changed;
+- the changed words were read by hand;
+- exceptions taken straight from the grammar, with no word broken, are kept without the count
+  test;
+- the train and dev splits of Kenet (40,688 words) and Penn (24,496 words) are a cross-check:
+  an addition that helps BOUN but hurts them is probably a BOUN habit, not Turkish.
+
+The held-out set was run once, at the end, and no rule was changed after it.
+
+"Net" is fixed minus broken. Numbers in brackets are fixed / broken.
+
+| # | Addition | BOUN, default | BOUN, aggressive: net | Kenet: net | Penn: net | Kept |
+|---|---|---|---|---|---|---|
+| 1 | Participle `-DIk` before a vowel (`-DIğ-`: `olduğu`) | +726 (726 / 0) | +767 | +681 | +554 | yes |
+| 2 | Ability `-(y)Abil` (`yapabilir`) | +296 (296 / 0) | +319 | +223 (226 / 3) | +274 | yes |
+| 3 | Possessive + n + case as one unit (`-InDA`, `-sInI`), ranked below a plain case ending; `kendi` forms | +277 (296 / 19) | +84 | +276 (332 / 56) | +256 (273 / 17) | yes |
+| 4 | Converb `-(y)Ip` (`gelip`) | +216 (216 / 0) | +224 | +331 (333 / 2) | +74 | yes |
+| 5 | Future `-(y)AcAğ-` before a vowel (`yapacağı`) | +218 (218 / 0) | +230 | +209 | +277 | yes |
+| 6 | Relative `-ki`, only after a locative, a genitive or a time word | +147 (148 / 1) | +149 | +166 (170 / 4) | +185 (190 / 5) | yes |
+| 7 | Loanwords that take front-vowel suffixes (`saatte`, `hali`): a mark in the root list | +137 (145 / 8) | +136 | +211 (252 / 41) | +142 (158 / 16) | yes |
+| 8 | Copula `-(y)DI` after a vowel (`gibiydi`), with a check that the y is not part of the root (`kolaydı`) | +128 (128 / 0) | +120 | +215 (218 / 3) | +159 (160 / 1) | yes |
+| 9 | Participle `-DIk` (`bildik`) | +50 (50 / 0) | +20 | +51 | +28 (29 / 1) | yes |
+| 10 | Participle `-(y)An` (`gelen`) | +45 (61 / 16) | +26 | +84 (96 / 12) | +40 (49 / 9) | yes |
+| 11 | Equative `-CA` (`insanca`), ranked below | +48 (48 / 0) | +49 | +110 (118 / 8) | +32 (33 / 1) | yes |
+| 12 | Plural possessives `-(I)mIz`, `-(I)nIz` | 0: already in the table | | | | tests only |
+| 13 | `demek`, `yemek` with i (`diyor`, `yiyen`): 56 exceptions | +25 (25 / 0) | +25 | +27 | +13 | yes |
+| 14 | Copula `-(y)ken` (`çocukken`) | +26 (26 / 0) | +26 | +35 (36 / 1) | +7 (11 / 4) | yes |
+| 15 | Copula `-(y)sA` after a vowel (`hastaysa`) | +26 (26 / 0) | +27 | +21 | +13 | yes |
+| 16 | `o`, `bu`, `şu` with n (`onu`, `bunlar`): 48 exceptions | +21 (21 / 0) | +21 | +20 | +18 | yes |
+| 17 | Inability `-(y)AmA`, and `-(y)AmIyor` as one unit (`bulamıyor`) | +56 (78 / 22) | +31 | +85 (116 / 31) | +32 (49 / 17) | yes |
+| 18 | Negative `-mIyor` as one unit (`istemiyor`) | +25 (25 / 0) | +25 | +32 | +25 | yes |
+| 19 | Question particle `mi` (`musun`, `mıydı`): 47 exceptions | +17 (17 / 0) | +17 | +20 | +12 | yes |
+| 20 | Optative `-(y)AlIm` (`gelelim`) | +11 (11 / 0) | +9 | +10 (13 / 3) | 0 | yes |
+| 21 | Copula `-(y)mIş` after a vowel (`rüyaymış`) | +12 (12 / 0) | +10 | +16 (17 / 1) | +2 | yes |
+| 22 | Converb `-mAdAn` (`çıkmadan`) | +6 (6 / 0) | +5 | +6 (10 / 4) | −5 (4 / 9) | **no** |
+| 23 | `ben`, `sen` (`bana`, `senin`): 14 exceptions | +3 (3 / 0) | +3 | +5 | +5 | yes |
+
+The exceptions (202 forms) are in `crates/oz-core/suffix-tables/irregular-forms.toml`. They are
+looked up before any suffix is removed, in both modes, with or without the root list.
+
+**Dropped.** `-mAdAn` passed on BOUN but lost 5 words on Penn. Most of them are nouns in `-mA`
+with the ablative (`anlaşmadan`, `araştırmadan`, `sözleşmeden`), which Penn reads as "from the
+agreement" and the new unit read as "without agreeing". Adding `-(y)AmAdAn` as well broke
+`aşamadan` on BOUN and did not help Penn.
+
+**Variants tried and dropped.** For item 3: letting the rules prefer plain endings over the unit
+(−109 on BOUN) and ranking the unit higher on verb-only roots (+3, 4 / 1, below the test). For
+item 14: ranking `-(y)ken` below a suffix that fits its root (no change on BOUN). For item 8, the
+check that the y belongs to the root was measured alone: 4 / 0 on BOUN (`kolaydı`, `saraydı`,
+`şeydi`, `doydukları`), 5 / 0 on Kenet, 3 / 1 on Penn.
+
+### Result
+
+| | `main` | With the additions |
+|---|---|---|
+| BOUN train+dev, default | 20,911 (75.6%) | 23,422 (84.6%) |
+| BOUN train+dev, aggressive | 21,059 (76.1%) | 23,378 (84.5%) |
+| Kenet train+dev, default | 31,217 (76.7%) | 34,045 (83.7%) |
+| Penn train+dev, default | 18,299 (74.7%) | 20,447 (83.5%) |
+| 218-pair set, default | 196 (89.9%) | 198 (90.8%) |
+| 218-pair set, aggressive | 200 (91.7%) | 202 (92.7%) |
+| Held-out, default (run once) | 13,751 (76.8%), 75.6% to 78.1% | 15,139 (84.6%), 83.7% to 85.5% |
+| Held-out, aggressive (run once) | 13,713 (76.6%), 75.4% to 77.9% | 15,002 (83.8%), 82.9% to 84.7% |
+| Held-out running words, default | 86.6% | 92.2% |
+
+On the held-out set the change is +7.8 points in the default mode (95% interval +6.8 to +8.7)
+and +7.2 with `--aggressive` (+6.2 to +8.1). The intervals resample whole lemma groups. 1,483
+words were fixed and 95 broken (default mode).
+
+### What got worse
+
+- **Speed.** The command-line tool stems one million words in 2.01 s instead of 1.80 s (default,
+  about 10% slower) and in 3.08 s instead of 2.68 s (aggressive, about 13% slower); median of 5,
+  Apple M1, both builds measured in the same session.
+- **Size.** The WebAssembly file grew from 296,490 to 307,248 bytes (183,946 to 188,616 after
+  gzip). The release `oz` command grew from 600,480 to 633,584 bytes.
+- **Aggressive mode gains less than the default mode.** It was 0.2 points below the default mode
+  on the held-out set and is now 0.8 points below.
+- **Words broken on BOUN that were kept as a cost.** Item 3: 19, item 7: 8 (derived words such as
+  `saatli` and `kontrollü` now lose their suffix, which BOUN keeps). Item 10: 16, mostly passive
+  verbs whose `-n` after a vowel is not in the table (`atanan` gives `at`, `incelendi` gives
+  `incel`). Item 17: 22, nouns and verbs that end in `-a` or `-e` before another suffix
+  (`kanama` gives `kan`, `inceleme` gives `incel`, `odama` gives `od`).
+- **The 95 held-out words that got worse**, sorted by a simple script, so the groups are rough:
+  - 36 where the treebank keeps a participle in the lemma (`gittiğim` has the lemma `gittik`);
+    the stemmer now gives the verb.
+  - 27 where the stem is shorter than the treebank lemma; 12 of them are `-(y)Ip` forms that the
+    treebank keeps whole (`bilip`, `yıkayıp`).
+  - 17 verbs and nouns in `-a` or `-e` cut to their last consonant (`atamıyoruz` gives `at`, not
+    `ata`; `yaramadı` gives `yar`).
+  - 15 others. Among them, words in `-CI` with the genitive that are not in the root list
+    (`oyuncunun` gives `oyunç`, `yatırımcının` gives `yatırımç`), and `yiyip` gives `yi`: the
+    `-(y)Ip` form of `yemek` is not in the exception table. These are left for the next round,
+    because the held-out set may not be used to change rules.
+
 ## How to reproduce
 
 ```bash
 cargo build --release -p oz-cli
 python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-  --stemmer target/release/oz --threshold 0.71
+  --stemmer target/release/oz --threshold 0.90
 ```
 
 `eval_accuracy.py` runs default mode only. The aggressive numbers come from running

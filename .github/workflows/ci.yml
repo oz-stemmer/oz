@@ -39,7 +39,7 @@ jobs:
         run: cargo test --workspace
 
   accuracy:
-    name: Accuracy gate (≥ 71%, today's level)
+    name: Accuracy gate (≥ 90%, just below today's 90.8%)
     runs-on: ubuntu-latest
     needs: test
 
@@ -56,7 +56,7 @@ jobs:
           python3 scripts/eval_accuracy.py \
             --corpus data/test-corpus/ground-truth.tsv \
             --stemmer target/release/oz \
-            --threshold 0.71
+            --threshold 0.90
 
   heldout:
     name: Held-out test (reports only, never fails the build)

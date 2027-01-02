@@ -95,7 +95,7 @@ cargo build --release -p oz-cli
 python3 scripts/eval_accuracy.py \
   --corpus data/test-corpus/ground-truth.tsv \
   --stemmer target/release/oz \
-  --threshold 0.71
+  --threshold 0.90
 ```
 
 ---
@@ -126,7 +126,7 @@ Types: `feat`, `fix`, `test`, `docs`, `refactor`, `perf`, `ci`
 
 ## Accuracy Policy
 
-The CI accuracy gate requires ≥ 71% on the ground-truth corpus, which is today's level. Raise it when accuracy improves; the goal is 94%. A PR that drops accuracy below this threshold will not be merged. If you are adding new test cases that expose existing bugs, open a separate issue for the bug — don't block your corpus PR on it.
+The CI accuracy gate requires ≥ 90% on the ground-truth corpus, just below today's level (198 of 218, 90.8%). Raise it when accuracy improves; the goal is 94%. A PR that drops accuracy below this threshold will not be merged. If you are adding new test cases that expose existing bugs, open a separate issue for the bug — don't block your corpus PR on it.
 
 ---
 

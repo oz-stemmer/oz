@@ -309,3 +309,17 @@ fn inability_ama() {
         ("malzeme", "malzeme"),
     ]);
 }
+
+#[test]
+fn negative_progressive_miyor() {
+    check(&[
+        ("istemiyoruz", "iste"),
+        ("yapmıyor", "yap"),
+        ("özlemiyorum", "özle"),
+        ("bilmiyoruz", "bil"),
+        ("anlamıyoruz", "anla"),
+        // verbs that end in m with the plain progressive
+        ("gömüyor", "göm"),
+        ("emiyor", "em"),
+    ]);
+}

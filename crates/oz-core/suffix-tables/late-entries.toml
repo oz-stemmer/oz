@@ -188,3 +188,17 @@ forms   = ["yama", "yeme", "ama", "eme", "yamıyor", "yemiyor", "amıyor", "emiy
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The negative -mA before -Iyor, as one unit: gel+miyor, iste+miyor,
+# oku+muyor, gör+müyor. The vowel of -mA narrows and follows the verb's last
+# vowel; "yor" never changes. As one unit it keeps istemiyor from being read
+# as the noun istem + -Iyor. It needs a verb root; verbs that end in m
+# (göm+üyor, em+iyor) are in the root list and stay right.
+[[suffix]]
+label   = "NegProg"
+class   = "VerbInflection"
+surface = "mIyor"
+forms   = ["mıyor", "miyor", "muyor", "müyor"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

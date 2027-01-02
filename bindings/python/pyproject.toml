@@ -6,9 +6,10 @@ build-backend = "maturin"
 name            = "oz-stemmer"
 description     = "Turkish stemmer with a Rust core"
 requires-python = ">=3.9"
-license         = "Apache-2.0"
-# The wheels hold the built-in word list, so they carry its notices too.
-license-files   = ["LICENSE", "NOTICE", "LICENSE-TRmorph"]
+# Öz is Apache-2.0; the built-in word list includes data derived from TRmorph (MIT).
+license         = "Apache-2.0 AND MIT"
+# The wheels hold the word list and code from other projects, so they carry those notices.
+license-files   = ["LICENSE", "NOTICE", "LICENSE-TRmorph", "THIRD-PARTY-NOTICES.txt"]
 authors         = [{ name = "Öz Contributors" }]
 readme          = "README.md"
 keywords        = ["turkish", "nlp", "stemmer", "morphology", "text"]

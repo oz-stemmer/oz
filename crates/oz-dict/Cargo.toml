@@ -5,7 +5,8 @@ readme      = "README.md"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true
-license.workspace    = true
+# The default word list includes data derived from TRmorph (MIT); see NOTICE.
+license              = "Apache-2.0 AND MIT"
 repository.workspace = true
 rust-version.workspace = true
 keywords.workspace   = true

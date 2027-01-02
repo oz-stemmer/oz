@@ -4,7 +4,8 @@ description = "WebAssembly build of the Öz Turkish stemmer"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true
-license.workspace    = true
+# The built-in word list includes data derived from TRmorph (MIT); see NOTICE.
+license              = "Apache-2.0 AND MIT"
 repository.workspace = true
 # Published to npm as `oz-stemmer-wasm` (see RELEASING.md), not to crates.io.
 publish              = false

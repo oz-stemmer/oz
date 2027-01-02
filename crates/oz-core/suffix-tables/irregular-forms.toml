@@ -28,3 +28,28 @@ forms = [
     "kendiniz", "kendinizi", "kendinize", "kendinizde", "kendinizden",
     "kendinin", "kendimin", "kendimizin", "kendinizin", "kendilerinin", "kendisinin",
 ]
+
+# demek and yemek: the e of the root becomes i before y (de+iyor is diyor,
+# ye+ecek is yiyecek). Left out on purpose: diye, a postposition with a lemma
+# of its own; yiyecek, yiyecekler and yiyeceksin, also the noun "food";
+# diyince, a non-standard spelling of deyince. The standard deyip and deyince
+# need no entry.
+[[exception]]
+lemma = "de"
+note  = "e becomes i before y"
+forms = [
+    "diyor", "diyorum", "diyorsun", "diyoruz", "diyorsunuz", "diyorlar", "diyordu", "diyordum",
+    "diyordun", "diyorduk", "diyordunuz", "diyorlardı", "diyormuş", "diyorsa", "diyorken",
+    "diyen", "diyenler", "diyerek", "diyeceğim", "diyeceğiz", "diyeceğini", "diyebilir",
+    "diyebilirim", "diyebiliriz", "diyelim", "diyeyim", "diyecek", "diyecekler", "diyeceksin",
+]
+
+[[exception]]
+lemma = "ye"
+note  = "e becomes i before y"
+forms = [
+    "yiyor", "yiyorum", "yiyorsun", "yiyoruz", "yiyorsunuz", "yiyorlar", "yiyordu", "yiyordum",
+    "yiyordun", "yiyorduk", "yiyordunuz", "yiyorlardı", "yiyormuş", "yiyorsa", "yiyorken",
+    "yiyen", "yiyenler", "yiyerek", "yiyeceğim", "yiyeceğiz", "yiyeceğini", "yiyebilir",
+    "yiyebilirim", "yiyebiliriz", "yiyelim", "yiyeyim", "yiyince",
+]

@@ -234,3 +234,18 @@ fn plural_possessives_imiz_iniz() {
         ("kımız", "kımız"),
     ]);
 }
+
+#[test]
+fn demek_and_yemek_with_i() {
+    check(&[
+        ("diyoruz", "de"),
+        ("diyorsun", "de"),
+        ("diyenler", "de"),
+        ("diyecek", "de"),
+        ("yiyorlardı", "ye"),
+        ("yiyince", "ye"),
+        // not forms of demek or yemek
+        ("diyetisyen", "diyetisyen"),
+        ("yiyeceği", "yiyecek"),
+    ]);
+}

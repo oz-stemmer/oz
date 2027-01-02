@@ -249,3 +249,18 @@ fn demek_and_yemek_with_i() {
         ("yiyeceği", "yiyecek"),
     ]);
 }
+
+#[test]
+fn copula_ken() {
+    check(&[
+        ("çocukken", "çocuk"),
+        ("yokken", "yok"),
+        ("çarşıdayken", "çarşı"),
+        ("yaştayken", "yaş"),
+        ("yaparlarken", "yap"),
+        ("gelmişken", "gel"),
+        ("geliyorken", "gel"),
+        ("etken", "etken"),
+        ("manken", "manken"),
+    ]);
+}

@@ -151,3 +151,15 @@ forms   = ["ca", "ce", "ça", "çe"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The copula -(y)ken: çocuk+ken, evde+yken, yapar+ken, gelmiş+ken. One of
+# the few suffixes with no vowel harmony. yken follows a vowel, ken a
+# consonant (the ken check is in `src/allomorph.rs`). Any root class.
+[[suffix]]
+label   = "CopKen"
+class   = "NominalVerb"
+surface = "(y)ken"
+forms   = ["yken", "ken"]
+harmony = "Any"
+buffer  = "Y"
+min_stem_syllables = 1

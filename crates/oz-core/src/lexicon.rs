@@ -78,7 +78,7 @@ mod imp {
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
             | "VerbNoun" | "PartDIk" | "Abil" | "ConvIp" | "PartAn" => Needs::Verb,
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).
-            "P1sg" | "P2sg" => Needs::Any,
+            "P1sg" | "P2sg" | "CopKen" => Needs::Any,
             // Long units that would otherwise cut a root ending in the same letters: a plain case
             // ending that fits the root wins over them (oyun+da, not oy+unda).
             "Poss3Case" | "Equ" => Needs::RankedBelow,

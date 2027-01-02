@@ -76,8 +76,11 @@ pub fn sound_fits_stem(label: &str, form: &str, stem: &str) -> bool {
     }
 
     // 3. The instrumental without its buffer, -lA, follows consonants only
-    //    (kalem+le, but araba+y+la).
-    if label == "Ins" && first == 'l' && stem_ends_in_vowel {
+    //    (kalem+le, but araba+y+la), and so does the copula -ken without its y
+    //    (çocuk+ken, but evde+yken).
+    if ((label == "Ins" && first == 'l') || (label == "CopKen" && first == 'k'))
+        && stem_ends_in_vowel
+    {
         return false;
     }
 
@@ -158,6 +161,14 @@ mod tests {
         assert!(form_fits_stem("Ins", "le", "kalem")); // kalem+le
         assert!(!form_fits_stem("Ins", "la", "oku")); // okul+a, not oku+la
         assert!(!form_fits_stem("Ins", "le", "gö")); // göl+e, not gö+le
+    }
+
+    #[test]
+    fn copula_ken_without_y_needs_a_consonant() {
+        assert!(form_fits_stem("CopKen", "ken", "çocuk")); // çocuk+ken
+        assert!(form_fits_stem("CopKen", "yken", "evde")); // evde+yken
+        assert!(!form_fits_stem("CopKen", "ken", "evde"));
+        assert!(!form_fits_stem("CopKen", "yken", "çocuk"));
     }
 
     #[test]

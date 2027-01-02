@@ -114,15 +114,18 @@ impl Stemmer {
             let Some((stem, labels)) = strip_one_where(&current, allowed) else {
                 break;
             };
+            let surface = current[stem.len()..].to_owned();
+            // -Iyor, and the units that end in it (-mIyor, -(y)AmIyor), narrow a root-final a or e.
+            let before_iyor = surface.ends_with("yor");
             stripped.push(Suffix {
-                surface: current[stem.len()..].to_owned(),
+                surface,
                 label: labels[0].to_owned(),
             });
             current = stem;
             outer = labels;
 
-            if outer.contains(&"Prog") {
-                if self.config.aggressive {
+            if before_iyor {
+                if self.config.aggressive && outer.contains(&"Prog") {
                     if let Some(stem) = negative_before_prog(&current) {
                         stripped.push(Suffix {
                             surface: "m".to_owned(),
@@ -493,6 +496,17 @@ mod tests {
                 ("demiyor", "de"),
             ],
         );
+    }
+
+    #[test]
+    fn la_verbs_before_the_units_that_end_in_iyor() {
+        // anl+amıyor is the -lA verb anla with -mIyor, not inability on "anl"
+        check(
+            &rules(),
+            &[("anlamıyor", "anla"), ("hazırlamıyor", "hazırla")],
+        );
+        // a vowel before the l: real inability
+        check(&rules(), &[("bulamıyor", "bul"), ("gelemiyor", "gel")]);
     }
 
     #[test]

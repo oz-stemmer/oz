@@ -93,6 +93,12 @@ pub fn sound_fits_stem(label: &str, form: &str, stem: &str) -> bool {
         _ => {}
     }
 
+    // -mIyor after a single open syllable: a Turkish verb root is never one, except de and ye,
+    // so gö+müyor is göm+üyor and e+miyor is em+iyor.
+    if label == "NegProg" && syllable_count(stem) == 1 && stem_ends_in_vowel {
+        return matches!(stem, "de" | "ye");
+    }
+
     // The relative -ki follows a locative, a stem in n (genitive, yarın) or a time or place word.
     // Its form kü follows ü only (dün+kü, bugün+kü).
     if label == "Rel" {
@@ -194,6 +200,14 @@ mod tests {
         assert!(!form_fits_stem("P2sg", "n", "insa")); // in+sa breaks harmony
         assert!(!form_fits_stem("P1pl", "k", "prati")); // no t after a vowel: pratik
         assert!(form_fits_stem("P1pl", "k", "yaptı")); // yap+tı+k
+    }
+
+    #[test]
+    fn negative_progressive_after_one_open_syllable_only_for_de_and_ye() {
+        assert!(form_fits_stem("NegProg", "miyor", "iste")); // iste+miyor
+        assert!(form_fits_stem("NegProg", "miyor", "de")); // de+miyor
+        assert!(!form_fits_stem("NegProg", "müyor", "gö")); // göm+üyor
+        assert!(!form_fits_stem("NegProg", "miyor", "e")); // em+iyor
     }
 
     #[test]

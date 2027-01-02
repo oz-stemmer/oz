@@ -29,11 +29,14 @@ forms = [
     "kendinin", "kendimin", "kendimizin", "kendinizin", "kendilerinin", "kendisinin",
 ]
 
-# demek and yemek: the e of the root becomes i before y (de+iyor is diyor,
-# ye+ecek is yiyecek). Left out on purpose: diye, a postposition with a lemma
-# of its own; yiyecek, yiyecekler and yiyeceksin, also the noun "food";
-# diyince, a non-standard spelling of deyince. The standard deyip and deyince
-# need no entry.
+# demek and yemek: before the buffer y the e of the root becomes i (de+y+en is
+# diyen, ye+y+ecek is yiyecek). Before -Iyor the e narrows, as in every verb
+# that ends in a vowel (ara+ıyor is arıyor, de+iyor is diyor). The standard
+# spelling keeps e in deyip and deyince, which need no entry, but has yiyip and
+# yiyince. Left out on purpose: diye, a postposition with a lemma of its own;
+# yiyecek and its forms yiyecekler, yiyeceksin, yiyeceğim, yiyeceğini, which are
+# also the noun "food" (yiyeceğim is also "my food"); diyince, a non-standard
+# spelling of deyince.
 [[exception]]
 lemma = "de"
 note  = "e becomes i before y"
@@ -50,8 +53,8 @@ note  = "e becomes i before y"
 forms = [
     "yiyor", "yiyorum", "yiyorsun", "yiyoruz", "yiyorsunuz", "yiyorlar", "yiyordu", "yiyordum",
     "yiyordun", "yiyorduk", "yiyordunuz", "yiyorlardı", "yiyormuş", "yiyorsa", "yiyorken",
-    "yiyen", "yiyenler", "yiyerek", "yiyeceğim", "yiyeceğiz", "yiyeceğini", "yiyebilir",
-    "yiyebilirim", "yiyebiliriz", "yiyelim", "yiyeyim", "yiyince",
+    "yiyen", "yiyenler", "yiyerek", "yiyeceğiz", "yiyebilir", "yiyebilirim", "yiyebiliriz",
+    "yiyelim", "yiyeyim", "yiyince", "yiyip",
 ]
 
 # o, bu and şu take the pronominal n before a case ending and the plural

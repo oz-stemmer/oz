@@ -1,0 +1,1685 @@
+# Downloaded from Wikidata (CC0 1.0) on 2027-01-02 by scripts/fetch_wikidata_names.py; see crates/oz-dict/data-open/README.md.
+# group	word	wikidata item	Turkish label
+province	adana	Q40549	Adana
+province	adıyaman	Q43924	Adıyaman
+province	afyonkarahisar	Q45220	Afyonkarahisar
+province	aksaray	Q83073	Aksaray
+province	amasya	Q80036	Amasya
+province	ankara	Q2297724	Ankara
+province	antalya	Q40249	Antalya
+province	ardahan	Q79840	Ardahan
+province	artvin	Q43745	Artvin
+province	aydın	Q79846	Aydın
+province	ağrı	Q80051	Ağrı
+province	balıkesir	Q47117	Balıkesir
+province	bartın	Q83342	Bartın
+province	batman	Q80370	Batman
+province	bayburt	Q483063	Bayburt
+province	bilecik	Q46763	Bilecik
+province	bingöl	Q79760	Bingöl
+province	bitlis	Q83239	Bitlis
+province	bolu	Q82089	Bolu
+province	burdur	Q80088	Burdur
+province	bursa	Q43690	Bursa
+province	denizli	Q82096	Denizli
+province	diyarbakır	Q83081	Diyarbakır
+province	düzce	Q432391	Düzce
+province	edirne	Q83102	Edirne
+province	elazığ	Q483091	Elazığ
+province	erzincan	Q483173	Erzincan
+province	erzurum	Q376797	Erzurum
+province	eskişehir	Q483053	Eskişehir
+province	gaziantep	Q483154	Gaziantep
+province	giresun	Q482779	Giresun
+province	gümüşhane	Q482788	Gümüşhane
+province	hakkari	Q93209	Hakkari
+province	hatay	Q83274	Hatay
+province	istanbul	Q534799	İstanbul
+province	izmir	Q344490	İzmir
+province	kahramanmaraş	Q482834	Kahramanmaraş
+province	karabük	Q483168	Karabük
+province	karaman	Q482975	Karaman
+province	kars	Q83077	Kars
+province	kastamonu	Q483191	Kastamonu
+province	kayseri	Q483472	Kayseri
+province	kilis	Q128978	Kilis
+province	kocaeli	Q83965	Kocaeli
+province	konya	Q81551	Konya
+province	kütahya	Q126874	Kütahya
+province	kırklareli	Q131597	Kırklareli
+province	kırıkkale	Q484392	Kırıkkale
+province	kırşehir	Q134187	Kırşehir
+province	malatya	Q131384	Malatya
+province	manisa	Q130553	Manisa
+province	mardin	Q131293	Mardin
+province	mersin	Q132637	Mersin
+province	muğla	Q123934	Muğla
+province	muş	Q131387	Muş
+province	nevşehir	Q430693	Nevşehir
+province	niğde	Q155219	Niğde
+province	ordu	Q483180	Ordu
+province	osmaniye	Q281206	Osmaniye
+province	rize	Q483481	Rize
+province	sakarya	Q83069	Sakarya
+province	samsun	Q483040	Samsun
+province	siirt	Q482825	Siirt
+province	sinop	Q134413	Sinop
+province	sivas	Q483100	Sivas
+province	tekirdağ	Q129387	Tekirdağ
+province	tokat	Q483195	Tokat
+province	trabzon	Q388995	Trabzon
+province	tunceli	Q620742	Tunceli
+province	uşak	Q483078	Uşak
+province	van	Q80550	Van
+province	yalova	Q483083	Yalova
+province	yozgat	Q75445	Yozgat
+province	zonguldak	Q219956	Zonguldak
+province	çanakkale	Q47813	Çanakkale
+province	çankırı	Q272662	Çankırı
+province	çorum	Q272947	Çorum
+province	ısparta	Q268043	Isparta
+province	ığdır	Q125506	Iğdır
+province	şanlıurfa	Q388469	Şanlıurfa
+province	şırnak	Q647378	Şırnak
+district	abana	Q117230988	Abana (ilçe)
+district	acıgöl	Q49100329	Acıgöl ilçesi
+district	acıpayam	Q49100331	Acıpayam ilçesi
+district	adaklı	Q116824651	Adaklı ilçesi
+district	adalar	Q14814766	Adalar
+district	adapazarı	Q175323	Adapazarı
+district	adapazarı	Q1966518	Adapazarı
+district	adilcevaz	Q49100380	Adilcevaz ilçesi
+district	adıyaman	Q13428422	Adıyaman İlçesi
+district	afyonkarahisar	Q1911729	Afyonkarahisar (ilçe)
+district	afşin	Q389650	Afşin
+district	ahlat	Q15981193	Ahlat İlçesi
+district	ahmetli	Q49277132	Ahmetli (ilçe)
+district	ahırlı	Q389815	Ahırlı
+district	akdağmadeni	Q49100444	Akdağmadeni İlçesi
+district	akdeniz	Q15995611	Akdeniz
+district	akhisar	Q15963253	Akhisar
+district	akhisar	Q209905	Akhisar
+district	akkuş	Q49100464	Akkuş İlçesi
+district	akkışla	Q2670788	Akkışla
+district	akpınar	Q2246741	Akpınar (ilçe)
+district	aksaray	Q1977993	Aksaray (ilçe)
+district	akseki	Q15989046	Akseki (ilçe)
+district	aksu	Q15995616	Aksu İlçesi
+district	aksu	Q3710598	Aksu (Antalya)
+district	akyaka	Q117599942	Akyaka ilçesi
+district	akyazı	Q424435	Akyazı
+district	akyurt	Q49100504	Akyurt İlçesi
+district	akçaabat	Q2610839	Akçaabat
+district	akçadağ	Q424674	Akçadağ
+district	akçakale	Q13428855	Akçakale
+district	akçakent	Q13428856	Akçakent ilçesi
+district	akçakoca	Q117354824	Akçakoca (ilçe)
+district	akören	Q2313013	Akören
+district	akıncılar	Q49100452	Akıncılar İlçesi
+district	akşehir	Q1958767	Akşehir (ilçe)
+district	alaca	Q49100520	Alaca İlçesi
+district	alacakaya	Q115978659	Alacakaya ilçesi
+district	aladağ	Q911286	Aladağ
+district	alanya	Q1635214	Alanya
+district	alaplı	Q118898913	Alaplı ilçesi
+district	alaçam	Q1947471	Alaçam
+district	alaşehir	Q15869633	Alaşehir (ilçe)
+district	aliağa	Q1909973	Aliağa
+district	aliağa	Q996748	Aliağa
+district	almus	Q49100552	Almus ilçesi
+district	alpu	Q49100557	Alpu (ilçe)
+district	altunhisar	Q49100599	Altunhisar İlçesi
+district	altıeylül	Q16028029	Altıeylül
+district	altındağ	Q682981	Altındağ
+district	altınekin	Q49100563	Altınekin ilçesi
+district	altınova	Q49100567	Altınova (ilçe)
+district	altıntaş	Q49100568	Altıntaş ilçesi
+district	altınyayla	Q49100571	Altınyayla (Burdur)
+district	altınyayla	Q49100572	Altınyayla İlçesi (Sivas)
+district	altınözü	Q117789884	Altınözü (ilçe)
+district	alucra	Q117468427	Alucra ilçesi
+district	amasra	Q15960770	Amasra İlçesi
+district	amasya	Q21810719	Amasya ilçesi
+district	anamur	Q485575	Anamur
+district	andırın	Q49100689	Andırın İlçesi
+district	antakya	Q49100745	Antakya İlçesi
+district	araban	Q623678	Araban
+district	araklı	Q764830	Araklı
+district	aralık	Q49100785	Aralık
+district	arapgir	Q1830219	Arapgir
+district	araç	Q2909992	Araç (ilçe)
+district	ardahan	Q1828238	Ardahan (ilçe)
+district	ardanuç	Q2405579	Ardanuç İlçesi
+district	ardeşen	Q49100806	Ardeşen İlçesi
+district	arguvan	Q49100825	Arguvan İlçesi
+district	arhavi	Q15960747	Arhavi ilçesi
+district	arife	Q49100834	Arife İlçesi
+district	arifiye	Q3696167	Arifiye
+district	armutlu	Q2019343	Armutlu (ilçe)
+district	arnavutköy	Q691764	Arnavutköy
+district	arpaçay	Q49100846	Arpaçay İlçesi
+district	arsuz	Q49100847	Arsuz (ilçe)
+district	artova	Q13430613	Artova ilçesi
+district	artuklu	Q2002518	Artuklu
+district	artvin	Q13430625	Artvin İlçesi
+district	arıcak	Q116006581	Arıcak ilçesi
+district	asarcık	Q2262525	Asarcık
+district	aslanapa	Q2534870	Aslanapa ilçesi
+district	atabey	Q49100894	Atabey (İlçe)
+district	atakum	Q4812671	Atakum
+district	ataşehir	Q753882	Ataşehir
+district	atkaracalar	Q49100932	Atkaracalar İlçesi
+district	avanos	Q49100953	Avanos ilçesi
+district	avcılar	Q340148	Avcılar
+district	ayancık	Q2235310	Ayancık (ilçe)
+district	ayaş	Q49100994	Ayaş ilçesi
+district	aybastı	Q1855544	Aybastı
+district	aydıncık	Q2474862	Aydıncık (Yozgat)
+district	aydıncık	Q3283977	Aydıncık (Mersin ilçesi)
+district	aydıntepe	Q1828886	Aydıntepe İlçesi
+district	ayrancı	Q1958426	Ayrancı (ilçe)
+district	ayvacık	Q2574078	Ayvacık (Çanakkale ilçesi)
+district	ayvacık	Q49101017	Ayvacık İlçesi (Samsun)
+district	ayvacık	Q793377	Ayvacık
+district	ayvalık	Q2438701	Ayvalık (ilçe)
+district	ayvalık	Q793383	Ayvalık
+district	azdavay	Q117231105	Azdavay (ilçe)
+district	ağaçören	Q116730136	Ağaçören ilçesi
+district	ağaçören	Q2478072	Ağaçören İlçesi
+district	ağlasun	Q3454393	Ağlasun (ilçe)
+district	ağlı	Q117230984	Ağlı (ilçe)
+district	ağlı	Q2491340	Ağlı
+district	ağrı	Q13432975	Ağrı
+district	ağın	Q49101030	Ağın ilçesi
+district	aşkale	Q49101039	Aşkale ilçesi
+district	babadağ	Q49101041	Babadağ ilçesi
+district	babaeski	Q15963247	Babaeski (ilçe)
+district	bafra	Q49101057	Bafra ilçesi
+district	bahçe	Q2672796	Bahçe
+district	bahçelievler	Q788634	Bahçelievler
+district	bahçesaray	Q49101082	Bahçesaray ilçesi
+district	bahşılı	Q4668881	Bahşılı (ilçe)
+district	baklan	Q2474230	Baklan
+district	bakırköy	Q752528	Bakırköy
+district	balya	Q2598790	Balya
+district	balâ	Q264105	Balâ
+district	balçova	Q2636596	Balçova
+district	balıkesir	Q1911844	Balıkesir (ilçe)
+district	balışeyh	Q117613008	Balışeyh
+district	banaz	Q49101138	Banaz (ilçe)
+district	banaz	Q669172	Banaz
+district	bandırma	Q1826014	Bandırma
+district	bartın	Q2554791	Bartın İlçesi
+district	baskil	Q810374	Baskil
+district	batman	Q1902897	Batman İlçesi
+district	battalgazi	Q810916	Battalgazi
+district	bayat	Q15966527	Bayat (Çorum)
+district	bayat	Q1910298	Bayat (Afyonkarahisar ilçesi)
+district	bayburt	Q2474878	Bayburt İlçesi
+district	baykan	Q49101216	Baykan ilçesi
+district	bayraklı	Q812591	Bayraklı
+district	bayramiç	Q2456447	Bayramiç (ilçe)
+district	bayrampaşa	Q791567	Bayrampaşa
+district	bayramören	Q117272495	Bayramören ilçesi
+district	bayındır	Q2192593	Bayındır (İzmir)
+district	bağcılar	Q49101229	Bağcılar (ilçe)
+district	bağlar	Q15989052	Bağlar
+district	başakşehir	Q791607	Başakşehir
+district	başiskele	Q16468567	Başiskele İlçesi
+district	başkale	Q812759	Başkale
+district	başmakçı	Q116548197	Başmakçı ilçesi
+district	başyayla	Q4040233	Başyayla (ilçe)
+district	başçiftlik	Q2671099	Başçiftlik
+district	bekilli	Q49101257	Bekilli (ilçe)
+district	belen	Q3976906	Belen (Hatay)
+district	bergama	Q1911139	Bergama (ilçe)
+district	bergama	Q737822	Bergama
+district	besni	Q2411923	Besni
+district	beyağaç	Q853055	Beyağaç
+district	beydağ	Q1831365	Beydağ
+district	beykoz	Q794351	Beykoz
+district	beylikdüzü	Q49101303	Beylikdüzü (ilçe)
+district	beylikova	Q49101306	Beylikova ilçesi
+district	beyoğlu	Q217411	Beyoğlu
+district	beypazarı	Q2196741	Beypazarı (ilçe)
+district	beytüşşebap	Q116147978	Beytüşşebap ilçesi
+district	beyşehir	Q127389	Beyşehir
+district	beyşehir	Q1958793	Beyşehir (ilçe)
+district	beşikdüzü	Q1973673	Beşikdüzü
+district	beşiktaş	Q459495	Beşiktaş
+district	beşiri	Q116777002	Beşiri ilçesi
+district	biga	Q15966457	Biga (ilçe)
+district	bigadiç	Q2248715	Bigadiç
+district	bilecik	Q208006	Bilecik
+district	bilecik	Q2499235	Bilecik (ilçe)
+district	bingöl	Q1812528	Bingöl İlçesi
+district	birecik	Q49101346	Birecik ilçesi
+district	birecik	Q849497	Birecik
+district	bismil	Q1958994	Bismil
+district	bitlis	Q2550582	Bitlis (ilçe)
+district	bodrum	Q1960660	Bodrum
+district	bolu	Q2680945	Bolu
+district	bolvadin	Q1915508	Bolvadin
+district	bor	Q1938725	Bor (rayon)
+district	bornova	Q894012	Bornova
+district	borçka	Q2589142	Borçka ilçesi
+district	boyabat	Q2168792	Boyabat ilçesi
+district	bozcaada	Q10259759	Bozcaada
+district	bozdoğan	Q896138	Bozdoğan
+district	bozkurt	Q49101391	Bozkurt (ilçe)
+district	bozkurt	Q49101394	Bozkurt (ilçe)
+district	bozkır	Q2086324	Bozkır
+district	bozova	Q49101396	Bozova ilçesi
+district	boztepe	Q4310459	Boztepe (ilçe)
+district	bozyazı	Q896218	Bozyazı
+district	bozüyük	Q49101408	Bozüyük İlçesi
+district	boğazkale	Q117322686	Boğazkale İlçesi
+district	boğazlıyan	Q1869200	Boğazlıyan ilçesi
+district	buca	Q2672826	Buca
+district	bucak	Q13635219	Bucak (ilçe)
+district	bucak	Q581187	Bucak
+district	buharkent	Q49101437	Buharkent ilçesi
+district	bulancak	Q117481270	Bulancak ilçesi
+district	bulanık	Q2614475	Bulanık İlçesi
+district	buldan	Q1003598	Buldan
+district	burdur	Q2198994	Burdur (ilçe)
+district	burhaniye	Q2329262	Burhaniye (ilçe)
+district	burmageçit	Q116788474	Burmageçit, Tunceli
+district	bünyan	Q49101511	Bünyan İlçesi
+district	büyükorhan	Q2473756	Büyükorhan
+district	büyükçekmece	Q840258	Büyükçekmece
+district	canik	Q2634212	Canik
+district	ceyhan	Q2784562	Ceyhan (ilçe)
+district	ceylanpınar	Q917838	Ceylanpınar
+district	cide	Q2626226	Cide (ilçe)
+district	cihanbeyli	Q10452864	Cihanbeyli ilçesi
+district	cizre	Q3961214	Cizre (ilçe)
+district	cumayeri	Q117354752	Cumayeri ilçesi
+district	daday	Q2674056	Daday
+district	dadaşkent	Q49102614	Dadaşkent ilçesi
+district	dalaman	Q1966353	Dalaman
+district	dalaman	Q847295	Dalaman
+district	damal	Q116756120	Damal ilçesi
+district	darende	Q1003964	Darende
+district	dargeçit	Q1004605	Dargeçit
+district	dargeçit	Q116169636	Dargeçit ilçesi
+district	darıca	Q986398	Darıca
+district	datça	Q1838640	Datça (ilçe)
+district	datça	Q947051	Datça
+district	dazkırı	Q116609269	Dazkırı ilçesi
+district	defne	Q49102747	Defne (ilçe)
+district	delice	Q2499402	Delice
+district	demirci	Q2448237	Demirci (ilçe)
+district	demirköy	Q1023149	Demirköy
+district	demirözü	Q116824765	Demirözü ilçesi
+district	demre	Q2612378	Demre (ilçe)
+district	denizli	Q1911954	Denizli (ilçe)
+district	derbent	Q49102780	Derbent ilçesi
+district	derebucak	Q2671048	Derebucak
+district	derecik	Q116029774	Derecik ilçesi
+district	dereli	Q49102787	Dereli ilçesi
+district	derepazarı	Q2681203	Derepazarı
+district	derik	Q176086	Derik
+district	derince	Q13572116	Derince (ilçe)
+district	derinkuyu	Q2401967	Derinkuyu ilçesi
+district	dernekpazarı	Q49102803	Dernekpazarı ilçesi
+district	develi	Q2414650	Develi
+district	devrek	Q117468494	Devrek ilçesi
+district	devrekani	Q117253542	Devrekani (ilçe)
+district	dicle	Q2934131	Dicle (ilçe)
+district	didim	Q49102835	Didim (ilçe)
+district	didim	Q958144	Didim
+district	digor	Q117599946	Digor ilçesi
+district	dikili	Q49102848	Dikili (ilçe)
+district	dikmen	Q2379923	Dikmen (ilçe)
+district	dilovası	Q2473716	Dilovası
+district	dinar	Q116609383	Dinar ilçesi
+district	divriği	Q2755924	Divriği
+district	dodurga	Q49103076	Dodurga ilçesi
+district	domaniç	Q1816825	Domaniç (ilçe)
+district	doğanhisar	Q13574171	Doğanhisar (ilçe)
+district	doğankent	Q117528168	Doğankent ilçesi
+district	doğanyol	Q49103109	Doğanyol ilçesi
+district	doğanyurt	Q2861496	Doğanyurt (ilçe)
+district	doğanşar	Q2198211	Doğanşar ilçesi
+district	doğanşehir	Q49103116	Doğanşehir ilçesi
+district	doğubayazıt	Q2301990	Doğubayazıt
+district	dulkadiroğlu	Q49103124	Dulkadiroğlu ilçesi
+district	dumlupınar	Q2421723	Dumlupınar (ilçe)
+district	durağan	Q2026398	Durağan
+district	dursunbey	Q1014114	Dursunbey
+district	dörtdivan	Q116909460	Dörtdivan (ilçe)
+district	dörtyol	Q2451734	Dörtyol
+district	düzce	Q2313103	Düzce (ilçe)
+district	düziçi	Q15995620	Düziçi (ilçe)
+district	düzköy	Q2670825	Düzköy
+district	eceabat	Q49103159	Eceabat ilçesi
+district	edirne	Q1911990	Edirne (ilçe)
+district	edremit	Q2647150	Edremit (ilçe)
+district	edremit	Q49103171	Edremit (Balıkesir) ilçesi
+district	efeler	Q16836589	Efeler
+district	efeler	Q1911792	Efeler (ilçe)
+district	eflani	Q117542159	Eflani ilçesi
+district	ekinözü	Q1018536	Ekinözü
+district	elazığ	Q2963425	Elazığ
+district	elbeyli	Q117219217	Elbeyli İlçesi
+district	elbistan	Q1958104	Elbistan
+district	eldivan	Q117286288	Eldivan (ilçe)
+district	eleşkirt	Q13576309	Eleşkirt İlçesi
+district	elmadağ	Q2671994	Elmadağ
+district	elmalı	Q49103271	Elmalı (ilçe)
+district	emet	Q1859664	Emet (ilçe)
+district	emirdağ	Q18433361	Emirdağ ilçesi
+district	emirgazi	Q2218549	Emirgazi
+district	enez	Q1912026	Enez (ilçe)
+district	erbaa	Q49103311	Erbaa ilçesi
+district	erciş	Q1911586	Erciş (ilçe)
+district	erdek	Q109660219	Erdek ilçesi
+district	erdek	Q177298	Erdek
+district	erdemli	Q988315	Erdemli
+district	erenler	Q6044732	Erenler
+district	ereğli	Q2308773	Ereğli
+district	erfelek	Q1872912	Erfelek ilçesi
+district	ergani	Q49103329	Ergani İlçesi
+district	ergene	Q49103334	Ergene İlçesi
+district	ermenek	Q2432620	Ermenek (ilçe)
+district	eruh	Q116312072	Eruh ilçesi
+district	erzin	Q49103350	Erzin ilçesi
+district	erzincan	Q4881497	Erzincan (ilçe)
+district	erzurum	Q2317435	Erzurum (ilçe)
+district	esenler	Q378714	Esenler
+district	esenyurt	Q268983	Esenyurt
+district	eskil	Q49103364	Eskil (ilçe)
+district	eskipazar	Q2317269	Eskipazar (ilçe)
+district	espiye	Q117528782	Espiye ilçesi
+district	etimesgut	Q1029159	Etimesgut
+district	evciler	Q2716780	Evciler (ilçe)
+district	evren	Q49103408	Evren (ilçe)
+district	eynesil	Q117529046	Eynesil ilçesi
+district	ezine	Q16698797	Ezine
+district	eğil	Q1023322	Eğil
+district	eğirdir	Q1911174	Eğirdir ilçesi
+district	eşme	Q2733614	Eşme (ilçe)
+district	fatih	Q732923	Fatih
+district	fatsa	Q2046545	Fatsa
+district	feke	Q2525100	Feke
+district	felahiye	Q2674038	Felahiye
+district	ferizli	Q2340133	Ferizli
+district	fethiye	Q1966463	Fethiye (ilçe)
+district	finike	Q49103504	Finike (ilçe)
+district	foça	Q1921294	Foça
+district	fındıklı	Q2712698	Fındıklı
+district	gaziemir	Q1496685	Gaziemir
+district	gaziosmanpaşa	Q49103638	Gaziosmanpaşa (ilçe)
+district	gazipaşa	Q13640468	Gazipaşa (ilçe)
+district	gebze	Q49103654	Gebze (ilçe)
+district	gediz	Q1958867	Gediz (ilçe)
+district	gelendost	Q2623010	Gelendost ilçesi
+district	gelibolu	Q1966963	Gelibolu ilçesi
+district	gelibolu	Q216907	Gelibolu
+district	gemerek	Q49103664	Gemerek ilçesi
+district	gemlik	Q2392065	Gemlik (ilçe)
+district	genç	Q2369670	Genç İlçesi
+district	gercüş	Q116769263	Gercüş ilçesi
+district	gerede	Q49103672	Gerede İlçesi
+district	gerger	Q2408119	Gerger
+district	germencik	Q1868386	Germencik (ilçe)
+district	gerze	Q2014028	Gerze İlçesi
+district	gevaş	Q1004597	Gevaş
+district	geyve	Q2248743	Geyve
+district	giresun	Q2912751	Giresun (ilçe)
+district	göksun	Q939677	Göksun
+district	gökçeada	Q1559296	Gökçeada
+district	gökçebey	Q13649767	Gökçebey ilçesi
+district	gölbaşı	Q2686000	Gölbaşı (Adıyaman ilçesi)
+district	gölbaşı	Q49103874	Gölbaşı ilçesi
+district	gölcük	Q3130309	Gölcük (ilçe)
+district	göle	Q116745194	Göle İlçesi
+district	gölhisar	Q2464730	Gölhisar (ilçe)
+district	gölköy	Q2140352	Gölköy (ilçe)
+district	gölmarmara	Q49277526	Gölmarmara (ilçe)
+district	gölova	Q3239548	Gölova (ilçe)
+district	gölpazarı	Q49103887	Gölpazarı İlçesi
+district	gölyaka	Q117421723	Gölyaka (ilçe)
+district	gömeç	Q2598762	Gömeç
+district	gönen	Q2297581	Gönen (Isparta ilçesi)
+district	gönen	Q4989036	Gönen (ilçe)
+district	gördes	Q49277531	Gördes (ilçe)
+district	görele	Q117530223	Görele ilçesi
+district	göynücek	Q116730300	Göynücek ilçesi
+district	göynük	Q2664051	Göynük (ilçe)
+district	güce	Q117528288	Güce ilçesi
+district	gülağaç	Q116674327	Gülağaç ilçesi
+district	gülnar	Q49103910	Gülnar ilçesi
+district	gülyalı	Q2670812	Gülyalı
+district	gülşehir	Q2557174	Gülşehir ilçesi
+district	gümüşhacıköy	Q116736245	Gümüşhacıköy İlçesi
+district	gümüşhane	Q1999114	Gümüşhane
+district	gümüşova	Q117421718	Gümüşova (ilçe)
+district	gündoğmuş	Q49103928	Gündoğmuş ilçesi
+district	güney	Q49103932	Güney Bölgesi
+district	güneysu	Q1916684	Güneysu
+district	güneysınır	Q3056013	Güneysınır
+district	güngören	Q932166	Güngören
+district	günyüzü	Q1919824	Günyüzü
+district	gürgentepe	Q2329135	Gürgentepe
+district	güroymak	Q49103938	Güroymak İlçesi
+district	gürpınar	Q2342146	Gürpınar
+district	gürsu	Q2384475	Gürsu
+district	gürün	Q49103942	Gürün ilçesi
+district	güzelbahçe	Q1562333	Güzelbahçe
+district	güzelyurt	Q2303836	Güzelyurt, Aksaray
+district	güçlükonak	Q116147963	Güçlükonak ilçesi
+district	hacıbektaş	Q2404697	Hacıbektaş
+district	hacılar	Q785077	Hacılar
+district	hadim	Q349498	Hadim
+district	hafik	Q1980478	Hafik İlçesi
+district	hakkâri	Q2209990	Hakkâri
+district	halfeti	Q49103996	Halfeti İlçesi
+district	halkapınar	Q3067447	Halkapınar (ilçe)
+district	hamamözü	Q116730107	Hamamözü ilçesi
+district	hamur	Q116674263	Hamur ilçesi
+district	han	Q49104009	Han ilçesi
+district	hanak	Q116756157	Hanak ilçesi
+district	hani	Q49104025	Hani İlçesi
+district	hanönü	Q117252744	Hanönü İlçesi
+district	harmancık	Q49104043	Harmancık ilçesi
+district	harran	Q1967756	Harran
+district	hasanbeyli	Q2218236	Hasanbeyli (ilçe)
+district	hasankeyf	Q2125354	Hasankeyf
+district	hasköy	Q2130495	Hasköy İlçesi
+district	hassa	Q2469391	Hassa
+district	havran	Q3165044	Havran (ilçe)
+district	havsa	Q117272483	Havsa ilçesi
+district	havza	Q49104079	Havza İlçesi
+district	haymana	Q49104083	Haymana İlçesi
+district	hayrabolu	Q2924221	Hayrabolu ilçesi
+district	hayrat	Q49104088	Hayrat İlçesi
+district	hazro	Q2526854	Hazro
+district	hekimhan	Q990206	Hekimhan
+district	hemşin	Q117148166	Hemşin İlçesi
+district	hendek	Q1011270	Hendek
+district	hilvan	Q990319	Hilvan
+district	hisarcık	Q2598459	Hisarcık (ilçe)
+district	hizan	Q2186592	Hizan
+district	hocalar	Q116633372	Hocalar ilçesi
+district	honaz	Q4879771	Honaz (ilçe)
+district	hopa	Q15960754	Hopa
+district	hopa	Q657127	Hopa
+district	horasan	Q374068	Horasan
+district	hozat	Q116947438	Hozat ilçesi
+district	hüyük	Q49104560	Hüyük İlçesi
+district	hınıs	Q1946099	Hınıs
+district	ibradı	Q343150	İbradı ilçesi
+district	ibradı	Q343180	İbradı
+district	idil	Q49110525	İdil İlçesi
+district	ihsangazi	Q117252761	İhsangazi (ilçe)
+district	ihsaniye	Q116634166	İhsaniye ilçesi
+district	ikizce	Q2568279	İkizce
+district	ikizdere	Q2571447	İkizdere
+district	iliç	Q117462023	İliç ilçesi
+district	ilkadım	Q3906369	İlkadım
+district	imamoğlu	Q2082058	İmamoğlu
+district	imranlı	Q2628979	İmranlı İlçesi
+district	incesu	Q14530299	İncesu
+district	incirliova	Q49110539	İncirliova (ilçe)
+district	inebolu	Q2523477	İnebolu ilçesi
+district	inegöl	Q2083281	İnegöl (ilçe)
+district	inhisar	Q2368737	İnhisar
+district	inhisar	Q49110545	İnhisar İlçesi
+district	inönü	Q49110548	İnönü (ilçe)
+district	ipsala	Q344021	İpsala
+district	iscehisar	Q49110554	İscehisar (ilçe)
+district	iskenderun	Q174341	İskenderun
+district	iskenderun	Q3107609	İskenderun
+district	iskilip	Q117336584	İskilip ilçesi
+district	islahiye	Q4923745	İslahiye
+district	ispir	Q2068148	İspir
+district	ivrindi	Q2598753	İvrindi
+district	iyidere	Q3245803	İyidere (ilçe)
+district	izmit	Q1958650	İzmit (ilçe)
+district	iznik	Q1911918	İznik (ilçe)
+district	kabadüz	Q2502626	Kabadüz
+district	kabataş	Q2687507	Kabataş
+district	kadirli	Q2184902	Kadirli İlçesi
+district	kadıköy	Q932886	Kadıköy
+district	kadınhanı	Q2313597	Kadınhanı
+district	kadışehri	Q1991466	Kadışehri (ilçe)
+district	kahramanmaraş	Q2626596	Kahramanmaraş
+district	kahta	Q15989053	Kahta (ilçe)
+district	kale	Q2464681	Kale İlçesi
+district	kale	Q49105164	Kale İlçesi (Malatya)
+district	kalecik	Q49105166	Kalecik (ilçe)
+district	kalkandere	Q2575554	Kalkandere
+district	kaman	Q1837352	Kaman ilçesi
+district	kandıra	Q1022149	Kandıra
+district	kangal	Q4319786	Kangal (ilçe)
+district	kapaklı	Q49105242	Kapaklı (ilçe)
+district	karabağlar	Q3123584	Karabağlar
+district	karaburun	Q743314	Karaburun
+district	karabük	Q2167840	Karabük (ilçe)
+district	karacabey	Q49105251	Karacabey ilçesi
+district	karacasu	Q49105255	Karacasu (ilçe)
+district	karahallı	Q2198340	Karahallı ilçesi
+district	karaisalı	Q533294	Karaisalı
+district	karakeçili	Q1916491	Karakeçili (ilçe)
+district	karakoyunlu	Q49105266	Karakoyunlu İlçesi
+district	karakoçan	Q1868543	Karakoçan
+district	karaman	Q2625002	Karaman (ilçe)
+district	karamanlı	Q49105275	Karamanlı İlçesi
+district	karamürsel	Q2248693	Karamürsel
+district	karapürçek	Q1728980	Karapürçek
+district	karapınar	Q2140670	Karapınar (ilçe)
+district	karasu	Q2191303	Karasu (ilçe)
+district	karatay	Q13741536	Karatay (ilçe)
+district	karataş	Q1966556	Karataş
+district	karataş	Q376854	Karataş
+district	karayazı	Q2070028	Karayazı
+district	karaçoban	Q49105293	Karaçoban İlçesi
+district	karesi	Q49105295	Karesi (ilçe)
+district	kargı	Q117336541	Kargı İlçesi
+district	karkamış	Q1018531	Karkamış
+district	karpuzlu	Q49105310	Karpuzlu (ilçe)
+district	kars	Q2583548	Kars
+district	kartal	Q639014	Kartal
+district	kartepe	Q16468576	Kartepe İlçesi
+district	karşıyaka	Q2670720	Karşıyaka
+district	kastamonu	Q1958465	Kastamonu (ilçe)
+district	kavak	Q49105369	Kavak İlçesi
+district	kayapınar	Q15989058	Kayapınar (ilçe)
+district	kaynarca	Q49105381	Kaynarca (Sakarya)
+district	kaynaşlı	Q2116204	Kaynaşlı (ilçe)
+district	kazan	Q2318164	Kazan (rayon)
+district	kazımkarabekir	Q1866092	Kazımkarabekir ilçesi
+district	kağıthane	Q284489	Kağıthane
+district	kağızman	Q2097604	Kağızman İlçesi
+district	kaş	Q2413977	Kaş ilçesi
+district	keban	Q115978913	Keban ilçesi
+district	keles	Q2473777	Keles
+district	kelkit	Q49105410	Kelkit ilçesi
+district	kemah	Q2544838	Kemah
+district	kemaliye	Q117462025	Kemaliye ilçesi
+district	kemalpaşa	Q1014125	Kemalpaşa
+district	kemalpaşa	Q116776935	Kemalpaşa ilçesi (Artvin)
+district	kemalpaşa	Q2527260	Kemalpaşa (ilçe)
+district	kemer	Q1023156	Kemer
+district	kemer	Q49105421	Kemer İlçesi (Burdur)
+district	kepez	Q727065	Kepez
+district	kepsut	Q2447988	Kepsut
+district	keskin	Q49105431	Keskin (ilçe)
+district	kestel	Q2607431	Kestel
+district	keçiborlu	Q1320304	Keçiborlu (ilçe)
+district	keçiören	Q1021220	Keçiören
+district	keşan	Q117272513	Keşan ilçesi
+district	keşap	Q49105439	Keşap İlçesi
+district	kilimli	Q49105464	Kilimli (ilçe)
+district	kilis	Q2468544	Kilis (ilçe)
+district	kiraz	Q2709049	Kiraz
+district	kocaali	Q2955697	Kocaali (ilçe)
+district	kocaköy	Q1023277	Kocaköy
+district	kocasinan	Q2355838	Kocasinan
+district	kofçaz	Q55670379	Kofçaz (ilçe)
+district	konak	Q1871530	Konak (ilçe)
+district	korgan	Q1885052	Korgan
+district	korgun	Q117289817	Korgun ilçesi
+district	korkut	Q3010236	Korkut ilçesi
+district	korkuteli	Q2225198	Korkuteli (ilçe)
+district	kovancılar	Q116044805	Kovancılar ilçesi
+district	koyulhisar	Q2621637	Koyulhisar ilçesi
+district	kozaklı	Q4396809	Kozaklı ilçesi
+district	kozan	Q1911402	Kozan
+district	kozlu	Q49105606	Kozlu (ilçe)
+district	kozluk	Q116788602	Kozluk ilçesi
+district	koçarlı	Q1635301	Koçarlı
+district	kula	Q4027542	Kula (ilçe)
+district	kulp	Q10782096	Kulp İlçesi
+district	kulu	Q1948486	Kulu
+district	kuluncak	Q49105640	Kuluncak İlçesi
+district	kumlu	Q1015322	Kumlu
+district	kumluca	Q1954421	Kumluca (ilçe)
+district	kumru	Q49105644	Kumru İlçesi
+district	kurtalan	Q116482977	Kurtalan ilçesi
+district	kurucaşile	Q2238727	Kurucaşile İlçesi
+district	kurşunlu	Q117289869	Kurşunlu (ilçe)
+district	kuyucak	Q2930323	Kuyucak (ilçe)
+district	kuşadası	Q1911818	Kuşadası
+district	köprübaşı	Q2911603	Köprübaşı, Manisa (ilçe)
+district	köprübaşı	Q49105710	Köprübaşı İlçesi (Trabzon)
+district	köprüköy	Q1939571	Köprüköy
+district	körfez	Q1900670	Körfez (ilçe)
+district	köse	Q49105717	Köse ilçesi
+district	köyceğiz	Q2860284	Köyceğiz (ilçe)
+district	köşk	Q49105720	Köşk (ilçe)
+district	küre	Q49105723	Küre (ilçe)
+district	kürtün	Q13746538	Kürtün
+district	kütahya	Q1958902	Kütahya (ilçe)
+district	küçükçekmece	Q639240	Küçükçekmece
+district	kıbrıscık	Q116947587	Kıbrıscık (ilçe)
+district	kınık	Q2366554	Kınık (ilçe)
+district	kırkağaç	Q49277723	Kırkağaç (ilçe)
+district	kırklareli	Q13746545	Kırklareli ilçesi
+district	kırıkhan	Q3032005	Kırıkhan ilçesi
+district	kırıkkale	Q2317097	Kırıkkale (ilçe)
+district	kırşehir	Q1945209	Kırşehir ilçesi
+district	kızılcahamam	Q1020663	Kızılcahamam
+district	kızıltepe	Q2194160	Kızıltepe
+district	kızılören	Q116632930	Kızılören ilçesi
+district	kızılırmak	Q49105520	Kızılırmak ilçesi
+district	ladik	Q1863975	Ladik
+district	lalapaşa	Q49106067	Lalapaşa ilçesi
+district	lapseki	Q49106069	Lapseki ilçesi
+district	laçin	Q117336400	Laçin İlçesi
+district	lice	Q1942525	Lice
+district	lüleburgaz	Q1947903	Lüleburgaz
+district	maden	Q1023303	Maden
+district	maden	Q3032160	Maden İlçesi
+district	mahmudiye	Q2615120	Mahmudiye İlçesi
+district	malatya	Q49280669	Malatya
+district	malazgirt	Q2028809	Malazgirt (ilçe)
+district	malkara	Q2227273	Malkara ilçesi
+district	maltepe	Q739547	Maltepe
+district	mamak	Q2055274	Mamak
+district	manavgat	Q2218182	Manavgat (ilçe)
+district	manisa	Q49106437	Manisa (ilçe)
+district	manyas	Q2473795	Manyas
+district	marmara	Q957486	Marmara
+district	marmaris	Q4285705	Marmaris (ilçe)
+district	mazgirt	Q116783840	Mazgirt ilçesi
+district	mazıdağı	Q116257412	Mazıdağı ilçesi
+district	maçka	Q2144595	Maçka (ilçe)
+district	mecitözü	Q117336553	Mecitözü ilçesi
+district	melikgazi	Q2670975	Melikgazi
+district	menderes	Q2005403	Menderes (ilçe)
+district	menemen	Q49106391	Menemen (ilçe)
+district	mengen	Q1881719	Mengen (ilçe)
+district	menteşe	Q6817536	Menteşe
+district	meram	Q3055997	Meram
+district	meriç	Q49106399	Meriç (ilçe)
+district	merkez	Q13429760	Merkez (Antalya)
+district	merkez	Q2184900	Merkez (Niğde)
+district	merkez	Q2339523	Merkez (Şanlıurfa)
+district	merkez	Q2346605	Merkez (Uşak)
+district	merkez	Q25399088	Merkez İlçesi (Çorum)
+district	merkez	Q2738695	Merkez (Diyarbakır)
+district	merkez	Q49106411	Merkez (Balıkesir)
+district	merkez	Q49106419	Merkez (Denizli)
+district	merkez	Q49106425	Merkez (Eskişehir)
+district	merkez	Q49106432	Merkez (Kocaeli)
+district	merkez	Q49106435	Merkez İlçesi (Malatya)
+district	merkez	Q49106444	Merkez (Sakarya)
+district	merkez	Q49106447	Merkez İlçesi (Samsun)
+district	merkez	Q49106454	Merkez İlçesi (Trabzon)
+district	merkezefendi	Q16895027	Merkezefendi
+district	merzifon	Q2123173	Merzifon İlçesi
+district	mesudiye	Q2429773	Mesudiye
+district	mezitli	Q1367930	Mezitli
+district	midyat	Q2314602	Midyat
+district	mihalgazi	Q2397202	Mihalgazi
+district	mihalıççık	Q377962	Mihalıççık
+district	milas	Q1966485	Milas (ilçe)
+district	milas	Q924252	Milas
+district	mucur	Q2094470	Mucur (ilçe)
+district	mudanya	Q2458104	Mudanya (ilçe)
+district	mudanya	Q856171	Mudanya
+district	mudurnu	Q2734899	Mudurnu ilçesi
+district	muradiye	Q1000878	Muradiye
+district	murgul	Q116788501	Murgul ilçesi
+district	musabeyli	Q117230975	Musabeyli İlçesi
+district	mustafakemalpaşa	Q719537	Mustafakemalpaşa
+district	mutki	Q1860747	Mutki İlçesi
+district	muğla	Q216912	Muğla
+district	muş	Q2012030	Muş ilçesi
+district	nallıhan	Q1947523	Nallıhan
+district	nallıhan	Q49106812	Nallıhan ilçesi
+district	narlıdere	Q643505	Narlıdere
+district	narman	Q1872374	Narman
+district	nazilli	Q2252014	Nazilli
+district	nazımiye	Q2286641	Nazımiye (ilçe)
+district	nevşehir	Q2440301	Nevşehir
+district	niksar	Q5512183	Niksar İlçesi
+district	nilüfer	Q49106944	Nilüfer
+district	nizip	Q13899160	Nizip
+district	nurdağı	Q117195946	Nurdağı İlçesi
+district	nurhak	Q509011	Nurhak
+district	nusaybin	Q3267420	Nusaybin (ilçe)
+district	odunpazarı	Q49107201	Odunpazarı İlçesi (Erzurum)
+district	of	Q2260832	Of (ilçe)
+district	oltu	Q2546707	Oltu
+district	olur	Q2690744	Olur
+district	ondokuzmayıs	Q10802916	Ondokuzmayıs İlçesi
+district	ordu	Q2932699	Ordu (Altınordu) ilçesi
+district	orhaneli	Q1948420	Orhaneli
+district	orhangazi	Q49107350	Orhangazi (ilçe)
+district	orta	Q117050574	Orta (ilçe)
+district	ortaca	Q15963264	Ortaca (ilçe)
+district	ortahisar	Q25399089	Ortahisar İlçesi
+district	ortaköy	Q13966389	Ortaköy (Aksaray)
+district	ortaköy	Q1434794	Ortaköy
+district	ortaköy	Q15961684	Ortaköy
+district	osmancık	Q2628739	Osmancık
+district	osmaneli	Q13970966	Osmaneli İlçesi
+district	osmangazi	Q49107396	Osmangazi (ilçe)
+district	osmaniye	Q2519013	Osmaniye ilçesi
+district	otlukbeli	Q49107401	Otlukbeli İlçesi
+district	ovacık	Q1848850	Ovacık, Tunceli
+district	ovacık	Q3128670	Ovacık (Karabük)
+district	oğuzeli	Q1022230	Oğuzeli
+district	oğuzlar	Q117336391	Oğuzlar İlçesi
+district	palandöken	Q1004488	Palandöken
+district	palu	Q2341599	Palu (ilçe)
+district	pamukkale	Q420157	Pamukkale
+district	pamukova	Q1947514	Pamukova
+district	pasinler	Q2744950	Pasinler
+district	patnos	Q116674347	Patnos ilçesi
+district	payas	Q49107655	Payas İlçesi
+district	pazar	Q49107661	Pazar ilçesi (Tokat)
+district	pazar	Q5490978	Pazar (Rize)
+district	pazarcık	Q49107663	Pazarcık, Kahramanmaraş
+district	pazarlar	Q14062615	Pazarlar (ilçe)
+district	pazaryeri	Q2536721	Pazaryeri İlçesi
+district	pazaryolu	Q49107668	Pazaryolu ilçesi
+district	pehlivanköy	Q14067206	Pehlivanköy (ilçe)
+district	pendik	Q857056	Pendik
+district	pertek	Q2540906	Pertek
+district	pervari	Q116442640	Pervari ilçesi
+district	perşembe	Q49107694	Perşembe ilçesi
+district	piraziz	Q117598950	Piraziz ilçesi
+district	polateli	Q117219221	Polateli İlçesi
+district	polatlı	Q14141584	Polatlı (ilçe)
+district	posof	Q116756252	Posof ilçesi
+district	pozantı	Q1004432	Pozantı
+district	pursaklar	Q3056514	Pursaklar
+district	pülümür	Q116954254	Pülümür İlçesi
+district	pütürge	Q1019922	Pütürge
+district	pınarbaşı	Q4027128	Pınarbaşı (Kayseri)
+district	pınarbaşı	Q49107738	Pınarbaşı ilçesi
+district	pınarhisar	Q1003885	Pınarhisar ilçesi
+district	pınarhisar	Q55686004	Pınarhisar ilçesi
+district	refahiye	Q117468564	Refahiye ilçesi
+district	reyhanlı	Q49108069	Reyhanlı ilçesi
+district	reşadiye	Q49108071	Reşadiye ilçesi
+district	rize	Q2282923	Rize (ilçe)
+district	safranbolu	Q2662858	Safranbolu (ilçe)
+district	saimbeyli	Q1017381	Saimbeyli
+district	salihli	Q2187863	Salihli (ilçe)
+district	salıpazarı	Q2671116	Salıpazarı
+district	samandağ	Q2782103	Samandağ
+district	samsat	Q2797741	Samsat (ilçe)
+district	sancaktepe	Q253182	Sancaktepe
+district	sandıklı	Q2423834	Sandıklı (ilçe)
+district	sapanca	Q49108711	Sapanca İlçesi
+district	saray	Q1836514	Saray (Tekirdağ)
+district	saray	Q49108732	Saray ilçesi (Van)
+district	saraydüzü	Q1834901	Saraydüzü ilçesi
+district	saraykent	Q2372316	Saraykent ilçesi
+district	sarayköy	Q49108739	Sarayköy (ilçe)
+district	sarayönü	Q2073541	Sarayönü
+district	saruhanlı	Q49108766	Saruhanlı (ilçe)
+district	sarıcakaya	Q3056019	Sarıcakaya
+district	sarıgöl	Q49278154	Sarıgöl (ilçe)
+district	sarıkamış	Q2151715	Sarıkamış (ilçe)
+district	sarıkaya	Q2007700	Sarıkaya
+district	sarıoğlan	Q49108756	Sarıoğlan ilçesi
+district	sarıveliler	Q1866949	Sarıveliler ilçesi
+district	sarıyahşi	Q116701049	Sarıyahşi (ilçe)
+district	sarıyer	Q857107	Sarıyer
+district	sarız	Q2364235	Sarız
+district	sarıçam	Q1430729	Sarıçam
+district	sason	Q14313280	Sason İlçesi
+district	savaştepe	Q2384358	Savaştepe
+district	savur	Q1004614	Savur
+district	seben	Q2671094	Seben (ilçe)
+district	seferihisar	Q2523774	Seferihisar
+district	selendi	Q49108814	Selendi
+district	selim	Q49108817	Selim ilçesi
+district	selçuk	Q1966755	Selçuk (ilçe)
+district	selçuklular	Q14329111	Selçuklular
+district	senirkent	Q1937212	Senirkent
+district	serdivan	Q3906617	Serdivan
+district	serik	Q1850419	Serik (ilçe)
+district	serinhisar	Q49108838	Serinhisar ilçesi
+district	seydikemer	Q6620651	Seydikemer
+district	seydiler	Q14333722	Seydiler (ilçe)
+district	seydişehir	Q2192534	Seydişehir
+district	seyhan	Q49108856	Seyhan (ilçe)
+district	seyhan	Q524349	Seyhan
+district	seyitgazi	Q1572971	Seyitgazi
+district	seyitgazi	Q1873555	Seyitgazi (ilçe)
+district	siirt	Q2278307	Siirt
+district	silifke	Q49109008	Silifke (ilçe)
+district	silivri	Q1967926	Silivri (ilçe)
+district	silopi	Q116147973	Silopi ilçesi
+district	silvan	Q2273905	Silvan (ilçe)
+district	simav	Q1948344	Simav
+district	sinanpaşa	Q116634390	Sinanpaşa ilçesi
+district	sincan	Q1020659	Sincan
+district	sincik	Q28076961	Sincik İlçesi
+district	sinop	Q2598233	Sinop
+district	sivas	Q2545979	Sivas
+district	sivaslı	Q14358589	Sivaslı (ilçe)
+district	siverek	Q3379626	Siverek (ilçe)
+district	sivrice	Q115978893	Sivrice ilçesi
+district	sivrihisar	Q1019915	Sivrihisar
+district	solhan	Q49109081	Solhan İlçesi
+district	soma	Q16052713	Soma (ilçe)
+district	sorgun	Q2595151	Sorgun ilçesi
+district	sulakyurt	Q118875357	Sulakyurt ilçesi
+district	sultanbeyli	Q673890	Sultanbeyli
+district	sultandağı	Q4344916	Sultandağı (ilçe)
+district	sultangazi	Q268747	Sultangazi
+district	sultanhanı	Q116692571	Sultanhanı İlçesi
+district	sultanhisar	Q49109159	Sultanhisar İlçesi
+district	suluova	Q116736000	Suluova İlçesi
+district	sulusaray	Q3958464	Sulusaray ilçesi
+district	sumbas	Q119507897	Sumbas ilçesi
+district	sungurlu	Q14421288	Sungurlu
+district	sur	Q12710074	Sur (Diyarbakır)
+district	sur	Q664716	Sur
+district	suruç	Q2203170	Suruç (ilçe)
+district	susurluk	Q49109198	Susurluk ilçesi
+district	susuz	Q117600859	Susuz ilçesi
+district	suşehri	Q2319523	Suşehri ilçesi
+district	söke	Q49109217	Söke İlçesi
+district	söğüt	Q1911884	Söğüt İlçesi
+district	söğütlü	Q2804008	Söğütlü (ilçe)
+district	süleymanpaşa	Q16897309	Süleymanpaşa
+district	süloğlu	Q117455303	Süloğlu ilçesi
+district	sütçüler	Q2581964	Sütçüler (ilçe)
+district	sındırgı	Q2145356	Sındırgı (ilçe)
+district	talas	Q49109327	Talas ilçesi
+district	taraklı	Q2266583	Taraklı
+district	tarsus	Q2800095	Tarsus (ilçe)
+district	tatvan	Q2214840	Tatvan İlçesi
+district	tavas	Q1004555	Tavas
+district	tavşanlı	Q2512452	Tavşanlı ilçesi
+district	taşkent	Q349367	Taşkent
+district	taşkent	Q49109446	Taşkent İlçesi
+district	taşköprü	Q49109449	Taşköprü ilçesi
+district	taşlıçay	Q116674072	Taşlıçay ilçesi
+district	taşmış	Q49109450	Taşmış ilçesi
+district	taşova	Q49109452	Taşova ilçesi
+district	tefenni	Q2187253	Tefenni (ilçe)
+district	tekkeköy	Q2530261	Tekkeköy
+district	tekman	Q49109455	Tekman ilçesi
+district	tepebaşı	Q3906371	Tepebaşı
+district	tercan	Q116986444	Tercan İlçesi
+district	termal	Q2670606	Termal (ilçe)
+district	terme	Q49109474	Terme ilçesi
+district	tire	Q2747929	Tire (ilçe)
+district	tirebolu	Q49109527	Tirebolu ilçesi
+district	tokat	Q25399091	Tokat ilçesi
+district	tomarza	Q49109541	Tomarza ilçesi
+district	tonya	Q14496723	Tonya
+district	toprakkale	Q2230001	Toprakkale (ilçe)
+district	torbalı	Q1011344	Torbalı
+district	toroslar	Q49109572	Toroslar ilçesi
+district	tortum	Q49109576	Tortum ilçesi
+district	torul	Q2390434	Torul ilçesi
+district	tosya	Q117272530	Tosya (ilçe)
+district	tufanbeyli	Q1004480	Tufanbeyli
+district	tufanbeyli	Q49109651	Tufanbeyli ilçesi
+district	tunceli	Q202195	Tunceli
+district	tunceli	Q4924439	Tunceli İlçesi
+district	turgutlu	Q847308	Turgutlu (ilçe)
+district	turhal	Q1999421	Turhal ilçesi
+district	tut	Q116044330	Tut ilçesi
+district	tutak	Q2785017	Tutak (ilçe)
+district	tuzla	Q938548	Tuzla
+district	tuzluca	Q2693219	Tuzluca (ilçe)
+district	tuzlukçu	Q2789550	Tuzlukçu
+district	tuşpa	Q49109678	Tuşpa
+district	türkeli	Q2166363	Türkeli (ilçe)
+district	türkoğlu	Q993676	Türkoğlu
+district	ula	Q1803032	Ula
+district	ulaş	Q2192942	Ulaş (ilçe)
+district	ulubey	Q1816898	Ulubey
+district	ulubey	Q49109754	Ulubey (ilçe)
+district	ulubey	Q49109755	Ulubey İlçesi
+district	uluborlu	Q1952991	Uluborlu (ilçe)
+district	uludere	Q2322386	Uludere (ilçe)
+district	ulukışla	Q3150097	Ulukışla
+district	ulus	Q14510654	Ulus İlçesi
+district	urla	Q2343342	Urla (ilçe)
+district	uzundere	Q1843445	Uzundere
+district	uzunköprü	Q14512178	Uzunköprü ilçesi
+district	uğurludağ	Q117317341	Uğurludağ İlçesi
+district	vakfıkebir	Q49109846	Vakfıkebir İlçesi
+district	van	Q2002154	Van (ilçe)
+district	varto	Q49109855	Varto İlçesi
+district	vezirköprü	Q1819387	Vezirköprü
+district	viranşehir	Q2430648	Viranşehir
+district	vize	Q364021	Vize
+district	vize	Q49109915	Vize (ilçe)
+district	yahyal	Q2205869	Yahyal İlçesi
+district	yahşihan	Q117613001	Yahşihan (ilçe)
+district	yakakent	Q1858384	Yakakent
+district	yakutiye	Q2577943	Yakutiye
+district	yalova	Q1966811	Yalova (ilçe)
+district	yalvaç	Q49110068	Yalvaç ilçesi
+district	yalıhüyük	Q2116467	Yalıhüyük
+district	yapraklı	Q49110135	Yapraklı ilçesi
+district	yatağan	Q177880	Yatağan
+district	yavuzeli	Q49110175	Yavuzeli İlçesi
+district	yayladağı	Q1811157	Yayladağı (ilçe)
+district	yayladere	Q116824410	Yayladere ilçesi
+district	yazıhan	Q1027147	Yazıhan
+district	yağlıdere	Q117468421	Yağlıdere ilçesi
+district	yenice	Q2498142	Yenice (Çanakkale)
+district	yenice	Q49110193	Yenice (Karabük)
+district	yenifakılı	Q3306177	Yenifakılı ilçesi
+district	yenimahalle	Q1865363	Yenimahalle
+district	yenipazar	Q2023432	Yenipazar İlçesi
+district	yenipazar	Q3056035	Yenipazar
+district	yenipazar	Q49110200	Yenipazar (Aydın)
+district	yeniçağa	Q4456549	Yeniçağa İlçesi
+district	yenişarbademli	Q2002498	Yenişarbademli (ilçe)
+district	yenişehir	Q15995630	Yenişehir (Mersin ilçesi)
+district	yenişehir	Q1817979	Yenişehir (Diyarbakır)
+district	yerköy	Q2854924	Yerköy ilçesi
+district	yeşilhisar	Q14523630	Yeşilhisar (Türkiye ilçesi)
+district	yeşilli	Q116205236	Yeşilli ilçesi
+district	yeşilova	Q116824790	Yeşilova (ilçe)
+district	yeşilyurt	Q1966845	Yeşilyurt İlçesi (Tokat)
+district	yeşilyurt	Q2438486	Yeşilyurt
+district	yomra	Q2179932	Yomra
+district	yozgat	Q2705482	Yozgat (ilçe)
+district	yumurtalık	Q1884223	Yumurtalık
+district	yunak	Q2901077	Yunak
+district	yunusemre	Q16968958	Yunusemre
+district	yusufeli	Q49110308	Yusufeli İlçesi
+district	yüksekova	Q2176882	Yüksekova
+district	yüreğir	Q765123	Yüreğir
+district	yıldırım	Q2598734	Yıldırım
+district	yıldızeli	Q1011921	Yıldızeli
+district	yıldızeli	Q2235001	Yıldızeli ilçesi
+district	yığılca	Q117421786	Yığılca (ilçe)
+district	zara	Q49110333	Zara İlçesi
+district	zeytinburnu	Q197095	Zeytinburnu
+district	zeytinburnu	Q49371639	Zeytinburnu (ilçe)
+district	zile	Q3439134	Zile (ilçe)
+district	zonguldak	Q14528487	Zonguldak (ilçe)
+district	çal	Q272352	Çal
+district	çaldıran	Q2036619	Çaldıran İlçesi
+district	çamardı	Q14530264	Çamardı İlçesi
+district	çamaş	Q49110398	Çamaş İlçesi
+district	çameli	Q2195108	Çameli
+district	çamlıdere	Q49110402	Çamlıdere ilçesi
+district	çamlıhemşin	Q117148242	Çamlıhemşin İlçesi
+district	çamoluk	Q117481193	Çamoluk ilçesi
+district	çan	Q49110410	Çan (ilçe)
+district	çanakkale	Q1967623	Çanakkale (ilçe)
+district	çanakçı	Q2008594	Çanakçı ilçesi
+district	çandır	Q2367349	Çandır ilçesi
+district	çankaya	Q2455942	Çankaya (ilçe)
+district	çankırı	Q2739668	Çankırı (ilçe)
+district	çardak	Q272634	Çardak
+district	çarşamba	Q49110417	Çarşamba İlçesi
+district	çarşıbaşı	Q2901047	Çarşıbaşı
+district	çat	Q272652	Çat
+district	çatak	Q272667	Çatak
+district	çatalca	Q1968049	Çatalca (ilçe)
+district	çatalpınar	Q2158475	Çatalpınar
+district	çatalzeytin	Q117252895	Çatalzeytin (ilçe)
+district	çavdarhisar	Q2424690	Çavdarhisar
+district	çavdır	Q116824523	Çavdır (ilçe)
+district	çay	Q116548210	Çay ilçesi
+district	çaybaşı	Q2475341	Çaybaşı
+district	çaycuma	Q15961688	Çaycuma ilçesi
+district	çayeli	Q117148419	Çayeli İlçesi
+district	çaykara	Q17993047	Çaykara (ilçe)
+district	çayıralan	Q2225384	Çayıralan İlçesi
+district	çayırlı	Q117075012	Çayırlı İlçesi
+district	çayırova	Q16468560	Çayırova ilçesi
+district	çağlayancerit	Q49110452	Çağlayancerit İlçesi
+district	çekerek	Q2936772	Çekerek ilçesi
+district	çelebi	Q2424608	Çelebi
+district	çelikhan	Q116449235	Çelikhan ilçesi
+district	çeltik	Q49110461	Çeltik (ilçe)
+district	çeltikçi	Q2936211	Çeltikçi (ilçe)
+district	çemişgezek	Q116797333	Çemişgezek ilçesi
+district	çerkezköy	Q2678987	Çerkezköy (ilçe)
+district	çerkeş	Q117286370	Çerkeş ilçesi
+district	çermik	Q1911118	Çermik
+district	çeşme	Q1911051	Çeşme (ilçe)
+district	çifteler	Q2248704	Çifteler
+district	çifteler	Q2396990	Çifteler
+district	çiftlik	Q2129137	Çiftlik (ilçe)
+district	çiftlikköy	Q2286178	Çiftlikköy ilçesi
+district	çilimli	Q117374142	Çilimli (ilçe)
+district	çine	Q49110486	Çine (ilçe)
+district	çivril	Q272867	Çivril
+district	çiçekdağı	Q15982671	Çiçekdağı
+district	çiğli	Q1908058	Çiğli
+district	çobanlar	Q1948398	Çobanlar
+district	çorlu	Q2834288	Çorlu (ilçe)
+district	çubuk	Q49110497	Çubuk ilçesi
+district	çukurca	Q2533500	Çukurca İlçesi
+district	çukurova	Q272948	Çukurova
+district	çumra	Q49110504	Çumra (ilçe)
+district	çüngüş	Q49110506	Çüngüş İlçesi
+district	çıldır	Q116745151	Çıldır İlçesi
+district	çınar	Q3423261	Çınar
+district	çınarcık	Q3104061	Çınarcık ilçesi
+district	ödemiş	Q293927	Ödemiş
+district	ömerli	Q4722370	Ömerli (ilçe)
+district	özalp	Q307726	Özalp
+district	özvatan	Q2671072	Özvatan
+district	ümraniye	Q334924	Ümraniye
+district	ünye	Q334985	Ünye
+district	ürgüp	Q4391092	Ürgüp ilçesi
+district	üsküdar	Q49110521	Üsküdar (ilçe)
+district	üzümlü	Q2570311	Üzümlü
+district	ılgın	Q1914881	Ilgın
+district	ılgın	Q2196201	Ilgın (ilçe)
+district	ılıca	Q2641900	Ilıca
+district	ısparta	Q2204619	Isparta (ilçe)
+district	ığdır	Q2490719	Iğdır
+district	şabanözü	Q49110602	Şabanözü (ilçe)
+district	şahinbey	Q2195037	Şahinbey
+district	şalpazarı	Q49110606	Şalpazarı İlçesi
+district	şaphane	Q49110607	Şaphane ilçesi
+district	şarkikaraağaç	Q1974411	Şarkikaraağaç ilçesi
+district	şarköy	Q2193311	Şarköy (ilçe)
+district	şarköy	Q388544	Şarköy
+district	şarkışla	Q2794185	Şarkışla ilçesi
+district	şavşat	Q49110614	Şavşat İlçesi
+district	şebinkarahisar	Q1860390	Şebinkarahisar
+district	şebinkarahisar	Q388662	Şebinkarahisar
+district	şefaatli	Q49110616	Şefaatli İlçesi
+district	şehitkâmil	Q388703	Şehitkâmil
+district	şehzadeler	Q16961654	Şehzadeler
+district	şemdinli	Q4444751	Şemdinli
+district	şenkaya	Q49110623	Şenkaya İlçesi
+district	şenpazar	Q117252778	Şenpazar ilçesi
+district	şereflikoçhisar	Q49110627	Şereflikoçhisar İlçesi
+district	şile	Q141623322	Şile İlçesi
+district	şiran	Q2371499	Şiran İlçesi
+district	şişli	Q390637	Şişli
+district	şuhut	Q1947545	Şuhut
+district	şuhut	Q2095388	Şuhut (ilçe)
+district	şırnak	Q2264974	Şırnak
+country	afganistan	Q889	Afganistan
+country	almanya	Q183	Almanya
+country	andorra	Q228	Andorra
+country	angola	Q916	Angola
+country	arjantin	Q414	Arjantin
+country	arnavutluk	Q222	Arnavutluk
+country	avustralya	Q408	Avustralya
+country	avusturya	Q40	Avusturya
+country	azerbaycan	Q227	Azerbaycan
+country	bahamalar	Q778	Bahamalar
+country	bahreyn	Q398	Bahreyn
+country	bangladeş	Q902	Bangladeş
+country	barbados	Q244	Barbados
+country	belarus	Q184	Belarus
+country	belize	Q242	Belize
+country	belçika	Q31	Belçika
+country	benin	Q962	Benin
+country	bolivya	Q750	Bolivya
+country	botsvana	Q963	Botsvana
+country	brezilya	Q155	Brezilya
+country	brunei	Q921	Brunei
+country	bulgaristan	Q219	Bulgaristan
+country	burundi	Q967	Burundi
+country	butan	Q917	Butan
+country	cezayir	Q262	Cezayir
+country	cibuti	Q977	Cibuti
+country	danimarka	Q756617	Danimarka
+country	dominika	Q784	Dominika
+country	ekvador	Q736	Ekvador
+country	endonezya	Q252	Endonezya
+country	eritre	Q986	Eritre
+country	ermenistan	Q399	Ermenistan
+country	estonya	Q191	Estonya
+country	esvatini	Q1050	Esvatini
+country	etiyopya	Q115	Etiyopya
+country	fas	Q1028	Fas
+country	fiji	Q712	Fiji
+country	filipinler	Q928	Filipinler
+country	filistin	Q219060	Filistin
+country	finlandiya	Q33	Finlandiya
+country	fransa	Q142	Fransa
+country	gabon	Q1000	Gabon
+country	gambiya	Q1005	Gambiya
+country	gana	Q117	Gana
+country	gine	Q1006	Gine
+country	grenada	Q769	Grenada
+country	guatemala	Q774	Guatemala
+country	guyana	Q734	Guyana
+country	gürcistan	Q230	Gürcistan
+country	haiti	Q790	Haiti
+country	hindistan	Q668	Hindistan
+country	honduras	Q783	Honduras
+country	hırvatistan	Q224	Hırvatistan
+country	iran	Q794	İran
+country	irlanda	Q27	İrlanda
+country	ispanya	Q29	İspanya
+country	israil	Q801	İsrail
+country	isveç	Q34	İsveç
+country	isviçre	Q39	İsviçre
+country	italya	Q38	İtalya
+country	izlanda	Q189	İzlanda
+country	jamaika	Q766	Jamaika
+country	japonya	Q17	Japonya
+country	kamboçya	Q424	Kamboçya
+country	kamerun	Q1009	Kamerun
+country	kanada	Q16	Kanada
+country	karadağ	Q236	Karadağ
+country	katar	Q846	Katar
+country	kazakistan	Q232	Kazakistan
+country	kenya	Q114	Kenya
+country	kiribati	Q710	Kiribati
+country	kolombiya	Q739	Kolombiya
+country	komorlar	Q970	Komorlar
+country	kongo	Q971	Kongo
+country	kosova	Q1246	Kosova
+country	kuveyt	Q817	Kuveyt
+country	küba	Q241	Küba
+country	kıbrıs	Q229	Kıbrıs
+country	kırgızistan	Q813	Kırgızistan
+country	laos	Q819	Laos
+country	lesotho	Q1013	Lesotho
+country	letonya	Q211	Letonya
+country	liberya	Q1014	Liberya
+country	libya	Q1016	Libya
+country	lihtenştayn	Q347	Lihtenştayn
+country	litvanya	Q37	Litvanya
+country	lübnan	Q822	Lübnan
+country	lüksemburg	Q32	Lüksemburg
+country	macaristan	Q28	Macaristan
+country	madagaskar	Q1019	Madagaskar
+country	malavi	Q1020	Malavi
+country	maldivler	Q826	Maldivler
+country	malezya	Q833	Malezya
+country	mali	Q912	Mali
+country	malta	Q233	Malta
+country	mauritius	Q1027	Mauritius
+country	meksika	Q96	Meksika
+country	mikronezya	Q702	Mikronezya
+country	moldova	Q217	Moldova
+country	monako	Q235	Monako
+country	moritanya	Q1025	Moritanya
+country	mozambik	Q1029	Mozambik
+country	moğolistan	Q711	Moğolistan
+country	myanmar	Q836	Myanmar
+country	mısır	Q79	Mısır
+country	namibya	Q1030	Namibya
+country	nauru	Q697	Nauru
+country	nepal	Q837	Nepal
+country	nijer	Q1032	Nijer
+country	nijerya	Q1033	Nijerya
+country	nikaragua	Q811	Nikaragua
+country	norveç	Q20	Norveç
+country	pakistan	Q843	Pakistan
+country	palau	Q695	Palau
+country	panama	Q804	Panama
+country	paraguay	Q733	Paraguay
+country	peru	Q419	Peru
+country	polonya	Q36	Polonya
+country	portekiz	Q45	Portekiz
+country	romanya	Q218	Romanya
+country	ruanda	Q1037	Ruanda
+country	rusya	Q159	Rusya
+country	samoa	Q683	Samoa
+country	senegal	Q1041	Senegal
+country	seyşeller	Q1042	Seyşeller
+country	singapur	Q334	Singapur
+country	slovakya	Q214	Slovakya
+country	slovenya	Q215	Slovenya
+country	somali	Q1045	Somali
+country	sudan	Q1049	Sudan
+country	surinam	Q730	Surinam
+country	suriye	Q858	Suriye
+country	sırbistan	Q403	Sırbistan
+country	tacikistan	Q863	Tacikistan
+country	tanzanya	Q924	Tanzanya
+country	tayland	Q869	Tayland
+country	tayvan	Q865	Tayvan
+country	togo	Q945	Togo
+country	tonga	Q678	Tonga
+country	tunus	Q948	Tunus
+country	tuvalu	Q672	Tuvalu
+country	türkiye	Q43	Türkiye
+country	türkmenistan	Q874	Türkmenistan
+country	uganda	Q1036	Uganda
+country	ukrayna	Q212	Ukrayna
+country	umman	Q842	Umman
+country	uruguay	Q77	Uruguay
+country	vanuatu	Q686	Vanuatu
+country	vatikan	Q237	Vatikan
+country	venezuela	Q717	Venezuela
+country	vietnam	Q881	Vietnam
+country	yemen	Q805	Yemen
+country	yunanistan	Q41	Yunanistan
+country	zambiya	Q953	Zambiya
+country	zimbabve	Q954	Zimbabve
+country	çad	Q657	Çad
+country	çekya	Q213	Çekya
+country	özbekistan	Q265	Özbekistan
+country	ürdün	Q810	Ürdün
+country	ırak	Q796	Irak
+country	şili	Q298	Şili
+capital	aden	Q131694	Aden
+capital	akra	Q3761	Akra
+capital	amman	Q3805	Amman
+capital	amsterdam	Q727	Amsterdam
+capital	ankara	Q3640	Ankara
+capital	antananarivo	Q3915	Antananarivo
+capital	apia	Q36260	Apia
+capital	asmara	Q3642	Asmara
+capital	astana	Q1520	Astana
+capital	atina	Q1524	Atina
+capital	aşkabat	Q23438	Aşkabat
+capital	bakü	Q9248	Bakü
+capital	bamako	Q3703	Bamako
+capital	bangkok	Q1861	Bangkok
+capital	bangui	Q3832	Bangui
+capital	banjul	Q3726	Banjul
+capital	basseterre	Q41295	Basseterre
+capital	bağdat	Q1530	Bağdat
+capital	belgrad	Q3711	Belgrad
+capital	berlin	Q64	Berlin
+capital	bern	Q70	Bern
+capital	beyrut	Q3820	Beyrut
+capital	bissau	Q3739	Bissau
+capital	bişkek	Q9361	Bişkek
+capital	bloemfontein	Q37701	Bloemfontein
+capital	bratislava	Q1780	Bratislava
+capital	brazzaville	Q3844	Brazzaville
+capital	bridgetown	Q36168	Bridgetown
+capital	budapeşte	Q1781	Budapeşte
+capital	bükreş	Q19660	Bükreş
+capital	cakarta	Q3630	Cakarta
+capital	canberra	Q3114	Canberra
+capital	castries	Q41699	Castries
+capital	cezayir	Q3561	Cezayir
+capital	cibuti	Q3604	Cibuti
+capital	cuba	Q1947	Cuba
+capital	dakar	Q3718	Dakar
+capital	dakka	Q1354	Dakka
+capital	dili	Q9310	Dili
+capital	dodoma	Q3866	Dodoma
+capital	doha	Q3861	Doha
+capital	dublin	Q1761	Dublin
+capital	duşanbe	Q9365	Duşanbe
+capital	encemine	Q3659	Encemine
+capital	erivan	Q1953	Erivan
+capital	freetown	Q3780	Freetown
+capital	funafuti	Q34126	Funafuti
+capital	gaborone	Q3919	Gaborone
+capital	georgetown	Q10717	Georgetown
+capital	gietaga	Q167551	Gietaga
+capital	guatemala	Q1555	Guatemala
+capital	hanoi	Q1858	Hanoi
+capital	harare	Q3921	Harare
+capital	hartum	Q1963	Hartum
+capital	havana	Q1563	Havana
+capital	helsinki	Q1757	Helsinki
+capital	honiara	Q40921	Honiara
+capital	islamabad	Q1362	İslamabad
+capital	kabil	Q5838	Kabil
+capital	kahire	Q85	Kahire
+capital	kampala	Q3894	Kampala
+capital	karakas	Q1533	Karakas
+capital	katmandu	Q3037	Katmandu
+capital	kiev	Q1899	Kiev
+capital	kigali	Q3859	Kigali
+capital	kingston	Q34692	Kingston
+capital	kingstown	Q41474	Kingstown
+capital	kinşasa	Q3838	Kinşasa
+capital	kişinev	Q21197	Kişinev
+capital	kolombo	Q35381	Kolombo
+capital	konakri	Q3733	Konakri
+capital	kopenhag	Q1748	Kopenhag
+capital	kudüs	Q1218	Kudüs
+capital	kuveyt	Q35178	Kuveyt
+capital	lefkoşa	Q3856	Lefkoşa
+capital	libreville	Q3825	Libreville
+capital	lilongwe	Q3876	Lilongwe
+capital	lima	Q2868	Lima
+capital	lizbon	Q597	Lizbon
+capital	ljubljana	Q437	Ljubljana
+capital	lobamba	Q101418	Lobamba
+capital	londra	Q84	Londra
+capital	luanda	Q3897	Luanda
+capital	lusaka	Q3881	Lusaka
+capital	lüksemburg	Q1842	Lüksemburg
+capital	madrid	Q2807	Madrid
+capital	majuro	Q12919	Majuro
+capital	managua	Q131546626	Managua
+capital	manila	Q1461	Manila
+capital	maputo	Q3889	Maputo
+capital	maseru	Q3909	Maseru
+capital	maskat	Q3826	Maskat
+capital	mbabane	Q3904	Mbabane
+capital	meksiko	Q1489	Meksiko
+capital	mename	Q3882	Mename
+capital	minsk	Q2280	Minsk
+capital	mogadişu	Q2449	Mogadişu
+capital	monako	Q235	Monako
+capital	monrovia	Q3748	Monrovia
+capital	montevideo	Q1335	Montevideo
+capital	moroni	Q3901	Moroni
+capital	moskova	Q649	Moskova
+capital	nairobi	Q3870	Nairobi
+capital	nassau	Q2467	Nassau
+capital	naypyidaw	Q37400	Naypyidaw
+capital	ngerulmud	Q515229	Ngerulmud
+capital	niamey	Q3674	Niamey
+capital	nuakşot	Q3688	Nuakşot
+capital	ottawa	Q1930	Ottawa
+capital	ouagadougou	Q3777	Ouagadougou
+capital	palikir	Q42751	Palikir
+capital	panama	Q3306	Panama
+capital	paramaribo	Q3001	Paramaribo
+capital	paris	Q90	Paris
+capital	pekin	Q956	Pekin
+capital	podgorica	Q23564	Podgorica
+capital	prag	Q1085	Prag
+capital	praia	Q3751	Praia
+capital	pretoria	Q3926	Pretoria
+capital	priştine	Q25270	Priştine
+capital	pyongyang	Q18808	Pyongyang
+capital	quito	Q2900	Quito
+capital	rabat	Q3551	Rabat
+capital	ramallah	Q158119	Ramallah
+capital	riga	Q1773	Riga
+capital	riyad	Q3692	Riyad
+capital	roma	Q220	Roma
+capital	roseau	Q36281	Roseau
+capital	santiago	Q2887	Santiago
+capital	saraybosna	Q11194	Saraybosna
+capital	seul	Q8684	Seul
+capital	singapur	Q334	Singapur
+capital	sofya	Q472	Sofya
+capital	stockholm	Q1754	Stockholm
+capital	sucre	Q2907	Sucre
+capital	suva	Q38807	Suva
+capital	tahran	Q3616	Tahran
+capital	taipei	Q1867	Taipei
+capital	tallinn	Q1770	Tallinn
+capital	taşkent	Q269	Taşkent
+capital	tegucigalpa	Q3238	Tegucigalpa
+capital	thimphu	Q9270	Thimphu
+capital	tiflis	Q994	Tiflis
+capital	tiran	Q19689	Tiran
+capital	tokyo	Q1490	Tokyo
+capital	trablus	Q3579	Trablus
+capital	tunus	Q3572	Tunus
+capital	vaduz	Q1844	Vaduz
+capital	valletta	Q23800	Valletta
+capital	varşova	Q270	Varşova
+capital	vatikan	Q237	Vatikan
+capital	victoria	Q3940	Victoria
+capital	vientiane	Q9326	Vientiane
+capital	vilnius	Q216	Vilnius
+capital	viyana	Q1741	Viyana
+capital	washington	Q61	Washington
+capital	wellington	Q23661	Wellington
+capital	windhoek	Q3935	Windhoek
+capital	yamoussoukro	Q3768	Yamoussoukro
+capital	yaren	Q31026	Yaren
+capital	yaunde	Q3808	Yaunde
+capital	zagreb	Q1435	Zagreb
+capital	üsküp	Q384	Üsküp
+capital	şam	Q3766	Şam
+continent	afrika	Q15	Afrika
+continent	amerika	Q828	Amerika
+continent	antarktika	Q51	Antarktika
+continent	asya	Q48	Asya
+continent	avrupa	Q46	Avrupa
+continent	avustralya	Q3960	Avustralya
+continent	okyanusya	Q55643	Okyanusya
+demonym	amerikalı	Q30	Amerikalı
+demonym	kıbrıslı	Q229	Kıbrıslı
+demonym	suriyeli	Q858	Suriyeli
+demonym	türk	Q43	Türk
+demonym	çek	Q213	Çek
+language	abhazca	Q5111	Abhazca
+language	afar	Q27811	Afar
+language	afrikaanca	Q14196	Afrikaanca
+language	almanca	Q188	Almanca
+language	amharca	Q28244	Amharca
+language	aragonca	Q8765	Aragonca
+language	arapça	Q13955	Arapça
+language	arnavutça	Q8748	Arnavutça
+language	asamca	Q29401	Asamca
+language	avarca	Q29561	Avarca
+language	avesta	Q29572	Avesta
+language	aymara	Q4627	Aymara
+language	azerice	Q9292	Azerice
+language	bambara	Q33243	Bambara
+language	baskça	Q8752	Baskça
+language	başkurtça	Q13389	Başkurtça
+language	belarusça	Q9091	Belarusça
+language	bengalce	Q9610	Bengalce
+language	bislama	Q35452	Bislama
+language	boşnakça	Q9303	Boşnakça
+language	bretonca	Q12107	Bretonca
+language	bulgarca	Q7918	Bulgarca
+language	danca	Q9035	Danca
+language	endonezce	Q9240	Endonezce
+language	ermenice	Q8785	Ermenice
+language	estonca	Q9072	Estonca
+language	ewe	Q30005	Ewe
+language	faroece	Q25258	Faroece
+language	farsça	Q9168	Farsça
+language	felemenkçe	Q7411	Felemenkçe
+language	fijice	Q33295	Fijice
+language	fince	Q1412	Fince
+language	fransızca	Q150	Fransızca
+language	galce	Q9309	Galce
+language	gikuyu	Q33587	Gikuyu
+language	grönlandca	Q25355	Grönlandca
+language	gucerâtça	Q5137	Gucerâtça
+language	gürcüce	Q8108	Gürcüce
+language	herero	Q33315	Herero
+language	hevsâ	Q56475	Hevsâ
+language	hintçe	Q1568	Hintçe
+language	hırvatça	Q6654	Hırvatça
+language	ibranice	Q9288	İbranice
+language	ingilizce	Q1860	İngilizce
+language	interlingua	Q35934	İnterlingua
+language	interlingue	Q35850	İnterlingue
+language	inyupikçe	Q27183	İnyupikçe
+language	irlandaca	Q9142	İrlandaca
+language	ispanyolca	Q1321	İspanyolca
+language	isveççe	Q9027	İsveççe
+language	italyanca	Q652	İtalyanca
+language	izlandaca	Q294	İzlandaca
+language	japonca	Q5287	Japonca
+language	katalanca	Q7026	Katalanca
+language	kazakça	Q9252	Kazakça
+language	kernevekçe	Q25289	Kernevekçe
+language	keşmirce	Q33552	Keşmirce
+language	kmer	Q9205	Kmer
+language	komice	Q36126	Komice
+language	korece	Q9176	Korece
+language	korsikaca	Q33111	Korsikaca
+language	krice	Q33390	Krice
+language	kürtçe	Q36368	Kürtçe
+language	kırgızca	Q9255	Kırgızca
+language	laoca	Q9211	Laoca
+language	latince	Q397	Latince
+language	lehçe	Q809	Lehçe
+language	letonca	Q9078	Letonca
+language	limburgca	Q102172	Limburgca
+language	lingala	Q36217	Lingala
+language	litvanca	Q9083	Litvanca
+language	lüksemburgca	Q9051	Lüksemburgca
+language	macarca	Q9067	Macarca
+language	makedonca	Q9296	Makedonca
+language	malayalam	Q36236	Malayalam
+language	malayca	Q9237	Malayca
+language	malgaşça	Q7930	Malgaşça
+language	maltaca	Q9166	Maltaca
+language	marathi	Q1571	marathi
+language	marşalca	Q36280	Marşalca
+language	moldovaca	Q36392	Moldovaca
+language	moğolca	Q9246	Moğolca
+language	myanmarca	Q9228	Myanmarca
+language	nauruca	Q13307	Nauruca
+language	navahoca	Q13310	Navahoca
+language	ndonga	Q33900	Ndonga
+language	nepalce	Q33823	Nepalce
+language	norveççe	Q9043	Norveççe
+language	ojibvaca	Q33875	Ojibvaca
+language	oksitanca	Q14185	Oksitanca
+language	oromca	Q33864	Oromca
+language	pali	Q36727	Pali
+language	pencapça	Q58635	Pencapça
+language	peştuca	Q58680	Peştuca
+language	portekizce	Q5146	Portekizce
+language	romanşça	Q13199	Romanşça
+language	ruandaca	Q33573	Ruandaca
+language	rumence	Q7913	Rumence
+language	rundice	Q33583	Rundice
+language	rusça	Q7737	Rusça
+language	samoaca	Q34011	Samoaca
+language	sanskritçe	Q11059	Sanskritçe
+language	sarduca	Q33976	Sarduca
+language	sevahilice	Q7838	Sevahilice
+language	seylanca	Q13267	Seylanca
+language	shona	Q34004	Shona
+language	sindhi	Q33997	Sindhi
+language	slovakça	Q9058	Slovakça
+language	slovence	Q9063	Slovence
+language	somalice	Q13275	Somalice
+language	sundaca	Q34002	Sundaca
+language	sırpça	Q9299	Sırpça
+language	tacikçe	Q9260	Tacikçe
+language	tagalogca	Q34057	Tagalogca
+language	tahitice	Q34128	Tahitice
+language	tamilce	Q5885	Tamilce
+language	tatarca	Q25285	Tatarca
+language	tayca	Q9217	Tayca
+language	telugu	Q8097	Telugu
+language	tibetçe	Q34271	Tibetçe
+language	tongaca	Q34094	Tongaca
+language	tswana	Q34137	Tswana
+language	türkmence	Q9267	Türkmence
+language	türkçe	Q256	Türkçe
+language	ukraynaca	Q8798	Ukraynaca
+language	urduca	Q1617	Urduca
+language	uygurca	Q13263	Uygurca
+language	valonca	Q34219	Valonca
+language	vietnamca	Q9199	Vietnamca
+language	volapük	Q36986	Volapük
+language	yidiş	Q8641	Yidiş
+language	yorubaca	Q34311	Yorubaca
+language	yunanca	Q36510	Yunanca
+language	zhuangca	Q13216	Zhuangca
+language	zulu	Q10179	Zulu
+language	çekçe	Q9056	Çekçe
+language	çevaca	Q33273	Çevaca
+language	çeçence	Q33350	Çeçence
+language	çince	Q7850	Çince
+language	çuvaşça	Q33348	Çuvaşça
+language	özbekçe	Q9264	Özbekçe
+language	ıgbo	Q33578	Igbo
+leader	arıburun	Q106510508	Arıburun
+leader	atatürk	Q75659613	Atatürk
+leader	bozer	Q16828060	Bozer
+leader	davutoğlu	Q85755914	Davutoğlu
+leader	demirel	Q21509113	Demirel
+leader	ecevit	Q5332346	Ecevit
+leader	erbakan	Q21510313	Erbakan
+leader	erdoğan	Q21451025	Erdoğan
+leader	erim	Q56244831	Erim
+leader	evren	Q63564940	Evren
+leader	gül	Q21534914	Gül
+leader	günaltay	Q105763949	Günaltay
+leader	gürsel	Q66840224	Gürsel
+leader	inönü	Q76874393	İnönü
+leader	korutürk	Q53611295	Korutürk
+leader	menderes	Q67135683	Menderes
+leader	peker	Q21492611	Peker
+leader	saka	Q105539183	Saka
+leader	saracoğlu	Q96761116	Saracoğlu
+leader	saydam	Q56540599	Saydam
+leader	sezer	Q56243960	Sezer
+leader	talu	Q89147514	Talu
+leader	ulusu	Q104487098	Ulusu
+leader	yıldırım	Q17854952	Yıldırım
+leader	yılmaz	Q1796840	Yılmaz
+leader	çağlayangil	Q97463701	Çağlayangil
+leader	çiller	Q96187984	Çiller
+leader	özal	Q21488103	Özal
+leader	ürgüplü	Q69380740	Ürgüplü
+leader	ırmak	Q1611189	Irmak
+region	akdeniz	Q155552	Akdeniz Bölgesi
+region	ege	Q155564	Ege Bölgesi
+region	karadeniz	Q155533	Karadeniz Bölgesi
+region	marmara	Q155583	Marmara Bölgesi
+geography	abant	Q305501	Abant Gölü
+geography	afrin	Q387842	Afrin Çayı
+geography	akdoğan	Q30681483	Akdoğan Gölü
+geography	aktaş	Q421825	Aktaş Gölü
+geography	akşehir	Q424815	Akşehir Gölü
+geography	aras	Q179751	Aras Nehri
+geography	arpaçay	Q1996981	Arpaçay
+geography	asi	Q188871	Asi Nehri
+geography	ağrı	Q72303	Ağrı Dağı
+geography	bafa	Q799781	Bafa Gölü
+geography	berdan	Q3515829	Berdan Çayı
+geography	beyşehir	Q369923	Beyşehir Gölü
+geography	biga	Q1268444	Biga Çayı
+geography	burdur	Q1010475	Burdur Gölü
+geography	ceyhan	Q1057961	Ceyhan Nehri
+geography	cudi	Q1143135	Cudi Dağı
+geography	dicle	Q35591	Dicle Nehri
+geography	erciyes	Q126804	Erciyes Dağı
+geography	ergene	Q396585	Ergene
+geography	eğirdir	Q1334148	Eğirdir Gölü
+geography	fırat	Q34589	Fırat
+geography	gediz	Q1351474	Gediz Nehri
+geography	göksu	Q732201	Göksu
+geography	habur	Q607977	Habur Çayı
+geography	hasandağı	Q1302768	Hasandağı
+geography	iznik	Q192369	İznik Gölü
+geography	karasu	Q1728989	Karasu Nehri
+geography	kaçkar	Q1641126	Kaçkar Dağı
+geography	kel	Q383473	Kel Dağı
+geography	kocadere	Q2455311	Kocadere
+geography	kura	Q156557	Kura Nehri
+geography	köprüçay	Q385473	Köprüçay
+geography	köyceğiz	Q2661366	Köyceğiz Gölü
+geography	kızılırmak	Q257785	Kızılırmak
+geography	manavgat	Q153675	Manavgat Nehri
+geography	meriç	Q204347	Meriç
+geography	murat	Q913193	Murat Nehri
+geography	musa	Q1953975	Musa Dağı
+geography	mutludere	Q2890912	Mutludere
+geography	nemrut	Q207917	Nemrut Dağı
+geography	nemrut	Q948747	Nemrut Dağı
+geography	palandöken	Q941456	Palandöken Dağı
+geography	sakarya	Q217466	Sakarya Nehri
+geography	salda	Q3234128	Salda Gölü
+geography	sart	Q923929	Sart Çayı
+geography	sayur	Q3033332	Sayur Çayı
+geography	seyhan	Q910975	Seyhan Nehri
+geography	spil	Q532698	Spil Dağı
+geography	süphan	Q1433508	Süphan Dağı
+geography	tendürek	Q1125445	Tendürek Dağı
+geography	tunca	Q731777	Tunca Nehri
+geography	uludağ	Q925688	Uludağ
+geography	uzungöl	Q1095336	Uzungöl
+geography	yeşilırmak	Q1145293	Yeşilırmak
+geography	zap	Q756018	Zap Suyu
+geography	çoruh	Q70970	Çoruh Nehri
+geography	çıldır	Q272986	Çıldır Gölü
+area	akdeniz	Q4918	Akdeniz
+area	anadolu	Q51614	Anadolu
+area	avrasya	Q5401	Avrasya
+area	balkanlar	Q23522	Balkanlar
+area	ege	Q34575	Ege Denizi
+area	kafkasya	Q18869	Kafkasya
+area	kapadokya	Q217265	Kapadokya
+area	karadeniz	Q166	Karadeniz
+area	marmara	Q35367	Marmara Denizi
+area	mezopotamya	Q11767	Mezopotamya
+area	trakya	Q41741	Trakya
+other	bosna	Q188736	Bosna
+other	hollanda	Q55	Hollanda
+other	islam	Q432	İslam
+other	kore	Q18097	Kore

@@ -10,7 +10,8 @@ env:
   RUST_BACKTRACE: 1
   WASM_PACK_VERSION: "0.15.2"
   PLAYWRIGHT_VERSION: "1.66.1"
-  # Fail if the .wasm file grows past this many bytes (measured: 295976 with the root list, 2027-01-02).
+  # Fail if the .wasm file grows past this many bytes (measured on a Mac: 344725 with the default
+  # root list, 296490 with OZ_DICT=zemberek, 2027-01-02).
   MAX_WASM_BYTES: "400000"
 
 jobs:

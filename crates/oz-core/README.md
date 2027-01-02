@@ -22,9 +22,10 @@ let aggressive = Stemmer::new(StemmerConfig {
 assert_eq!(aggressive.stem("evliler"), "ev");
 ```
 
-A built-in list of about 33,000 Turkish roots (from Zemberek-NLP, in the
-[`oz-dict`](https://crates.io/crates/oz-dict) crate) stops the stemmer at a known root, so words
-that only end like a suffix stay whole: `trafik` stays `trafik`. Without the default `dict`
+A built-in list of about 82,500 Turkish roots (from Google turkish-morphology, TRmorph and
+Wikidata, in the [`oz-dict`](https://crates.io/crates/oz-dict) crate) stops the stemmer at a
+known root, so words that only end like a suffix stay whole: `trafik` stays `trafik`. Building
+with `OZ_DICT=zemberek` uses a list of about 33,000 roots from Zemberek-NLP instead. Without the default `dict`
 feature the rules work alone: the default mode then removes one suffix, the aggressive mode up to
 eight. Without the list the rules cut more nouns that only end like a suffix (`zaman` gives `zam`,
 `hemen` gives `hem`), so keep the feature on when you can.

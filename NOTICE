@@ -1,8 +1,19 @@
 Öz Turkish stemmer
 Copyright Öz Contributors. Licensed under the Apache License, Version 2.0.
 
-This product includes data derived from Zemberek-NLP
-(https://github.com/ahmetaa/zemberek-nlp), Copyright 2018 Ahmet A. Akın, Mehmet D. Akın,
-licensed under the Apache License, Version 2.0. The root word list in crates/oz-dict/data/ was
-converted from Zemberek's lexicon files; crates/oz-dict/data/README.md lists the exact files,
-commit and changes.
+The default root word list in crates/oz-dict/data-open/ is derived from:
+
+- Google turkish-morphology (https://github.com/google-research/turkish-morphology),
+  Copyright 2019 The Google Research Authors, licensed under the Apache License, Version 2.0.
+- TRmorph (https://github.com/coltekin/TRmorph), Copyright (c) 2011-2015 Çağrı Çöltekin,
+  licensed under the MIT License; the full notice is in crates/oz-dict/data-open/LICENSE-TRmorph.
+- Wikidata (https://www.wikidata.org), whose data is released under CC0 1.0: the names in
+  crates/oz-dict/data-open/wikidata-names.tsv.
+
+crates/oz-dict/data-open/README.md lists the exact files, commits, queries and changes.
+
+The optional root word list in crates/oz-dict/data/ (used when built with OZ_DICT=zemberek)
+includes data derived from Zemberek-NLP (https://github.com/ahmetaa/zemberek-nlp), Copyright 2018
+Ahmet A. Akın, Mehmet D. Akın, licensed under the Apache License, Version 2.0. It was converted
+from Zemberek's lexicon files; crates/oz-dict/data/README.md lists the exact files, commit and
+changes.

@@ -48,7 +48,7 @@ mod imp {
 
     use super::Found;
     use crate::harmony::{is_vowel, vowel_features, VowelKind};
-    use crate::suffix::{front_harmony_strips, strips, Strip};
+    use crate::suffix::{strips_and_front_harmony, Strip};
     use crate::types::Suffix;
     use oz_dict::{kind, RootDict};
 
@@ -224,12 +224,18 @@ mod imp {
     }
 
     fn node_strips<'a>(dict: &RootDict, word: &'a str) -> NodeStrips<'a> {
-        NodeStrips {
-            plain: strips(word)
-                .filter(|s| !y_belongs_to_root(dict, s))
-                .collect(),
-            front: front_harmony_strips(word).collect(),
+        let mut node = NodeStrips {
+            plain: vec![],
+            front: vec![],
+        };
+        for (s, front) in strips_and_front_harmony(word) {
+            if front {
+                node.front.push(s);
+            } else if !y_belongs_to_root(dict, &s) {
+                node.plain.push(s);
+            }
         }
+        node
     }
 
     /// Copula endings that take a buffer y after a vowel: `hasta+ydı`, `hasta+ymış`,

@@ -82,12 +82,7 @@ pub struct Strip<'a> {
 /// The dictionary search (`lexicon.rs`) uses these and checks each stem against the root list.
 /// The rules alone ([`strip_one_where`]) also limit the short person endings `-m`, `-n`, `-k`.
 pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
-    SUFFIX_TABLE.iter().flat_map(move |def| {
-        def.forms
-            .iter()
-            .filter_map(move |&form| accept(word, def, form))
-            .filter(move |strip| fits_by_sound(def, strip))
-    })
+    strips_and_front_harmony(word).filter_map(|(strip, front)| (!front).then_some(strip))
 }
 
 /// Every suffix that [`strips`] rejects only because a front suffix vowel follows a back stem
@@ -95,26 +90,27 @@ pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
 /// suffixes in this way; the root list marks them (`oz_dict::kind::FRONT_HARMONY`), and the
 /// root-list search keeps these strips only when the stem is such a root.
 pub fn front_harmony_strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
+    strips_and_front_harmony(word).filter_map(|(strip, front)| front.then_some(strip))
+}
+
+/// [`strips`] and [`front_harmony_strips`] in one pass over the table, in table order; the flag
+/// is `true` for a front-harmony strip.
+pub fn strips_and_front_harmony(word: &str) -> impl Iterator<Item = (Strip<'_>, bool)> + '_ {
     SUFFIX_TABLE.iter().flat_map(move |def| {
         def.forms
             .iter()
-            .filter_map(move |&form| accept_as(word, def, form, true))
-            .filter(move |strip| fits_by_sound(def, strip))
+            .filter_map(move |&form| accept_any(word, def, form))
+            .filter(move |(strip, _)| fits_by_sound(def, strip))
     })
 }
 
 fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Strip<'a>> {
-    accept_as(word, def, form, false)
+    accept_any(word, def, form).and_then(|(strip, front)| (!front).then_some(strip))
 }
 
-/// The checks of [`accept`]. With `front_harmony`, the vowel harmony check is turned around: the
-/// form is accepted only when its first vowel is front and the stem's last vowel is back.
-fn accept_as<'a>(
-    word: &'a str,
-    def: &SuffixDef,
-    form: &'static str,
-    front_harmony: bool,
-) -> Option<Strip<'a>> {
+/// The checks of [`accept`], and of front harmony: the flag is `true` when the form fails vowel
+/// harmony only because its first vowel is front and the stem's last vowel is back.
+fn accept_any<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<(Strip<'a>, bool)> {
     if !ends_with(word, form) {
         return None;
     }
@@ -131,25 +127,27 @@ fn accept_as<'a>(
     // Vowel harmony check: compare last vowel of candidate vs first vowel of suffix.
     // Voicing-assimilated locative/ablative (te/ta/de/da) are separate allomorphs in the table.
     let stem_last_v = last_vowel(candidate);
-    let suffix_vowel = form.chars().find(|&c| crate::harmony::is_vowel(c));
-    if front_harmony {
-        let turned = def.harmony != HarmonyReq::Any
-            && stem_last_v.kind == VowelKind::Back
-            && suffix_vowel.is_some_and(|v| vowel_features(v).kind == VowelKind::Front);
-        if !turned {
-            return None;
-        }
-    } else if let Some(sv) = suffix_vowel {
-        if !crate::harmony::harmony_ok(stem_last_v, vowel_features(sv), def.harmony) {
-            return None;
+    let mut front = false;
+    if let Some(sv) = form.chars().find(|&c| crate::harmony::is_vowel(c)) {
+        let suffix_v = vowel_features(sv);
+        if !crate::harmony::harmony_ok(stem_last_v, suffix_v, def.harmony) {
+            front = def.harmony != HarmonyReq::Any
+                && stem_last_v.kind == VowelKind::Back
+                && suffix_v.kind == VowelKind::Front;
+            if !front {
+                return None;
+            }
         }
     }
 
-    Some(Strip {
-        stem: candidate,
-        label: def.label,
-        form,
-    })
+    Some((
+        Strip {
+            stem: candidate,
+            label: def.label,
+            form,
+        },
+        front,
+    ))
 }
 
 /// The checks that [`strips`] adds, for the root-list search and the rules alike: rounding

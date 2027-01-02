@@ -44,7 +44,7 @@ jobs:
           OZ_DICT: zemberek
 
   accuracy:
-    # At least 90% of the 218 pairs, that is 197. main gets 199 (91.3%), so a change can lose 2
+    # At least 90% of the 218 pairs, that is 197. main gets 200 (91.7%), so a change can lose 3
     # pairs and still pass.
     name: Accuracy gate (218-pair set)
     runs-on: ubuntu-latest
@@ -66,7 +66,7 @@ jobs:
             --threshold 0.90
 
   heldout:
-    # The default mode must match at least 85.3% of the words. main gets 85.8% (15,356 of
+    # The default mode must match at least 85.9% of the words. main gets 86.4% (15,463 of
     # 17,895), so the gate fails if 92 or more words are lost, about half a point. Raise the floor
     # when a change raises the score. Snowball is only for the comparison table.
     name: Held-out regression gate
@@ -101,7 +101,7 @@ jobs:
 
       - name: Score the stemmers and check the floor
         run: |
-          python scripts/eval_heldout.py --stemmer target/release/oz --min-default 0.853 \
+          python scripts/eval_heldout.py --stemmer target/release/oz --min-default 0.859 \
             --json heldout-results.json --markdown-file "$GITHUB_STEP_SUMMARY"
 
       - name: Keep the full results

@@ -43,9 +43,18 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   `-(y)mIş`, `-(y)sA` after a vowel, and `-(y)ken`), the relative `-ki`, the equative `-CA`, the
   optative `-(y)AlIm`, `-mIyor`, and the possessive + n + case unit (`alanında`). They are in
   `crates/oz-core/suffix-tables/late-entries.toml`.
-- `oz-core`: a table of 201 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
-  `o`, `bu`, `şu`, `kendi`, the question particle `mi`, and `demek`, `yemek` with i (`bana` gives
-  `ben`, `diyor` gives `de`). It is `crates/oz-core/suffix-tables/irregular-forms.toml`.
+- `oz-core`: a second round of fixes, each measured on the BOUN, Kenet and Penn train and dev
+  files (see `docs/ERRORS.md`): a `-CI` noun that the list does not have stays whole
+  (`futbolcunun` gives `futbolcu`), a passive `-n` after a verb that ends in a vowel comes off
+  (`yıkanan` gives `yıka`), the forms of `birbiri`, and a few words in the list that look like a
+  shorter noun with `-In` give way to it (`içinde` gives `iç`, `evin` gives `ev`). On the
+  held-out set the default mode goes from 85.8% to 86.4%. `oz_core::suffix::strips` now also
+  returns the agent noun `-CI`; `strip_one` and the rules without the list still never remove it.
+  The held-out gate in CI goes up from 85.3% to 85.9%. On the fresh set the default mode goes
+  from 82.0% to 82.7%.
+- `oz-core`: a table of 229 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
+  `o`, `bu`, `şu`, `kendi`, `birbiri`, the question particle `mi`, and `demek`, `yemek` with i
+  (`bana` gives `ben`, `diyor` gives `de`). It is `crates/oz-core/suffix-tables/irregular-forms.toml`.
 - `oz-dict`: roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
   carry the mark `F`: 546 in the default list, taken from the marks Google turkish-morphology and
   TRmorph put on these vowels, and 538 in the Zemberek list. `kinds()` can now return this bit,

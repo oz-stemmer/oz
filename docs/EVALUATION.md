@@ -31,11 +31,11 @@ A change is kept when, on BOUN, it fixes clearly more words than it breaks: fixe
 worse. The full rule is in [`docs/ERRORS.md`](ERRORS.md).
 
 **218-pair set.** CI fails when fewer than 90% of the pairs are right, that is fewer than 197
-of 218. `main` gets 199, so a change may lose 2 pairs. The gate used to be 91%, which is 199:
+of 218. `main` gets 200, so a change may lose 3 pairs. The gate used to be 91%, which was 199:
 one lost pair failed it, even when the change was better on real text.
 
-**Held-out set.** CI builds the set and fails when Öz's default mode matches fewer than 85.3%
-of its words. `main` gets 85.8% (15,356 of 17,895), so the gate fails when a change loses 92
+**Held-out set.** CI builds the set and fails when Öz's default mode matches fewer than 85.9%
+of its words. `main` gets 86.4% (15,463 of 17,895), so the gate fails when a change loses 92
 or more words, about half a point. The `--aggressive` mode is reported but has no floor. When a
 change raises the score, raise the floor in `.github/workflows/ci.yml` to about half a point
 below the new score. Do not change a rule because of a single held-out word; look for the same
@@ -54,27 +54,30 @@ error in the tuning files.
 
 ## Headline numbers: the fresh set
 
-Measured once, on `main` at commit `dd190a5` (2 January 2027), with `snowballstemmer` 3.2.1.
-The set has 5,800 different words in 2,507 lemma groups, and 13,213 running words.
+Measured on the code of pull request #25 (commit `d3d77eb`, 2 January 2027), with
+`snowballstemmer` 3.2.1. The set has 5,800 different words in 2,507 lemma groups, and 13,213
+running words. The first score, on `main` at commit `dd190a5`, is in the table below.
 
 | Stemmer | Matches the treebank lemma | 95% interval | Running words | 95% interval | Search view: precision | Search view: recall |
 |---|---|---|---|---|---|---|
 | Word returned unchanged | 1,174 of 5,800 (20.2%) | 18.8% to 21.7% | 45.5% | 39.5% to 51.5% | none joined | 0.0% |
 | Snowball Turkish | 2,663 of 5,800 (45.9%) | 43.4% to 48.5% | 54.5% | 48.7% to 59.7% | 81.3% | 21.1% |
-| **Öz, default mode** | **4,755 of 5,800 (82.0%)** | 80.5% to 83.4% | 88.5% | 86.5% to 90.2% | 75.6% | 82.2% |
-| Öz, `--aggressive` | 4,717 of 5,800 (81.3%) | 79.9% to 82.7% | 88.3% | 86.5% to 89.9% | 73.7% | 83.2% |
+| **Öz, default mode** | **4,797 of 5,800 (82.7%)** | 81.3% to 84.0% | 89.3% | 87.5% to 90.8% | 75.6% | 83.1% |
+| Öz, `--aggressive` | 4,752 of 5,800 (81.9%) | 80.5% to 83.3% | 89.0% | 87.3% to 90.6% | 73.7% | 84.0% |
 
 - "Matches the treebank lemma" counts each different word once. "Running words" counts every
   word of the text, so common words weigh more. The 95% intervals resample whole lemma groups,
   because forms of one lemma go together.
-- Öz's default mode is 36.1 points above Snowball (95% interval 33.0 to 38.9) and 61.7 points
-  above returning the word unchanged (59.5 to 63.9).
-- On the held-out set Öz gets 85.8%, 3.8 points more. The held-out set may flatter Öz a
+- Öz's default mode is 36.8 points above Snowball (95% interval 33.9 to 39.5) and 62.5 points
+  above returning the word unchanged (60.3 to 64.6).
+- Against `main` at `dd190a5`, the default mode gains 0.7 points (95% interval 0.4 to 1.1; 44
+  words fixed, 2 broken) and `--aggressive` 0.6 points (0.3 to 1.0).
+- On the held-out set Öz gets 86.4%, 3.7 points more. The held-out set may flatter Öz a
   little, because its errors were read while the latest suffixes were chosen. But the drop may
   also come from different text or a different way of marking lemmas, and this set cannot say
-  how much each adds. For comparison, Öz's default mode scores 82.3% (Atis) to 91.3% (TueCL) on
-  the eight held-out treebanks, and 84.2% on Kenet.
-- Without the 54 words that are also in the 218-pair set, Öz's default mode gets 81.8%.
+  how much each adds. For comparison, Öz's default mode scores 82.9% (Atis) to 92.2% (TueCL) on
+  the eight held-out treebanks, and 84.9% on Kenet.
+- Without the 54 words that are also in the 218-pair set, Öz's default mode gets 82.6%.
 - The Zemberek word list was not measured on this set.
 
 ### Every fresh-set score
@@ -82,14 +85,19 @@ The set has 5,800 different words in 2,507 lemma groups, and 13,213 running word
 | Date | Commit | What was measured | Öz default | Öz `--aggressive` | Changed because of it |
 |---|---|---|---|---|---|
 | 2 January 2027 | `dd190a5` (`main`) | First score, when the set was made | 82.0% (80.5% to 83.4%) | 81.3% (79.9% to 82.7%) | nothing |
+| 2 January 2027 | pull request #25, before the review (not kept as a commit) | The second round of fixes, when the rules were final | 82.7% (4,796; 81.3% to 84.0%) | 81.9% (4,751; 80.5% to 83.3%) | nothing |
+| 2 January 2027 | `d3d77eb` (pull request #25) | The same after the review fixes, which changed one rule (no passive `-n` after `-lAr`) | 82.7% (4,797; 81.3% to 84.0%) | 81.9% (4,752; 80.5% to 83.3%) | nothing |
 
-## Other numbers on `main` (`dd190a5`)
+## Other numbers (pull request #25, commit `d3d77eb`)
 
 | Set | Öz default | Öz `--aggressive` | Snowball | Word unchanged |
 |---|---|---|---|---|
-| 218-pair set | 199 of 218 (91.3%) | 202 of 218 (92.7%) | 117 of 218 (53.7%) | |
-| Held-out set, different words | 15,356 of 17,895 (85.8%), 84.9% to 86.7% | 15,116 (84.5%), 83.4% to 85.4% | 9,080 (50.7%), 48.5% to 53.3% | 4,044 (22.6%), 21.4% to 24.0% |
-| Held-out set, running words | 92.8% | 91.8% | 60.2% | 49.6% |
+| 218-pair set | 200 of 218 (91.7%) | 203 of 218 (93.1%) | 117 of 218 (53.7%) | |
+| Held-out set, different words | 15,463 of 17,895 (86.4%), 85.5% to 87.2% | 15,212 (85.0%), 84.0% to 85.9% | 9,080 (50.7%), 48.5% to 53.3% | 4,044 (22.6%), 21.4% to 24.0% |
+| Held-out set, running words | 93.5% | 92.4% | 60.2% | 49.6% |
+
+On `main` at `dd190a5` the same rows were 199 and 202 of 218, and 85.8% and 84.5% of the
+held-out words.
 
 ## How to reproduce
 
@@ -103,7 +111,7 @@ python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
 
 # Held-out set (CI gate)
 python3 scripts/fetch_heldout.py
-python3 scripts/eval_heldout.py --stemmer target/release/oz --min-default 0.853
+python3 scripts/eval_heldout.py --stemmer target/release/oz --min-default 0.859
 
 # Fresh set: once per round, when the changes are final
 python3 scripts/fetch_fresh.py

@@ -23,7 +23,7 @@ Usage:
     cargo build --release -p oz-cli
     python3 scripts/eval_heldout.py --stemmer target/release/oz --json heldout-results.json
     python3 scripts/eval_heldout.py --stemmer target/release/oz --markdown   # tables only
-    python3 scripts/eval_heldout.py --stemmer target/release/oz --min-default 0.853   # CI gate
+    python3 scripts/eval_heldout.py --stemmer target/release/oz --min-default 0.859   # CI gate
 
 With --min-default the script fails (exit code 1) when Öz's default mode matches fewer than
 that share of the words. Without it, it only reports numbers. scripts/eval_fresh.py runs the
@@ -311,7 +311,7 @@ def main(set_name: str = "Held-out set", data_file: str = "data/heldout/heldout.
     ap.add_argument("--dev-set", default=str(root / "data" / "test-corpus" / "ground-truth.tsv"),
                     help="the project's own test set, to report overlap with it")
     ap.add_argument("--min-default", type=float,
-                    help="fail if Öz's default mode matches fewer than this share of the words (e.g. 0.853)")
+                    help="fail if Öz's default mode matches fewer than this share of the words (e.g. 0.859)")
     args = ap.parse_args()
 
     data = Path(args.data)

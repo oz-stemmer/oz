@@ -307,6 +307,10 @@ fn inability_ama() {
         ("ulaşamamaları", "ulaş"),
         ("kademe", "kademe"),
         ("malzeme", "malzeme"),
+        // -(y)AmA never ends a word: these are a noun with a suffix, or a verbal noun
+        ("odama", "oda"),
+        ("masama", "masa"),
+        ("kanama", "kana"),
     ]);
 }
 

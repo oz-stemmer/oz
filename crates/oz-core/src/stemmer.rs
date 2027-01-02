@@ -1,7 +1,7 @@
 use crate::{
     harmony::{is_vowel, last_vowel, syllable_count, Roundness, VowelKind},
     mutation::devoice_stem,
-    order::may_precede_after,
+    order::{may_end_word, may_precede_after},
     suffix::strip_one_where,
     types::{MorphAnalysis, StemmerConfig, Suffix},
 };
@@ -109,7 +109,11 @@ impl Stemmer {
 
         for _ in 0..max_rounds {
             let allowed = |inner: &str| {
-                outer.is_empty() || outer.iter().any(|o| may_precede_after(inner, o, &current))
+                if outer.is_empty() {
+                    may_end_word(inner)
+                } else {
+                    outer.iter().any(|o| may_precede_after(inner, o, &current))
+                }
             };
             let Some((stem, labels)) = strip_one_where(&current, allowed) else {
                 break;

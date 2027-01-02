@@ -74,6 +74,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "CopKen" => &[Copula],
         "CopCond" => &[Copula],
         "Impot" => &[Negative],
+        "ImpotProg" => &[Tense],
         "NegProg" => &[Tense],
         "Opt1pl" => &[Tense],
         "CopEv" => &[Copula],
@@ -128,9 +129,23 @@ pub fn may_precede_after(inner: &str, outer: &str, stem: &str) -> bool {
         .any(|&i| slots(outer).iter().any(|&o| slot_may_precede(i, o, verbal)))
 }
 
+/// May a suffix labelled `label` be the last suffix of a word? Inability `-(y)AmA` may not:
+/// another suffix always follows it (`yap+ama+dı`, `yap+ama+z`), so a word that ends in `-ama`
+/// or `-eme` is a verbal noun or a noun (`ara+ma`, `kanama`).
+pub fn may_end_word(label: &str) -> bool {
+    label != "Impot"
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn inability_never_ends_a_word() {
+        assert!(!may_end_word("Impot"));
+        assert!(may_end_word("ImpotProg")); // bul+amıyor
+        assert!(may_end_word("PastDef"));
+    }
 
     #[test]
     fn noun_order_plural_possessive_case() {

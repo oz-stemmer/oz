@@ -176,15 +176,27 @@ harmony = "MatchBackness"
 buffer  = "Y"
 min_stem_syllables = 1
 
-# Inability -(y)AmA: yap+ama+dı, ed+eme+yecek, oku+yama+z. Before -Iyor its
-# last vowel narrows to ı or i, which follows the a or e before it, so
-# -(y)AmIyor is one more set of forms here: bul+amıyor, oku+yamıyor. It needs
-# a verb root.
+# Inability -(y)AmA: yap+ama+dı, ed+eme+yecek, oku+yama+z. Another suffix
+# always follows it, so it never ends a word (`order::may_end_word`): a word
+# that ends in -ama or -eme is a verbal noun or a noun (ara+ma, kanama). It
+# needs a verb root.
 [[suffix]]
 label   = "Impot"
 class   = "VerbInflection"
 surface = "(y)AmA"
-forms   = ["yama", "yeme", "ama", "eme", "yamıyor", "yemiyor", "amıyor", "emiyor"]
+forms   = ["yama", "yeme", "ama", "eme"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# Inability before -Iyor, as one unit: bul+amıyor, oku+yamıyor. The last
+# vowel of -(y)AmA narrows to ı or i, which follows the a or e before it. It
+# needs a verb root.
+[[suffix]]
+label   = "ImpotProg"
+class   = "VerbInflection"
+surface = "(y)AmIyor"
+forms   = ["yamıyor", "yemiyor", "amıyor", "emiyor"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1

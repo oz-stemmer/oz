@@ -48,6 +48,7 @@ mod imp {
 
     use super::Found;
     use crate::harmony::{is_vowel, vowel_features, VowelKind};
+    use crate::order::may_end_word;
     use crate::suffix::{strips_and_front_harmony, Strip};
     use crate::types::Suffix;
     use oz_dict::{kind, RootDict};
@@ -77,9 +78,8 @@ mod imp {
             | "VerbNoun" => Needs::Verb,
             // The entries of late-entries.toml.
             "Rel" | "CopPast" | "CopCond" | "CopEv" => Needs::Nominal,
-            "PartDIk" | "Abil" | "ConvIp" | "PartAn" | "Impot" | "NegProg" | "Opt1pl" => {
-                Needs::Verb
-            }
+            "PartDIk" | "Abil" | "ConvIp" | "PartAn" | "Impot" | "ImpotProg" | "NegProg"
+            | "Opt1pl" => Needs::Verb,
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).
             "P1sg" | "P2sg" | "CopKen" => Needs::Any,
             // Long units that would otherwise cut a root ending in the same letters: a plain case
@@ -223,12 +223,17 @@ mod imp {
         front: Vec<Strip<'a>>,
     }
 
-    fn node_strips<'a>(dict: &RootDict, word: &'a str) -> NodeStrips<'a> {
+    /// `whole_word`: `word` is the whole word, so only a suffix that may end a word can be removed
+    /// from it (see [`may_end_word`]).
+    fn node_strips<'a>(dict: &RootDict, word: &'a str, whole_word: bool) -> NodeStrips<'a> {
         let mut node = NodeStrips {
             plain: vec![],
             front: vec![],
         };
         for (s, front) in strips_and_front_harmony(word) {
+            if whole_word && !may_end_word(s.label) {
+                continue;
+            }
             if front {
                 node.front.push(s);
             } else if !y_belongs_to_root(dict, &s) {
@@ -304,7 +309,7 @@ mod imp {
         // the right class. The default mode keeps the first known word (`kitaplık`, `evli`).
         let reduce_layers = if aggressive { max_layers } else { 0 };
         for _ in 0..reduce_layers {
-            let here = node_strips(dict, &stem);
+            let here = node_strips(dict, &stem, suffixes.is_empty());
             let step = best_step(dict, &here, |s, rest| {
                 REDUCIBLE.iter().any(|&(label, word_kind, rest_kind)| {
                     s.label == label && kinds & word_kind != 0 && rest & rest_kind != 0
@@ -332,9 +337,11 @@ mod imp {
     fn search(dict: &RootDict, word: &str, max_layers: usize) -> Option<(String, u8, Vec<Suffix>)> {
         let mut layer: Vec<(String, Vec<Suffix>)> = vec![(word.to_owned(), vec![])];
         let mut seen = 1;
-        for _ in 0..max_layers {
-            let layer_strips: Vec<NodeStrips> =
-                layer.iter().map(|(n, _)| node_strips(dict, n)).collect();
+        for depth in 0..max_layers {
+            let layer_strips: Vec<NodeStrips> = layer
+                .iter()
+                .map(|(n, _)| node_strips(dict, n, depth == 0))
+                .collect();
 
             // Best step over the whole layer, with the path of the stem it was taken from.
             let mut best: Option<(Step, &Vec<Suffix>)> = None;

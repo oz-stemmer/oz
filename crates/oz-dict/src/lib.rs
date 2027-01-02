@@ -25,6 +25,11 @@ pub mod kind {
     pub const CLOSED: u8 = 4;
     /// Proper noun (country, city and other well-known names).
     pub const PROPER: u8 = 8;
+    /// Not a word class but a mark on a root of any class: it takes front-vowel suffixes although
+    /// its last vowel is back (`saat+te`, `hal+i`, `gol+ü`). Both lists carry it: the default
+    /// list takes it from the marks Google turkish-morphology and TRmorph put on such a vowel,
+    /// the Zemberek list from Zemberek's `InverseHarmony`.
+    pub const FRONT_HARMONY: u8 = 16;
 }
 
 static ROOTS_FST: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/roots.fst"));
@@ -182,6 +187,17 @@ mod tests {
             "verbs are stored as roots, not infinitives"
         );
         assert_eq!(d.kinds("xyz"), 0);
+    }
+
+    #[test]
+    fn embedded_list_marks_front_harmony_loans() {
+        let d = RootDict::embedded();
+        for w in ["saat", "hal", "gol", "dikkat", "kontrol"] {
+            assert_ne!(d.kinds(w) & kind::FRONT_HARMONY, 0, "{w}");
+            assert_ne!(d.kinds(w) & kind::NOMINAL, 0, "{w}");
+        }
+        assert_eq!(d.kinds("salon") & kind::FRONT_HARMONY, 0);
+        assert_eq!(d.kinds("kitap") & kind::FRONT_HARMONY, 0);
     }
 
     #[test]

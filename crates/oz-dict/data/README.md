@@ -14,10 +14,14 @@ Kinds: `N` noun, adjective or adverb; `V` verb root (the infinitive without -mak
 `gelmek` is stored as `gel`); `C` closed class (conjunction, pronoun, number, postposition,
 interjection and the like); `P` proper noun. A root can have several kinds (`kap` is `NV`).
 
+One more letter is a mark, not a word class: `F` means the root takes front-vowel suffixes
+although its last vowel is back (`saat+te`, `hal+i`, `gol+ü`). 538 roots carry it (`saat` is
+`NF`). Zemberek calls this `InverseHarmony`.
+
 The alternations cover three kinds of change: a dropped vowel (`şehr` for `şehir`), a doubled
 consonant (`hakk` for `hak`) and a compound without its last suffix (`hanımel` for `hanımeli`).
 
-`build.rs` in this crate turns both files into FSTs (189,781 and 11,129 bytes) when the crate is
+`build.rs` in this crate turns both files into FSTs (191,172 and 11,129 bytes) when the crate is
 built, and they are embedded in the binary, so nothing is loaded at run time. The release `oz`
 command grew from 336,160 to 583,888 bytes (Apple M1, measured once).
 
@@ -36,7 +40,7 @@ command grew from 336,160 to 583,888 bytes (Apple M1, measured once).
 | `proper.dict` | 2,065 | `94b0974ce96ecf39fabd2ece92de1882c2da8e91c79891bcdc08fc1a63d262cf` |
 
 **Changes made to the Zemberek files** (as Apache 2.0 section 4 asks us to state): only the
-headword and its word class are kept; everything is lowercased with Turkish rules; verb
+headword, its word class and the `InverseHarmony` mark are kept; everything is lowercased with Turkish rules; verb
 infinitives are cut to their root; entries with digits, spaces or punctuation, punctuation marks
 and abbreviations are dropped; a copy without circumflex is added for words with â, î or û; the
 `LastVowelDrop`, `Doubling` and `CompoundP3sg` attributes are turned into `alternations.tsv`.
@@ -80,7 +84,7 @@ cargo build --release -p oz-cli
 ```
 
 `my-roots.txt` is UTF-8 text with one root per line: `kitap` alone (a noun), or `gel<TAB>V` with
-the kinds listed above. Give verbs as roots (`gel`, not `gelmek`). Lines starting with `#` are
+the kinds listed above (`F` only together with a word class, as in `saat<TAB>NF`). Give verbs as roots (`gel`, not `gelmek`). Lines starting with `#` are
 skipped. `my-shapes.tsv` is optional, with `şehr<TAB>şehir` lines. Without it, `şehre` gives
 `şehr`, not `şehir`. The script overwrites the two files in this folder, and the next build uses
 them. A word that is not in the list goes to the rules alone. The tests in this crate check for

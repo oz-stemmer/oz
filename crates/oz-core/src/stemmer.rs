@@ -1,7 +1,7 @@
 use crate::{
     harmony::{is_vowel, last_vowel, syllable_count, Roundness, VowelKind},
     mutation::devoice_stem,
-    order::may_precede_after,
+    order::{may_end_word, may_precede_after},
     suffix::strip_one_where,
     types::{MorphAnalysis, StemmerConfig, Suffix},
 };
@@ -79,6 +79,11 @@ impl Stemmer {
 
         let normalized = normalize(word);
 
+        // Irregular forms (`bana`, `onlar`, `diyor`): a listed whole word gives its lemma.
+        if let Some(lemma) = crate::exceptions::lemma_of(&normalized) {
+            return irregular(normalized, lemma);
+        }
+
         // Dictionary hook: stop at a known root when one is found (see `lexicon.rs`).
         if self.config.dict_validation {
             if let Some(found) = crate::lexicon::resolve(&normalized, self.config.aggressive) {
@@ -104,20 +109,32 @@ impl Stemmer {
 
         for _ in 0..max_rounds {
             let allowed = |inner: &str| {
-                outer.is_empty() || outer.iter().any(|o| may_precede_after(inner, o, &current))
+                if outer.is_empty() {
+                    may_end_word(inner)
+                } else {
+                    outer.iter().any(|o| may_precede_after(inner, o, &current))
+                }
             };
             let Some((stem, labels)) = strip_one_where(&current, allowed) else {
                 break;
             };
+            let surface = current[stem.len()..].to_owned();
+            // -Iyor, and the units that end in it (-mIyor, -(y)AmIyor), narrow a root-final a or e.
+            let before_iyor = surface.ends_with("yor");
             stripped.push(Suffix {
-                surface: current[stem.len()..].to_owned(),
+                surface,
                 label: labels[0].to_owned(),
             });
             current = stem;
             outer = labels;
 
-            if outer.contains(&"Prog") {
-                if self.config.aggressive {
+            // A time or place word before -ki is a word of its own: sonra+ki is sonra.
+            if outer.contains(&"Rel") && crate::allomorph::takes_ki_directly(&current) {
+                break;
+            }
+
+            if before_iyor {
+                if self.config.aggressive && outer.contains(&"Prog") {
                     if let Some(stem) = negative_before_prog(&current) {
                         stripped.push(Suffix {
                             surface: "m".to_owned(),
@@ -154,6 +171,7 @@ impl Stemmer {
                     | "Poss2pl"
                     | "NomVerb1sg"
                     | "NomVerb1pl"
+                    | "Poss3Case"
             );
             if vowel_initial && noun_ending {
                 if let Some(stem) = restore_dropped_vowel(&current) {
@@ -194,6 +212,36 @@ impl Stemmer {
         {
             words.iter().map(|w| self.stem(w)).collect()
         }
+    }
+}
+
+/// The analysis of a listed irregular form: the lemma, and the rest of the word after the part
+/// the two share as one suffix labelled `Irregular` (`bana` gives `ben` and `ana`, `onlara` gives
+/// `o` and `nlara`).
+fn irregular(input: String, lemma: &str) -> MorphAnalysis {
+    let shared: usize = input
+        .chars()
+        .zip(lemma.chars())
+        .take_while(|(a, b)| a == b)
+        .map(|(a, _)| a.len_utf8())
+        .sum();
+    let rest = &input[shared..];
+    let suffixes = if rest.is_empty() {
+        vec![]
+    } else {
+        vec![Suffix {
+            surface: rest.to_owned(),
+            label: "Irregular".to_owned(),
+        }]
+    };
+    let confidence = compute_confidence(lemma, &suffixes);
+    MorphAnalysis {
+        stem: lemma.to_owned(),
+        input,
+        suffixes,
+        vowel_harmony_ok: true,
+        dict_validated: false,
+        confidence,
     }
 }
 
@@ -458,6 +506,38 @@ mod tests {
                 ("demiyor", "de"),
             ],
         );
+    }
+
+    #[test]
+    fn relative_ki_on_a_time_word_stops_there() {
+        let pairs = [
+            ("şimdiki", "şimdi"),
+            ("kışki", "kış"),
+            ("baharki", "bahar"),
+            ("sezonki", "sezon"),
+        ];
+        check(&rules_aggressive(), &pairs);
+    }
+
+    #[test]
+    fn copula_y_after_one_open_syllable_only_for_o_bu_su_ne_su() {
+        // koy+du, duy+du, say+dı: the y belongs to the root
+        check(
+            &rules(),
+            &[("soydu", "soy"), ("duydu", "duy"), ("saydı", "say")],
+        );
+        check(&rules(), &[("neydi", "ne"), ("suydu", "su")]);
+    }
+
+    #[test]
+    fn la_verbs_before_the_units_that_end_in_iyor() {
+        // anl+amıyor is the -lA verb anla with -mIyor, not inability on "anl"
+        check(
+            &rules(),
+            &[("anlamıyor", "anla"), ("hazırlamıyor", "hazırla")],
+        );
+        // a vowel before the l: real inability
+        check(&rules(), &[("bulamıyor", "bul"), ("gelemiyor", "gel")]);
     }
 
     #[test]

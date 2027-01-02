@@ -27,7 +27,8 @@ Wikidata, in the [`oz-dict`](https://crates.io/crates/oz-dict) crate) stops the 
 known root, so words that only end like a suffix stay whole: `trafik` stays `trafik`. Building
 with `OZ_DICT=zemberek` uses a list of about 33,000 roots from Zemberek-NLP instead. Without the default `dict`
 feature the rules work alone: the default mode then removes one suffix, the aggressive mode up to
-eight.
+eight. Without the list the rules cut more nouns that only end like a suffix (`zaman` gives `zam`,
+`hemen` gives `hem`), so keep the feature on when you can.
 
 **Status: early.** Accuracy on the project's own test set and on a held-out test is in the
 [main README](https://github.com/oz-stemmer/oz#how-well-it-works).

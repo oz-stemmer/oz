@@ -16,6 +16,53 @@ pub fn is_voiceless(c: char) -> bool {
 /// endings `-m`, `-n` and `-k` follow (`geldim`, `gelsen`, `geldik`).
 const PAST_OR_CONDITIONAL: &[&str] = &["di", "dı", "du", "dü", "ti", "tı", "tu", "tü", "se", "sa"];
 
+/// Time and place words that take the relative `-ki` directly (`önce+ki`, `şimdi+ki`), among
+/// them nouns of time (`o an+ki`, `geçen hafta+ki`, `o gün+kü`). Stems that end in a locative
+/// `-DA`, or in a high vowel and n, take it too (`ev+de+ki`, `sen+in+ki`, `yarın+ki`).
+const KI_WORDS: &[&str] = &[
+    "akşam",
+    "an",
+    "ay",
+    "aşağı",
+    "bahar",
+    "beri",
+    "bugün",
+    "bura",
+    "dün",
+    "dışarı",
+    "gece",
+    "geri",
+    "gün",
+    "hafta",
+    "ileri",
+    "içeri",
+    "kış",
+    "ora",
+    "sabah",
+    "sezon",
+    "sonra",
+    "yarın",
+    "yaz",
+    "yukarı",
+    "yıl",
+    "zaman",
+    "önce",
+    "öte",
+    "şimdi",
+    "şura",
+];
+
+/// Is `stem` one of the time and place words that take the relative `-ki` directly? Such a stem
+/// is a word of its own, so nothing more is removed from it (`sonra+ki` is `sonra`).
+pub(crate) fn takes_ki_directly(stem: &str) -> bool {
+    KI_WORDS.contains(&stem)
+}
+
+/// Single open syllables that take the copula with a buffer y (`o+ydu`, `ne+ydi`, `su+ysa`).
+/// Other stems of one open syllable before a copula in y are roots that end in y
+/// (`koy+du`, `duy+du`, `say+dı`).
+const COPULA_Y_SHORT: &[&str] = &["o", "bu", "şu", "ne", "su"];
+
 /// May the suffix form `form` (from the table entry `label`) follow the stem `stem`?
 ///
 /// This is every check below. The rules use it when no known root guides the split.
@@ -43,15 +90,19 @@ pub fn sound_fits_stem(label: &str, form: &str, stem: &str) -> bool {
 
     // 2. A buffer letter comes only after a vowel: y in -(y)I, -(y)A, -(y)lA, -(y)Im,
     //    -(y)AcAk; s in the 3rd person possessive -(s)I; n in the genitive -(n)In.
-    let buffered =
-        first == 'y' || (first == 's' && label == "Poss3sg") || (first == 'n' && label == "Gen");
+    let buffered = first == 'y'
+        || (first == 's' && matches!(label, "Poss3sg" | "Poss3Case"))
+        || (first == 'n' && label == "Gen");
     if buffered && !stem_ends_in_vowel {
         return false;
     }
 
     // 3. The instrumental without its buffer, -lA, follows consonants only
-    //    (kalem+le, but araba+y+la).
-    if label == "Ins" && first == 'l' && stem_ends_in_vowel {
+    //    (kalem+le, but araba+y+la), and so does the copula -ken without its y
+    //    (çocuk+ken, but evde+yken).
+    if ((label == "Ins" && first == 'l') || (label == "CopKen" && first == 'k'))
+        && stem_ends_in_vowel
+    {
         return false;
     }
 
@@ -62,6 +113,32 @@ pub fn sound_fits_stem(label: &str, form: &str, stem: &str) -> bool {
         't' | 'ç' if !is_voiceless(last) => return false,
         'd' | 'c' if is_voiceless(last) => return false,
         _ => {}
+    }
+
+    // -mIyor after a single open syllable: a Turkish verb root is never one, except de and ye,
+    // so gö+müyor is göm+üyor and e+miyor is em+iyor.
+    if label == "NegProg" && syllable_count(stem) == 1 && stem_ends_in_vowel {
+        return matches!(stem, "de" | "ye");
+    }
+
+    // The relative -ki follows a locative, a high vowel and n (the genitive -In, yarın, bugün)
+    // or a time or place word; not sanki or zaman+ki without a list. Its form kü follows ü only
+    // (dün+kü, bugün+kü).
+    if label == "Rel" {
+        let after_case = ["da", "de", "ta", "te", "ın", "in", "un", "ün"]
+            .iter()
+            .any(|e| stem.ends_with(e));
+        let rounded_ok = form != "kü" || stem.chars().rev().find(|&c| is_vowel(c)) == Some('ü');
+        return (after_case || KI_WORDS.contains(&stem)) && rounded_ok;
+    }
+
+    // The copula in y after a single open syllable: only o, bu, şu, ne, su (o+ydu, ne+ydi).
+    if matches!(label, "CopPast" | "CopEv" | "CopCond" | "CopKen")
+        && first == 'y'
+        && stem_ends_in_vowel
+        && syllable_count(stem) == 1
+    {
+        return COPULA_Y_SHORT.contains(&stem);
     }
 
     // The 1st and 2nd person plural possessives lose their first vowel after a vowel:
@@ -125,6 +202,14 @@ mod tests {
     }
 
     #[test]
+    fn copula_ken_without_y_needs_a_consonant() {
+        assert!(form_fits_stem("CopKen", "ken", "çocuk")); // çocuk+ken
+        assert!(form_fits_stem("CopKen", "yken", "evde")); // evde+yken
+        assert!(!form_fits_stem("CopKen", "ken", "evde"));
+        assert!(!form_fits_stem("CopKen", "yken", "çocuk"));
+    }
+
+    #[test]
     fn d_t_and_c_ç_agree_in_voicing() {
         assert!(form_fits_stem("Loc", "ta", "kitap"));
         assert!(!form_fits_stem("Loc", "da", "kitap"));
@@ -147,6 +232,33 @@ mod tests {
         assert!(!form_fits_stem("P2sg", "n", "insa")); // in+sa breaks harmony
         assert!(!form_fits_stem("P1pl", "k", "prati")); // no t after a vowel: pratik
         assert!(form_fits_stem("P1pl", "k", "yaptı")); // yap+tı+k
+    }
+
+    #[test]
+    fn negative_progressive_after_one_open_syllable_only_for_de_and_ye() {
+        assert!(form_fits_stem("NegProg", "miyor", "iste")); // iste+miyor
+        assert!(form_fits_stem("NegProg", "miyor", "de")); // de+miyor
+        assert!(!form_fits_stem("NegProg", "müyor", "gö")); // göm+üyor
+        assert!(!form_fits_stem("NegProg", "miyor", "e")); // em+iyor
+    }
+
+    #[test]
+    fn relative_ku_follows_u_only() {
+        assert!(form_fits_stem("Rel", "kü", "dün"));
+        assert!(!form_fits_stem("Rel", "kü", "evin")); // evin+ki, not evin+kü
+        assert!(!form_fits_stem("Rel", "ki", "san")); // san+ki: no high vowel before n
+    }
+
+    #[test]
+    fn relative_ki_after_a_case_or_a_time_word() {
+        assert!(form_fits_stem("Rel", "ki", "evde")); // ev+de+ki
+        assert!(form_fits_stem("Rel", "ki", "senin")); // sen+in+ki
+        assert!(form_fits_stem("Rel", "ki", "önce")); // önce+ki
+        assert!(form_fits_stem("Rel", "kü", "bugün")); // bugün+kü
+        assert!(!form_fits_stem("Rel", "ki", "et")); // etki is one word
+        assert!(!form_fits_stem("Rel", "ki", "mesle")); // mesleki is one word
+        assert!(!form_fits_stem("Rel", "kü", "tür")); // türkü is one word
+        assert!(!form_fits_stem("Rel", "kü", "evde"));
     }
 
     #[test]

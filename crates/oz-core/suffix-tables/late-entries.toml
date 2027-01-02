@@ -1,0 +1,241 @@
+# Participles, converbs, modal and copula forms, and noun endings that the
+# files above do not have. The format is described in README.md in this folder.
+#
+# This file is read last, so its entries lose every tie with the entries
+# above: the same form length in the rules, the same score in the root-list
+# search. Each entry was measured on its own on the BOUN training and
+# development data before it was kept; docs/ERRORS.md lists the numbers.
+#
+# The class of root each label needs (verb or noun) is set in
+# `src/lexicon.rs` (`needs`), and its place in the suffix order in
+# `src/order.rs` (`slots`).
+
+# The participle -DIK before a vowel, where k becomes ğ: ol+duğ+u,
+# yap+tığ+ımız, ol+ma+dığ+ı+nı. It needs a verb root. A noun that ends in the
+# same letters (kördüğüm, antepfıstığı) is in the root list and stays whole.
+[[suffix]]
+label   = "PartDIk"
+class   = "VerbInflection"
+surface = "DIğ"
+forms   = ["dığ", "diğ", "duğ", "düğ", "tığ", "tiğ", "tuğ", "tüğ"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# Ability -(y)Abil: yap+abil+ir, oku+yabil+ir, ol+ma+yabil+ir. Only the A
+# changes; the i of "bil" never does. It needs a verb root.
+[[suffix]]
+label   = "Abil"
+class   = "VerbInflection"
+surface = "(y)Abil"
+forms   = ["yabil", "yebil", "abil", "ebil"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The 3rd person possessive, the pronominal n and a case ending, as one unit:
+# alan+ı+n+da, masa+s+ı+n+a, okul+u+n+dan. The table has no n-forms of the
+# cases, and three layers would use up most of the four that the default mode
+# allows. The s-forms follow a vowel only, the others a consonant only.
+#
+# No class of root is needed, and that is on purpose: the unit ranks below
+# a plain case ending that fits its root. With a normal rank the longer unit
+# would win and cut roots that end in -In (oyun+da would become oy, metin+de
+# met). `kendi` and its forms are in irregular-forms.toml, or kendini would
+# give kent.
+[[suffix]]
+label   = "Poss3Case"
+class   = "NounInflection"
+surface = "(s)I+n+case"
+forms   = [
+    "ında", "ına", "ını", "ından", "ının",
+    "inde", "ine", "ini", "inden", "inin",
+    "unda", "una", "unu", "undan", "unun",
+    "ünde", "üne", "ünü", "ünden", "ünün",
+    "sında", "sına", "sını", "sından", "sının",
+    "sinde", "sine", "sini", "sinden", "sinin",
+    "sunda", "suna", "sunu", "sundan", "sunun",
+    "sünde", "süne", "sünü", "sünden", "sünün",
+]
+harmony = "MatchBackness"
+buffer  = "S"
+min_stem_syllables = 1
+
+# The converb -(y)Ip: gel+ip, oku+yup, yap+ma+yıp. Nothing follows it. It
+# needs a verb root; nouns that end in the same letters (tasvip, küp) are in
+# the root list.
+[[suffix]]
+label   = "ConvIp"
+class   = "VerbInflection"
+surface = "(y)Ip"
+forms   = ["yıp", "yip", "yup", "yüp", "ıp", "ip", "up", "üp"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The future and participle -(y)AcAK before a vowel, where k becomes ğ:
+# ol+acağ+ı, yap+acağ+ım, oku+yacağ+ı+nı. The form before a consonant
+# (-(y)AcAk) is the Fut entry in verb-inflection.toml. Nouns made from this
+# participle (içecek, yakacak) are in the root list and are reached one layer
+# earlier, so they stay whole.
+[[suffix]]
+label   = "Fut"
+class   = "VerbInflection"
+surface = "(y)AcAğ"
+forms   = ["yacağ", "yeceğ", "acağ", "eceğ"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The relative -ki: ev+de+ki, alan+ı+n+da+ki, sen+in+ki, yarın+ki, önce+ki.
+# It follows only a locative -DA, a high vowel and n (the genitive -In, and
+# time words such as yarın) or one of a short list of time and place words;
+# that check is in `src/allomorph.rs`. So etki, mesleki, türkü and sanki stay
+# whole. benimki and bizimki, after the genitive -Im, are in the root list.
+# The form kü appears only after ü (dün+kü, bugün+kü). It needs a noun-like
+# root.
+[[suffix]]
+label   = "Rel"
+class   = "NounInflection"
+surface = "ki"
+forms   = ["ki", "kü"]
+harmony = "Any"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The copula past -(y)DI after a vowel: hasta+ydı, iyi+ydi, kötü+ydü,
+# gelmeli+ydi. After a consonant the copula is -DI (ev+di), the PastDef
+# entry. It needs a noun-like root; after a verb form (gelmeli+ydi) the
+# search simply goes on to the next layer.
+[[suffix]]
+label   = "CopPast"
+class   = "NominalVerb"
+surface = "(y)DI"
+forms   = ["ydı", "ydi", "ydu", "ydü"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1
+
+# The participle -DIK before a consonant, with its k: yap+tık+lar+ı,
+# ver+dik+ten, aç+tık+ça. It needs a verb root; nouns that end in the same
+# letters (fındık, matematik, lastik) are in the root list.
+[[suffix]]
+label   = "PartDIk"
+class   = "VerbInflection"
+surface = "DIk"
+forms   = ["dık", "dik", "duk", "dük", "tık", "tik", "tuk", "tük"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The participle -(y)An: ol+an, ed+en, oku+yan, ol+an+lar+ın. It needs a verb
+# root; nouns that end in the same letters (soğan, hayvan, nisan) are in the
+# root list.
+[[suffix]]
+label   = "PartAn"
+class   = "VerbInflection"
+surface = "(y)An"
+forms   = ["yan", "yen", "an", "en"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The equative -CA: kolay+ca, dost+ça, sakin+ce, siz+ce. Like the
+# possessive unit it needs no class of root and so ranks below a case ending
+# that fits its root: ağaç+a stays ağaç, not ağa+ca. Lemmas that keep it
+# (iyice, kabaca, türkçe, bahçe) are in the root list and stay whole.
+[[suffix]]
+label   = "Equ"
+class   = "Derivational"
+surface = "CA"
+forms   = ["ca", "ce", "ça", "çe"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The copula -(y)ken: çocuk+ken, evde+yken, yapar+ken, gelmiş+ken. One of
+# the few suffixes with no vowel harmony. yken follows a vowel, ken a
+# consonant (the ken check is in `src/allomorph.rs`). Any root class.
+[[suffix]]
+label   = "CopKen"
+class   = "NominalVerb"
+surface = "(y)ken"
+forms   = ["yken", "ken"]
+harmony = "Any"
+buffer  = "Y"
+min_stem_syllables = 1
+
+# The copula conditional -(y)sA after a vowel: hasta+ysa, evde+yse,
+# oynadı+ysa. After a consonant it is -sA, the Cond entry. It needs a
+# noun-like root; after a verb form the search goes on to the next layer.
+[[suffix]]
+label   = "CopCond"
+class   = "NominalVerb"
+surface = "(y)sA"
+forms   = ["ysa", "yse"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1
+
+# Inability -(y)AmA: yap+ama+dı, ed+eme+yecek, oku+yama+z. Another suffix
+# always follows it, so it never ends a word (`order::may_end_word`): a word
+# that ends in -ama or -eme is a verbal noun or a noun (ara+ma, kanama). It
+# needs a verb root.
+[[suffix]]
+label   = "Impot"
+class   = "VerbInflection"
+surface = "(y)AmA"
+forms   = ["yama", "yeme", "ama", "eme"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# Inability before -Iyor, as one unit: bul+amıyor, oku+yamıyor. The last
+# vowel of -(y)AmA narrows to ı or i, which follows the a or e before it. It
+# needs a verb root.
+[[suffix]]
+label   = "ImpotProg"
+class   = "VerbInflection"
+surface = "(y)AmIyor"
+forms   = ["yamıyor", "yemiyor", "amıyor", "emiyor"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The negative -mA before -Iyor, as one unit: gel+miyor, iste+miyor,
+# oku+muyor, gör+müyor. The vowel of -mA narrows and follows the verb's last
+# vowel; "yor" never changes. As one unit it keeps istemiyor from being read
+# as the noun istem + -Iyor. It needs a verb root; verbs that end in m
+# (göm+üyor, em+iyor) are in the root list and stay right.
+[[suffix]]
+label   = "NegProg"
+class   = "VerbInflection"
+surface = "mIyor"
+forms   = ["mıyor", "miyor", "muyor", "müyor"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The optative 1st person plural -(y)AlIm: gel+elim, sus+alım, oku+yalım.
+# Its I follows the A, so it is ı or i. Nothing follows it. It needs a verb
+# root; nouns that end in the same letters (yalım, salım) stay whole.
+[[suffix]]
+label   = "Opt1pl"
+class   = "VerbInflection"
+surface = "(y)AlIm"
+forms   = ["yalım", "yelim", "alım", "elim"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1
+
+# The evidential copula -(y)mIş after a vowel: rüya+ymış, lira+ymış,
+# yaşında+ymış. After a consonant it has the form of PastEv (-mIş). It needs
+# a noun-like root; the y check of -(y)DI keeps a root-final y (kolaymış).
+[[suffix]]
+label   = "CopEv"
+class   = "NominalVerb"
+surface = "(y)mIş"
+forms   = ["ymış", "ymiş", "ymuş", "ymüş"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1

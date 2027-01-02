@@ -9,7 +9,10 @@ This script writes the same two files, in the same format, into crates/oz-dict/d
   sources.sha256    SHA-256 of every input file, in `shasum -a 256 -c` format
 
 Kinds: N = noun, adjective or adverb; V = verb root; C = closed class (conjunction, pronoun,
-number, postposition, particle, interjection, ...); P = proper noun.
+number, postposition, particle, interjection, ...); P = proper noun. One more letter is a mark,
+not a word class: F = the root takes front-vowel suffixes although its last vowel is back
+(saat+te, hal+i, gol+ü). Both sources mark such a vowel: Google with %, {, } or [ in the
+morphophonemics column (sa{t), TRmorph with ^pA and the other palatal vowels.
 
 Alternations cover the same three stem changes as the Zemberek list: a dropped vowel
 (şehir -> şehr-), a doubled consonant (hak -> hakk-) and a compound without its last suffix
@@ -131,6 +134,9 @@ GOOGLE_NOUN_CLASS = {"NN", "JJ", "JJN", "IN", "CD", "CD-DIST", "CD-ORD"}
 # are handled separately; `*...*` encloses the pronunciation of a foreign last syllable.
 GOOGLE_MARK_LETTER = {"%": "o", "{": "a", "}": "u", "[": "â", "K": "k", "Ç": "ç", "E": "e"}
 GOOGLE_MARK_DROP = set("^")
+# Marks for a back vowel after which suffixes take front vowels (sa{t: saate, kontr%l: kontrolü).
+GOOGLE_MARK_FRONT = set("%{}[")
+BACK = set("aıouâû")
 GOOGLE_VOICED = {"p": "b", "t": "d", "ç": "c", "k": "ğ"}
 
 
@@ -165,6 +171,33 @@ def google_surface(morph: str, drop: bool, double: bool) -> str | None:
             voiced = False
     word = lower_tr("".join(out))
     return word if word and set(word) <= LETTERS else None
+
+
+def google_front(morph: str) -> bool:
+    """True when the last vowel of a morphophonemics string carries a front-harmony mark."""
+    s = re.sub(r"\*[^*]*\*", "", morph)
+    for ch in reversed(s):
+        if ch in GOOGLE_MARK_FRONT:
+            return True
+        if lower_tr(ch) in VOWELS:
+            return False
+    return False
+
+
+def trmorph_front(tokens: list["Token"]) -> bool:
+    """True when the last vowel of a TRmorph entry is a palatal vowel (^pA, ^pU, ...)."""
+    for t in reversed(tokens):
+        if lower_tr(t.ch) in VOWELS:
+            return t.palatal
+    return False
+
+
+def last_vowel_back(word: str) -> bool:
+    """True when the last vowel of word is a back vowel."""
+    for ch in reversed(word):
+        if ch in VOWELS:
+            return ch in BACK
+    return False
 
 
 def google_verb_class(tag: str) -> tuple[str, str, str]:
@@ -618,6 +651,8 @@ def main() -> None:
     spelled: dict[str, set[str]] = {}    # common root -> source headwords it was made from
                                          # (kakül comes from kâkül)
     pronouns: set[str] = set()           # words either source lists as a pronoun
+    front: set[str] = set()              # common roots marked to take front-vowel suffixes (F)
+    front_names: set[str] = set()        # proper nouns with the same mark
     exempt: set[str] = set()             # compounds, numbers, sound words (see inflected_entry)
     name_shapes: dict[str, str] = {}     # compound proper noun -> its stem without -(s)I
     checksums: list[tuple[str, str]] = []
@@ -660,6 +695,10 @@ def main() -> None:
             if kind is None or not w or not set(w) <= LETTERS:
                 skipped += 1
                 continue
+            # The marks must spell the root (one row marks izoterm{l for izotop).
+            if (compound == "FALSE" and google_front(morph) and last_vowel_back(w)
+                    and google_surface(morph, drop=False, double=False) in both(w)):
+                (front_names if kind == "P" else front).update(both(w))
             if kind == "P":
                 names.setdefault(w, set()).add("G")
                 continue
@@ -732,6 +771,8 @@ def main() -> None:
             if not set(w) <= LETTERS or not set(citation) <= LETTERS:
                 skipped += 1
                 continue
+            if not compound and trmorph_front(tokens) and last_vowel_back(w):
+                (front_names if kind == "P" else front).update(both(w))
             if kind == "P":
                 names.setdefault(w, set()).add("T")
                 if compound:
@@ -877,6 +918,14 @@ def main() -> None:
                 derived += 1
                 add_root(v, "V")
 
+    # The mark goes on every listed root that either source marks, with or without circumflex
+    # (TRmorph spells helak, Google helâk). A mark on a name goes only on a root that is a name
+    # and nothing else: the common words malum and sebat take back-vowel suffixes.
+    for k, kinds in roots.items():
+        spellings = {k, k.translate(PLAIN)}
+        if spellings & front or (kinds == {"P"} and spellings & front_names):
+            kinds.add("F")
+
     # An alternation is only useful when its surface is not already a root.
     alternations = {s: r for s, r in alternations.items() if s not in roots and r in roots}
 
@@ -887,7 +936,7 @@ def main() -> None:
     with open(os.path.join(args.out, "roots.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
         for k, kinds in sorted(roots.items(), key=by_bytes):
-            f.write(f"{k}\t{''.join(sorted(kinds, key='NVCP'.index))}\n")
+            f.write(f"{k}\t{''.join(sorted(kinds, key='NVCPF'.index))}\n")
     with open(os.path.join(args.out, "alternations.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
         for s, r in sorted(alternations.items(), key=by_bytes):
@@ -897,7 +946,7 @@ def main() -> None:
             top = "turkish-morphology" if rel.startswith("src/") else "TRmorph"
             f.write(f"{digest}  {top}/{rel}\n")
 
-    counts = {k: sum(1 for v in roots.values() if k in v) for k in "NVCP"}
+    counts = {k: sum(1 for v in roots.values() if k in v) for k in "NVCPF"}
     print(f"roots: {len(roots)} ({', '.join(f'{k}={v}' for k, v in counts.items())})")
     print(f"proper nouns: {kept_names} of {len(names)} ({args.names}); "
           f"added from Wikidata: {wikidata_added} ({args.wikidata_names})")

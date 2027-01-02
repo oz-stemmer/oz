@@ -1,0 +1,114 @@
+# Irregular forms: whole words whose lemma the suffix rules cannot reach.
+# The format is described in README.md in this folder.
+#
+# Each form is looked up as a whole word, after lower-casing and before any
+# suffix is removed, in both modes and with or without the root list. A form
+# found here gives its lemma and nothing else runs.
+#
+# The forms come from the grammar, not from a word count: Göksel and
+# Kerslake, Turkish: A Comprehensive Grammar (2005), the chapters on pronouns
+# and on questions, and chapter 2 for the stem of demek and yemek. A form is
+# listed only when it has one reading in ordinary text; the comment above each
+# group names forms left out on purpose.
+
+# kendi takes the pronominal n before a case ending (kendi+n+i, kendisi+n+e),
+# and its possessive forms end like possessives of other words (kend+in+i
+# would give kent). Listing them keeps kendi whole. kendi itself is listed for
+# the rules without the root list, which would read it as kend+i.
+[[exception]]
+lemma = "kendi"
+note  = "pronominal n before a case ending"
+forms = [
+    "kendi", "kendini", "kendine", "kendinde", "kendinden",
+    "kendisi", "kendisini", "kendisine", "kendisinde", "kendisinden",
+    "kendileri", "kendilerini", "kendilerine", "kendilerinde", "kendilerinden",
+    "kendim", "kendimi", "kendime", "kendimde", "kendimden",
+    "kendin",
+    "kendimiz", "kendimizi", "kendimize", "kendimizde", "kendimizden",
+    "kendiniz", "kendinizi", "kendinize", "kendinizde", "kendinizden",
+    "kendinin", "kendimin", "kendimizin", "kendinizin", "kendilerinin", "kendisinin",
+]
+
+# demek and yemek: before the buffer y the e of the root becomes i (de+y+en is
+# diyen, ye+y+ecek is yiyecek). Before -Iyor the e narrows, as in every verb
+# that ends in a vowel (ara+ıyor is arıyor, de+iyor is diyor). The standard
+# spelling keeps e in deyip and deyince, which need no entry, but has yiyip and
+# yiyince. Left out on purpose: diye, a postposition with a lemma of its own;
+# yiyecek and its forms yiyecekler, yiyeceksin, yiyeceğim, yiyeceğini, which are
+# also the noun "food" (yiyeceğim is also "my food"); diyince, a non-standard
+# spelling of deyince.
+[[exception]]
+lemma = "de"
+note  = "e becomes i before y"
+forms = [
+    "diyor", "diyorum", "diyorsun", "diyoruz", "diyorsunuz", "diyorlar", "diyordu", "diyordum",
+    "diyordun", "diyorduk", "diyordunuz", "diyorlardı", "diyormuş", "diyorsa", "diyorken",
+    "diyen", "diyenler", "diyerek", "diyeceğim", "diyeceğiz", "diyeceğini", "diyebilir",
+    "diyebilirim", "diyebiliriz", "diyelim", "diyeyim", "diyecek", "diyecekler", "diyeceksin",
+]
+
+[[exception]]
+lemma = "ye"
+note  = "e becomes i before y"
+forms = [
+    "yiyor", "yiyorum", "yiyorsun", "yiyoruz", "yiyorsunuz", "yiyorlar", "yiyordu", "yiyordum",
+    "yiyordun", "yiyorduk", "yiyordunuz", "yiyorlardı", "yiyormuş", "yiyorsa", "yiyorken",
+    "yiyen", "yiyenler", "yiyerek", "yiyeceğiz", "yiyebilir", "yiyebilirim", "yiyebiliriz",
+    "yiyelim", "yiyeyim", "yiyince", "yiyip",
+]
+
+# o, bu and şu take the pronominal n before a case ending and the plural
+# (o+n+u, bu+n+lar, şu+n+da). Known cost: on is also the number ten, so
+# "saat onda" and "ondan fazla" give o as well.
+[[exception]]
+lemma = "o"
+note  = "pronominal n"
+forms = [
+    "onu", "ona", "onun", "onda", "ondan", "onla", "onunla", "onlar", "onları", "onlara",
+    "onların", "onlarda", "onlardan", "onlarla", "ondaki", "onlardaki",
+]
+
+[[exception]]
+lemma = "bu"
+note  = "pronominal n"
+forms = [
+    "bunu", "buna", "bunun", "bunda", "bundan", "bunla", "bununla", "bunlar", "bunları",
+    "bunlara", "bunların", "bunlarda", "bunlardan", "bunlarla", "bundaki", "bunlardaki",
+]
+
+[[exception]]
+lemma = "şu"
+note  = "pronominal n"
+forms = [
+    "şunu", "şuna", "şunun", "şunda", "şundan", "şunla", "şununla", "şunlar", "şunları",
+    "şunlara", "şunların", "şunlarda", "şunlardan", "şunlarla", "şundaki", "şunlardaki",
+]
+
+# The question particle mi, written apart from the word before it, follows
+# that word's vowel (mı, mu, mü) and takes person and copula endings
+# (misin, muydu, müymüş). Its lemma is mi in every form. Left out: müdür,
+# also the noun "director".
+[[exception]]
+lemma = "mi"
+note  = "question particle"
+forms = [
+    "mı", "mıyım", "mısın", "mıyız", "mısınız", "mıydı", "mıymış", "mıdır", "mıydım", "mıydın",
+    "mıydık", "mıymışım", "mi", "miyim", "misin", "miyiz", "misiniz", "miydi", "miymiş",
+    "midir", "miydim", "miydin", "miydik", "miymişim", "mu", "muyum", "musun", "muyuz",
+    "musunuz", "muydu", "muymuş", "mudur", "muydum", "muydun", "muyduk", "muymuşum", "mü",
+    "müyüm", "müsün", "müyüz", "müsünüz", "müydü", "müymüş", "müydüm", "müydün", "müydük",
+    "müymüşüm",
+]
+
+# ben and sen change their vowel in the dative (bana, sana). The other case
+# forms are regular but short, so they are listed too: without the root
+# list, benim would lose -im and leave "ben" only by chance.
+[[exception]]
+lemma = "ben"
+note  = "dative bana"
+forms = ["bana", "beni", "benim", "bende", "benden", "benimle", "bence"]
+
+[[exception]]
+lemma = "sen"
+note  = "dative sana"
+forms = ["sana", "seni", "senin", "sende", "senden", "seninle", "sence"]

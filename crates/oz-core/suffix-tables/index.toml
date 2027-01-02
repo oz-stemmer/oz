@@ -1,9 +1,14 @@
 # The suffix files, in the order the engine reads them.
 # Order matters only when two entries match with forms of the same length:
 # the entry read first gives its label. See README.md in this folder.
+#
+# `exceptions` lists the files of irregular forms, looked up as whole words
+# before any suffix is removed.
 files = [
     "noun-inflection.toml",
     "nominal-verb.toml",
     "derivational.toml",
     "verb-inflection.toml",
+    "late-entries.toml",
 ]
+exceptions = ["irregular-forms.toml"]

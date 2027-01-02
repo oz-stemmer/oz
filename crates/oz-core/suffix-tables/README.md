@@ -16,9 +16,12 @@ inside the `oz-core` crate so that it is packaged and published with it.
 | `nominal-verb.toml` | Copula endings on nouns (`öğretmen+im`, `evde+yiz`) |
 | `derivational.toml` | Suffixes that make a new noun or adjective (`göz+lük`, `tuz+suz`) |
 | `verb-inflection.toml` | Tense and person endings, and the voice suffixes (`gel+iyor`, `yap+tır`) |
+| `late-entries.toml` | Participles, converbs, modal and copula forms and a few noun endings, read last so they lose every tie (`ol+duğ+u`, `yap+abil+ir`) |
+| `irregular-forms.toml` | Whole words whose lemma the suffix rules cannot reach (`bana` → `ben`); see [Irregular forms](#irregular-forms) |
 
-To add a new file, put its name in `files` in `index.toml`. The build stops
-with a message if a `.toml` file in this folder is not listed there.
+To add a new suffix file, put its name in `files` in `index.toml`; a file of
+irregular forms goes in `exceptions`. The build stops with a message if a
+`.toml` file in this folder is not listed in one of them.
 
 ## One entry
 
@@ -88,12 +91,40 @@ eight times, in the order Turkish puts suffixes (`src/order.rs`). After the last
 its dictionary form (`kitab` becomes `kitap`); that rule is in the Rust code,
 not in these files.
 
+## Irregular forms
+
+`irregular-forms.toml` lists whole words with their lemma. A word found there
+gives that lemma at once, before any suffix is removed, in both modes and with
+or without the root list. It is for the few very frequent words that change
+their stem in a way the suffix rules do not model: the pronominal n of `o`,
+`bu`, `şu` and `kendi` (`onu`, `bunlar`, `kendine`), the dative of `ben` and
+`sen` (`bana`, `sana`), the i of `de-` and `ye-` before y (`diyor`, `yiyor`)
+and the question particle (`mısın`, `muydu`).
+
+```toml
+[[exception]]
+lemma = "ben"
+note  = "the vowel changes in the dative"
+forms = ["bana"]
+```
+
+| Key | Needed? | What it means |
+|---|---|---|
+| `lemma` | yes | The stem to give, in lower case. It may not have more letters than any of its forms. |
+| `forms` | yes | The whole words, in lower case. A form may be listed only once in all the files. |
+| `note` | no | A short reason for people. The engine ignores it. |
+
+The engine searches the list with a binary search, so its size costs almost
+nothing. Add a form only when it has one reading in ordinary text: `diye` is
+also a word of its own and is left out, and so is `yiyecek` ("food").
+
 ## What the reader accepts
 
 The build script has its own small reader for these files instead of a full
 TOML library. It accepts:
 
-- `[[suffix]]` headers (in `index.toml`, only `files = [...]`),
+- `[[suffix]]` headers, or `[[exception]]` in a file of irregular forms (in
+  `index.toml`, only `files = [...]` and `exceptions = [...]`),
 - one `key = value` per line,
 - values that are strings in double or single quotes, whole numbers,
   `true` or `false`, or lists of strings (a list may run over several lines
@@ -116,7 +147,7 @@ entry.
    ```bash
    cargo build --release -p oz-cli
    python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-       --stemmer target/release/oz --threshold 0.71
+       --stemmer target/release/oz --threshold 0.91
    ```
 
 A new suffix also cuts words that only happen to end in the same letters, so a

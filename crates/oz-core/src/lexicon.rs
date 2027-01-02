@@ -20,6 +20,9 @@
 //! When several stems in one layer are known, the choice prefers a suffix that fits the root's
 //! word class (a noun suffix on a noun, a verb suffix on a verb), then the stem as written over a
 //! changed shape, then the longer suffix.
+//!
+//! Loanwords marked in the list as taking front-vowel suffixes (`saat`, `hal`, `gol`) also accept
+//! a front suffix vowel after their back last vowel: `saatte` gives `saat`, `haline` gives `hal`.
 
 use crate::types::Suffix;
 
@@ -45,7 +48,8 @@ mod imp {
 
     use super::Found;
     use crate::harmony::{is_vowel, vowel_features, VowelKind};
-    use crate::suffix::{strips, Strip};
+    use crate::order::may_end_word;
+    use crate::suffix::{strips_and_front_harmony, Strip};
     use crate::types::Suffix;
     use oz_dict::{kind, RootDict};
 
@@ -58,6 +62,8 @@ mod imp {
         Nominal,
         Verb,
         Any,
+        /// Fits any root, but ranks below a suffix that fits its root's class (see `fit`).
+        RankedBelow,
     }
 
     /// `None` for a label this module does not know (for example one added to the table later).
@@ -65,26 +71,32 @@ mod imp {
         Some(match label {
             "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Poss1pl" | "Poss2pl" | "Acc"
             | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg"
-            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Adv" => {
-                Needs::Nominal
-            }
+            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" => Needs::Nominal,
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
             | "VerbNoun" => Needs::Verb,
+            // The entries of late-entries.toml.
+            "Rel" | "CopPast" | "CopCond" | "CopEv" => Needs::Nominal,
+            "PartDIk" | "Abil" | "ConvIp" | "PartAn" | "Impot" | "ImpotProg" | "NegProg"
+            | "Opt1pl" => Needs::Verb,
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).
-            "P1sg" | "P2sg" => Needs::Any,
+            "P1sg" | "P2sg" | "CopKen" => Needs::Any,
+            // Long units that would otherwise cut a root ending in the same letters: a plain case
+            // ending that fits the root wins over them (oyun+da, not oy+unda).
+            "Poss3Case" | "Equ" => Needs::RankedBelow,
             _ => return None,
         })
     }
 
-    /// 0 = the suffix fits the root's class, 1 = unknown label, 2 = it does not fit.
+    /// 0 = the suffix fits the root's class, 1 = ranked below or unknown label, 2 = it does not
+    /// fit.
     fn fit(label: &str, kinds: u8) -> u8 {
         let ok = match needs(label) {
             Some(Needs::Nominal) => kinds & (kind::NOMINAL | kind::PROPER | kind::CLOSED) != 0,
             Some(Needs::Verb) => kinds & kind::VERB != 0,
             Some(Needs::Any) => true,
-            None => return 1,
+            Some(Needs::RankedBelow) | None => return 1,
         };
         if ok {
             0
@@ -204,15 +216,58 @@ mod imp {
         score: Score,
     }
 
+    /// The strips of one stem: those that pass vowel harmony, then those that pass it only when
+    /// the stem is a root marked [`kind::FRONT_HARMONY`] (`saat+te`, `hal+i`).
+    struct NodeStrips<'a> {
+        plain: Vec<Strip<'a>>,
+        front: Vec<Strip<'a>>,
+    }
+
+    /// `whole_word`: `word` is the whole word, so only a suffix that may end a word can be removed
+    /// from it (see [`may_end_word`]).
+    fn node_strips<'a>(dict: &RootDict, word: &'a str, whole_word: bool) -> NodeStrips<'a> {
+        let mut node = NodeStrips {
+            plain: vec![],
+            front: vec![],
+        };
+        for (s, front) in strips_and_front_harmony(word) {
+            if whole_word && !may_end_word(s.label) {
+                continue;
+            }
+            if front {
+                node.front.push(s);
+            } else if !y_belongs_to_root(dict, &s) {
+                node.plain.push(s);
+            }
+        }
+        node
+    }
+
+    /// Copula endings that take a buffer y after a vowel: `hasta+ydı`, `hasta+ymış`,
+    /// `hasta+ysa`, `hasta+yken`.
+    const COPULA_Y: &[&str] = &["CopPast", "CopEv", "CopCond", "CopKen"];
+
+    /// `true` when the y of a copula form belongs to the root: `kolay+dı`, not `kola+ydı`; `şey+di`,
+    /// not `şe+ydi`. The y is a buffer only if the stem with y is not a root itself. Closed-class
+    /// words keep the copula reading (`o+ydu`, `ne+ydi`; `oy` and `ney` are roots too).
+    fn y_belongs_to_root(dict: &RootDict, s: &Strip) -> bool {
+        if !COPULA_Y.contains(&s.label) || !s.form.starts_with('y') {
+            return false;
+        }
+        let with_y = dict.kinds(&format!("{}y", s.stem));
+        with_y != 0 && dict.kinds(s.stem) & kind::CLOSED == 0
+    }
+
     /// Best known root reachable from `node` with one strip, if any.
     fn best_step(
         dict: &RootDict,
-        node_strips: &[Strip],
+        node: &NodeStrips,
         allow: impl Fn(&Strip, u8) -> bool,
     ) -> Option<Step> {
         let mut best: Option<Step> = None;
         let mut buf = Vec::new();
-        for s in node_strips {
+        let all = node.plain.iter().map(|s| (s, false));
+        for (s, front) in all.chain(node.front.iter().map(|s| (s, true))) {
             shapes(dict, s, &mut buf);
             for shape in buf.drain(..) {
                 // Skip the lookup when even a perfect class fit could not beat the best so far.
@@ -224,7 +279,7 @@ mod imp {
                     continue;
                 }
                 let kinds = dict.kinds(&shape.text);
-                if kinds == 0 || !allow(s, kinds) {
+                if kinds == 0 || (front && kinds & kind::FRONT_HARMONY == 0) || !allow(s, kinds) {
                     continue;
                 }
                 let score = (fit(s.label, kinds), shape.rank, len_key);
@@ -254,7 +309,7 @@ mod imp {
         // the right class. The default mode keeps the first known word (`kitaplık`, `evli`).
         let reduce_layers = if aggressive { max_layers } else { 0 };
         for _ in 0..reduce_layers {
-            let here: Vec<Strip> = strips(&stem).collect();
+            let here = node_strips(dict, &stem, suffixes.is_empty());
             let step = best_step(dict, &here, |s, rest| {
                 REDUCIBLE.iter().any(|&(label, word_kind, rest_kind)| {
                     s.label == label && kinds & word_kind != 0 && rest & rest_kind != 0
@@ -282,9 +337,11 @@ mod imp {
     fn search(dict: &RootDict, word: &str, max_layers: usize) -> Option<(String, u8, Vec<Suffix>)> {
         let mut layer: Vec<(String, Vec<Suffix>)> = vec![(word.to_owned(), vec![])];
         let mut seen = 1;
-        for _ in 0..max_layers {
-            let layer_strips: Vec<Vec<Strip>> =
-                layer.iter().map(|(n, _)| strips(n).collect()).collect();
+        for depth in 0..max_layers {
+            let layer_strips: Vec<NodeStrips> = layer
+                .iter()
+                .map(|(n, _)| node_strips(dict, n, depth == 0))
+                .collect();
 
             // Best step over the whole layer, with the path of the stem it was taken from.
             let mut best: Option<(Step, &Vec<Suffix>)> = None;
@@ -301,9 +358,10 @@ mod imp {
                 return Some((step.root, step.kinds, path));
             }
 
+            // A front-harmony strip always ends on a known root, so it never leads further.
             let mut next: Vec<(String, Vec<Suffix>)> = vec![];
-            for ((_, path), node_strips) in layer.iter().zip(&layer_strips) {
-                for s in node_strips {
+            for ((_, path), node) in layer.iter().zip(&layer_strips) {
+                for s in &node.plain {
                     if seen < MAX_NODES && !next.iter().any(|(n, _)| n == s.stem) {
                         let mut p = path.clone();
                         p.push(suffix(s));
@@ -371,6 +429,24 @@ mod tests {
         assert_eq!(stem("okuyacak").as_deref(), Some("oku"));
         assert_eq!(stem("söylüyor").as_deref(), Some("söyle"));
         assert_eq!(stem("gidiyor").as_deref(), Some("git"));
+    }
+
+    #[test]
+    fn front_harmony_loans_take_front_suffixes() {
+        assert_eq!(stem("saatte").as_deref(), Some("saat"));
+        assert_eq!(stem("golü").as_deref(), Some("gol"));
+        // only on marked roots: kitap takes back suffixes only
+        assert_ne!(stem("kitapte").as_deref(), Some("kitap"));
+    }
+
+    #[test]
+    fn copula_y_is_part_of_a_root_that_ends_in_y() {
+        // kolay, şey and saray end in y; kola, şe and sara are roots too
+        assert_eq!(stem("saraydı").as_deref(), Some("saray"));
+        assert_eq!(stem("kolaysa").as_deref(), Some("kolay"));
+        // closed-class words keep the copula reading although oy and ney are roots
+        assert_eq!(stem("oydu").as_deref(), Some("o"));
+        assert_eq!(stem("neydi").as_deref(), Some("ne"));
     }
 
     #[test]

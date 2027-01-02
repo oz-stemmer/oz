@@ -26,6 +26,9 @@ enum Slot {
     Voice,
     /// The negative `-mA`, which is also the verbal noun (`okuma`).
     Negative,
+    /// The ability suffix `-(y)Abil`: after voice and the negative, before tense
+    /// (`ol+ma+yabil+ir`), and before the negative of a verbal noun (`yap+abil+me+mek`).
+    Ability,
     /// Tense, mood and the other verb-only endings: `-Iyor`, `-Ir`, `-mAz`, `-mAlI`,
     /// `-ArAk`, `-IncA`, `-Irken`. As verb endings they take no case or possessive ending.
     /// Words such as `gelir`, `yazar`, `çıkmaz` that do are nouns of their own; telling
@@ -36,6 +39,12 @@ enum Slot {
     Participle,
     /// The agent noun `-(y)IcI`, made from a verb.
     VerbToNoun,
+    /// The relative `-ki`, after a locative or genitive (`ev+de+ki`, `sen+in+ki`). The word is a
+    /// noun again after it (`ev+de+ki+ler`).
+    Relative,
+    /// The equative `-CA`, after a noun, a plural, a possessive or the participle `-DIk`
+    /// (`kısa+ca`, `yıl+lar+ca`, `kendi+n+ce`, `aç+tık+ça`).
+    Equative,
 }
 
 /// The places a suffix can take in the word. Most labels have one; `Caus` has two,
@@ -44,7 +53,8 @@ enum Slot {
 fn slots(label: &str) -> &'static [Slot] {
     use Slot::*;
     match label {
-        "Acc" | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" => &[Case],
+        // Poss3Case is the possessive, the pronominal n and a case ending in one (yan+ı+n+da).
+        "Acc" | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "Poss3Case" => &[Case],
         "Poss1sg" | "Poss2sg" | "Poss3sg" | "Poss1pl" | "Poss2pl" => &[Poss],
         "Plural" | "P3pl" => &[Plural],
         "NomVerb1sg" | "NomVerb2sg" | "NomVerb1pl" | "P1sg" | "P2sg" | "P1pl" | "P2pl" => &[Person],
@@ -53,8 +63,21 @@ fn slots(label: &str) -> &'static [Slot] {
         "Caus" => &[Voice, Copula],
         "Pass" | "Refl" | "Recip" => &[Voice],
         "Neg" => &[Negative],
+        "Abil" => &[Ability],
         "VerbAgent" => &[VerbToNoun],
-        "Inf" | "Fut" => &[Participle],
+        "Rel" => &[Relative],
+        "Equ" => &[Equative],
+        "Inf" | "Fut" | "PartDIk" => &[Participle],
+        "ConvIp" => &[Tense],
+        "CopPast" => &[Copula],
+        "PartAn" => &[Participle],
+        "CopKen" => &[Copula],
+        "CopCond" => &[Copula],
+        "Impot" => &[Negative],
+        "ImpotProg" => &[Tense],
+        "NegProg" => &[Tense],
+        "Opt1pl" => &[Tense],
+        "CopEv" => &[Copula],
         // Prog, AorPos, AorNeg, Nec, GerDiv, GerWhen, GerWhile and any label added
         // later: treat as a verb-only ending.
         _ => &[Tense],
@@ -74,12 +97,19 @@ fn slot_may_precede(inner: Slot, outer: Slot, verbal: bool) -> bool {
         Person | Copula => true,
         // A case or possessive ending needs a noun before it: a bare verb stem or a
         // finite verb ending (`-Iyor`, `-DI`, `-sA` ...) cannot stand there.
-        Case => !matches!(inner, Case | Voice | Tense | Copula),
-        Poss => !matches!(inner, Case | Poss | Voice | Tense | Copula),
-        Plural => !matches!(inner, Case | Poss | Plural | Voice),
+        Case => !matches!(inner, Case | Voice | Ability | Tense | Copula),
+        Poss => !matches!(inner, Case | Poss | Voice | Ability | Tense | Copula),
+        Plural => !matches!(inner, Case | Poss | Plural | Voice | Ability),
         NounDerivation => matches!(inner, NounDerivation | VerbToNoun),
-        VerbToNoun | Tense | Participle => matches!(inner, Voice | Negative),
-        Negative | Voice => inner == Voice,
+        VerbToNoun | Tense | Participle => matches!(inner, Voice | Negative | Ability),
+        Negative => matches!(inner, Voice | Ability),
+        Ability => matches!(inner, Voice | Negative),
+        Relative => inner == Case,
+        Equative => matches!(
+            inner,
+            Plural | Poss | NounDerivation | VerbToNoun | Participle
+        ),
+        Voice => inner == Voice,
     }
 }
 
@@ -99,9 +129,23 @@ pub fn may_precede_after(inner: &str, outer: &str, stem: &str) -> bool {
         .any(|&i| slots(outer).iter().any(|&o| slot_may_precede(i, o, verbal)))
 }
 
+/// May a suffix labelled `label` be the last suffix of a word? Inability `-(y)AmA` may not:
+/// another suffix always follows it (`yap+ama+dı`, `yap+ama+z`), so a word that ends in `-ama`
+/// or `-eme` is a verbal noun or a noun (`ara+ma`, `kanama`).
+pub fn may_end_word(label: &str) -> bool {
+    label != "Impot"
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn inability_never_ends_a_word() {
+        assert!(!may_end_word("Impot"));
+        assert!(may_end_word("ImpotProg")); // bul+amıyor
+        assert!(may_end_word("PastDef"));
+    }
 
     #[test]
     fn noun_order_plural_possessive_case() {
@@ -157,6 +201,33 @@ mod tests {
         assert!(!may_precede_after("Acc", "PastDef", "oku"));
         assert!(may_precede_after("Neg", "PastDef", "gelme")); // gel+me+di
         assert!(may_precede_after("Pass", "PastEv", "yapıl")); // yap+ıl+mış
+    }
+
+    #[test]
+    fn ability_sits_between_negative_and_tense() {
+        assert!(may_precede("Neg", "Abil")); // ol+ma+yabil+ir
+        assert!(may_precede("Abil", "AorPos")); // yap+abil+ir
+        assert!(may_precede("Abil", "Neg")); // yap+abil+me+mek
+        assert!(may_precede("Pass", "Abil")); // yap+ıl+abil+ir
+        assert!(!may_precede("Abil", "Loc")); // no case right after -(y)Abil
+        assert!(!may_precede("Loc", "Abil"));
+    }
+
+    #[test]
+    fn relative_ki_follows_a_case_and_takes_noun_endings() {
+        assert!(may_precede("Loc", "Rel")); // ev+de+ki
+        assert!(may_precede("Gen", "Rel")); // sen+in+ki
+        assert!(!may_precede("Plural", "Rel"));
+        assert!(may_precede("Rel", "Plural")); // ev+de+ki+ler
+        assert!(!may_precede("Rel", "Rel"));
+    }
+
+    #[test]
+    fn equative_follows_nouns_plurals_and_the_participle() {
+        assert!(may_precede("Plural", "Equ")); // yıl+lar+ca
+        assert!(may_precede("PartDIk", "Equ")); // aç+tık+ça
+        assert!(!may_precede("Loc", "Equ"));
+        assert!(!may_precede("Prog", "Equ"));
     }
 
     #[test]

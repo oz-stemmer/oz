@@ -1,5 +1,5 @@
 use crate::allomorph::{short_ending_fits, sound_fits_stem};
-use crate::harmony::{last_vowel, roundness_ok, vowel_features, HarmonyReq};
+use crate::harmony::{last_vowel, roundness_ok, vowel_features, HarmonyReq, VowelKind};
 
 /// Broad morphological class of a suffix.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -82,15 +82,36 @@ pub struct Strip<'a> {
 /// The dictionary search (`lexicon.rs`) uses these and checks each stem against the root list.
 /// The rules alone ([`strip_one_where`]) also limit the short person endings `-m`, `-n`, `-k`.
 pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
+    strips_and_front_harmony(word).filter_map(|(strip, front)| (!front).then_some(strip))
+}
+
+/// Every suffix that [`strips`] rejects only because a front suffix vowel follows a back stem
+/// vowel, and that fits otherwise: `saat+te`, `hal+i`, `gol+ü`. A few loanwords take front-vowel
+/// suffixes in this way; the root list marks them (`oz_dict::kind::FRONT_HARMONY`), and the
+/// root-list search keeps these strips only when the stem is such a root.
+#[cfg(test)]
+pub(crate) fn front_harmony_strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
+    strips_and_front_harmony(word).filter_map(|(strip, front)| front.then_some(strip))
+}
+
+/// [`strips`] and [`front_harmony_strips`] in one pass over the table, in table order; the flag
+/// is `true` for a front-harmony strip.
+pub(crate) fn strips_and_front_harmony(word: &str) -> impl Iterator<Item = (Strip<'_>, bool)> + '_ {
     SUFFIX_TABLE.iter().flat_map(move |def| {
         def.forms
             .iter()
-            .filter_map(move |&form| accept(word, def, form))
-            .filter(move |strip| fits_by_sound(def, strip))
+            .filter_map(move |&form| accept_any(word, def, form))
+            .filter(move |(strip, _)| fits_by_sound(def, strip))
     })
 }
 
 fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Strip<'a>> {
+    accept_any(word, def, form).and_then(|(strip, front)| (!front).then_some(strip))
+}
+
+/// The checks of [`accept`], and of front harmony: the flag is `true` when the form fails vowel
+/// harmony only because its first vowel is front and the stem's last vowel is back.
+fn accept_any<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<(Strip<'a>, bool)> {
     if !ends_with(word, form) {
         return None;
     }
@@ -107,17 +128,27 @@ fn accept<'a>(word: &'a str, def: &SuffixDef, form: &'static str) -> Option<Stri
     // Vowel harmony check: compare last vowel of candidate vs first vowel of suffix.
     // Voicing-assimilated locative/ablative (te/ta/de/da) are separate allomorphs in the table.
     let stem_last_v = last_vowel(candidate);
+    let mut front = false;
     if let Some(sv) = form.chars().find(|&c| crate::harmony::is_vowel(c)) {
-        if !crate::harmony::harmony_ok(stem_last_v, vowel_features(sv), def.harmony) {
-            return None;
+        let suffix_v = vowel_features(sv);
+        if !crate::harmony::harmony_ok(stem_last_v, suffix_v, def.harmony) {
+            front = def.harmony != HarmonyReq::Any
+                && stem_last_v.kind == VowelKind::Back
+                && suffix_v.kind == VowelKind::Front;
+            if !front {
+                return None;
+            }
         }
     }
 
-    Some(Strip {
-        stem: candidate,
-        label: def.label,
-        form,
-    })
+    Some((
+        Strip {
+            stem: candidate,
+            label: def.label,
+            form,
+        },
+        front,
+    ))
 }
 
 /// The checks that [`strips`] adds, for the root-list search and the rules alike: rounding
@@ -190,6 +221,20 @@ pub fn strip_one_where(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn front_harmony_strips_are_only_the_turned_ones() {
+        let turned: Vec<(&str, &str)> = front_harmony_strips("saatte")
+            .map(|s| (s.stem, s.form))
+            .collect();
+        assert!(turned.contains(&("saat", "te")));
+        assert!(!strips("saatte").any(|s| s.stem == "saat"));
+        // a back suffix after a back stem is a normal strip, not a turned one
+        assert!(!front_harmony_strips("saatta").any(|s| s.stem == "saat"));
+        // rounding and the sound rules still apply: gol+ü, never gol+i
+        assert!(front_harmony_strips("golü").any(|s| s.stem == "gol"));
+        assert!(!front_harmony_strips("goli").any(|s| s.stem == "gol"));
+    }
 
     #[test]
     fn strip_plural_lar() {

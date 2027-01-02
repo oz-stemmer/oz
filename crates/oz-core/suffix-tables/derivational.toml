@@ -50,12 +50,4 @@ buffer  = "None"
 min_stem_syllables = 1
 enabled = false
 
-[[suffix]]
-label   = "Adv"
-class   = "Derivational"
-surface = "CA"
-forms   = ["ca", "ce"]
-harmony = "MatchBackness"
-buffer  = "None"
-min_stem_syllables = 1
-enabled = false
+# -CA is the Equ entry in late-entries.toml.

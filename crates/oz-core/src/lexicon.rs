@@ -70,12 +70,14 @@ mod imp {
         Some(match label {
             "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Poss1pl" | "Poss2pl" | "Acc"
             | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg"
-            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Rel" | "CopPast"
-            | "CopCond" => Needs::Nominal,
+            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" => Needs::Nominal,
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
-            | "VerbNoun" | "PartDIk" | "Abil" | "ConvIp" | "PartAn" | "Impot" | "NegProg" => {
+            | "VerbNoun" => Needs::Verb,
+            // The entries of late-entries.toml.
+            "Rel" | "CopPast" | "CopCond" => Needs::Nominal,
+            "PartDIk" | "Abil" | "ConvIp" | "PartAn" | "Impot" | "NegProg" | "Opt1pl" => {
                 Needs::Verb
             }
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).

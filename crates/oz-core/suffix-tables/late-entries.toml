@@ -202,3 +202,15 @@ forms   = ["mıyor", "miyor", "muyor", "müyor"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The optative 1st person plural -(y)AlIm: gel+elim, sus+alım, oku+yalım.
+# Its I follows the A, so it is ı or i. Nothing follows it. It needs a verb
+# root; nouns that end in the same letters (yalım, salım) stay whole.
+[[suffix]]
+label   = "Opt1pl"
+class   = "VerbInflection"
+surface = "(y)AlIm"
+forms   = ["yalım", "yelim", "alım", "elim"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

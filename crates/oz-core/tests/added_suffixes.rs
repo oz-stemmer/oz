@@ -333,3 +333,16 @@ fn question_particle_mi() {
         ("mide", "mide"),
     ]);
 }
+
+#[test]
+fn optative_alim() {
+    check(&[
+        ("susalım", "sus"),
+        ("keselim", "kes"),
+        ("gelelim", "gel"),
+        ("dönelim", "dön"),
+        ("içelim", "iç"),
+        ("yalım", "yalım"),
+        ("salım", "salım"),
+    ]);
+}

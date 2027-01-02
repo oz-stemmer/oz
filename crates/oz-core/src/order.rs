@@ -75,6 +75,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "CopCond" => &[Copula],
         "Impot" => &[Negative],
         "NegProg" => &[Tense],
+        "Opt1pl" => &[Tense],
         // Prog, AorPos, AorNeg, Nec, GerDiv, GerWhen, GerWhile and any label added
         // later: treat as a verb-only ending.
         _ => &[Tense],

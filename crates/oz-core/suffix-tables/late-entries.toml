@@ -86,3 +86,18 @@ forms   = ["yacağ", "yeceğ", "acağ", "eceğ"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The relative -ki: ev+de+ki, yan+ı+n+da+ki, sen+in+ki, yarın+ki, önce+ki.
+# It follows only a locative -DA, a stem ending in n (the genitive, and time
+# words such as yarın) or one of a short list of time and place words; that
+# check is in `src/allomorph.rs`. So etki, mesleki and türkü stay whole.
+# The form kü appears only after ü (dün+kü, bugün+kü). It needs a noun-like
+# root.
+[[suffix]]
+label   = "Rel"
+class   = "NounInflection"
+surface = "ki"
+forms   = ["ki", "kü"]
+harmony = "Any"
+buffer  = "None"
+min_stem_syllables = 1

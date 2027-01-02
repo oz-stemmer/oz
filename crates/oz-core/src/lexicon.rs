@@ -67,7 +67,7 @@ mod imp {
         Some(match label {
             "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Poss1pl" | "Poss2pl" | "Acc"
             | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg"
-            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Adv" => {
+            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Adv" | "Rel" => {
                 Needs::Nominal
             }
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"

@@ -123,3 +123,19 @@ fn future_and_participle_acak_before_a_vowel() {
         ("giyeceği", "giyecek"),
     ]);
 }
+
+#[test]
+fn relative_ki_after_a_case_or_a_time_word() {
+    check(&[
+        ("yanımdaki", "yan"),
+        ("karşısındaki", "karşı"),
+        ("arkasındaki", "arka"),
+        ("alandaki", "alan"),
+        ("çevremizdeki", "çevre"),
+        ("ellerindeki", "el"),
+        // ki that is not the suffix
+        ("mesleki", "mesleki"),
+        ("etki", "etki"),
+        ("türkü", "türkü"),
+    ]);
+}

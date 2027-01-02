@@ -16,6 +16,31 @@ pub fn is_voiceless(c: char) -> bool {
 /// endings `-m`, `-n` and `-k` follow (`geldim`, `gelsen`, `geldik`).
 const PAST_OR_CONDITIONAL: &[&str] = &["di", "dı", "du", "dü", "ti", "tı", "tu", "tü", "se", "sa"];
 
+/// Time and place words that take the relative `-ki` directly (`önce+ki`, `şimdi+ki`). Stems
+/// that end in a locative `-DA` or in n take it too (`ev+de+ki`, `sen+in+ki`, `yarın+ki`).
+const KI_WORDS: &[&str] = &[
+    "akşam",
+    "aşağı",
+    "beri",
+    "bugün",
+    "bura",
+    "dışarı",
+    "dün",
+    "geri",
+    "ileri",
+    "içeri",
+    "ora",
+    "sabah",
+    "sonra",
+    "yarın",
+    "yukarı",
+    "zaman",
+    "önce",
+    "öte",
+    "şimdi",
+    "şura",
+];
+
 /// May the suffix form `form` (from the table entry `label`) follow the stem `stem`?
 ///
 /// This is every check below. The rules use it when no known root guides the split.
@@ -63,6 +88,16 @@ pub fn sound_fits_stem(label: &str, form: &str, stem: &str) -> bool {
         't' | 'ç' if !is_voiceless(last) => return false,
         'd' | 'c' if is_voiceless(last) => return false,
         _ => {}
+    }
+
+    // The relative -ki follows a locative, a stem in n (genitive, yarın) or a time or place word.
+    // Its form kü follows ü only (dün+kü, bugün+kü).
+    if label == "Rel" {
+        let after_case = ["da", "de", "ta", "te", "n"]
+            .iter()
+            .any(|e| stem.ends_with(e));
+        let rounded_ok = form != "kü" || last_vowel(stem) == vowel_features('ü');
+        return (after_case || KI_WORDS.contains(&stem)) && rounded_ok;
     }
 
     // The 1st and 2nd person plural possessives lose their first vowel after a vowel:
@@ -148,6 +183,18 @@ mod tests {
         assert!(!form_fits_stem("P2sg", "n", "insa")); // in+sa breaks harmony
         assert!(!form_fits_stem("P1pl", "k", "prati")); // no t after a vowel: pratik
         assert!(form_fits_stem("P1pl", "k", "yaptı")); // yap+tı+k
+    }
+
+    #[test]
+    fn relative_ki_after_a_case_or_a_time_word() {
+        assert!(form_fits_stem("Rel", "ki", "evde")); // ev+de+ki
+        assert!(form_fits_stem("Rel", "ki", "senin")); // sen+in+ki
+        assert!(form_fits_stem("Rel", "ki", "önce")); // önce+ki
+        assert!(form_fits_stem("Rel", "kü", "bugün")); // bugün+kü
+        assert!(!form_fits_stem("Rel", "ki", "et")); // etki is one word
+        assert!(!form_fits_stem("Rel", "ki", "mesle")); // mesleki is one word
+        assert!(!form_fits_stem("Rel", "kü", "tür")); // türkü is one word
+        assert!(!form_fits_stem("Rel", "kü", "evde"));
     }
 
     #[test]

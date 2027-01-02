@@ -39,6 +39,9 @@ enum Slot {
     Participle,
     /// The agent noun `-(y)IcI`, made from a verb.
     VerbToNoun,
+    /// The relative `-ki`, after a locative or genitive (`ev+de+ki`, `sen+in+ki`). The word is a
+    /// noun again after it (`ev+de+ki+ler`).
+    Relative,
 }
 
 /// The places a suffix can take in the word. Most labels have one; `Caus` has two,
@@ -59,6 +62,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "Neg" => &[Negative],
         "Abil" => &[Ability],
         "VerbAgent" => &[VerbToNoun],
+        "Rel" => &[Relative],
         "Inf" | "Fut" | "PartDIk" => &[Participle],
         "ConvIp" => &[Tense],
         // Prog, AorPos, AorNeg, Nec, GerDiv, GerWhen, GerWhile and any label added
@@ -87,6 +91,7 @@ fn slot_may_precede(inner: Slot, outer: Slot, verbal: bool) -> bool {
         VerbToNoun | Tense | Participle => matches!(inner, Voice | Negative | Ability),
         Negative => matches!(inner, Voice | Ability),
         Ability => matches!(inner, Voice | Negative),
+        Relative => inner == Case,
         Voice => inner == Voice,
     }
 }
@@ -175,6 +180,15 @@ mod tests {
         assert!(may_precede("Pass", "Abil")); // yap+ıl+abil+ir
         assert!(!may_precede("Abil", "Loc")); // no case right after -(y)Abil
         assert!(!may_precede("Loc", "Abil"));
+    }
+
+    #[test]
+    fn relative_ki_follows_a_case_and_takes_noun_endings() {
+        assert!(may_precede("Loc", "Rel")); // ev+de+ki
+        assert!(may_precede("Gen", "Rel")); // sen+in+ki
+        assert!(!may_precede("Plural", "Rel"));
+        assert!(may_precede("Rel", "Plural")); // ev+de+ki+ler
+        assert!(!may_precede("Rel", "Rel"));
     }
 
     #[test]

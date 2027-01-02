@@ -106,3 +106,20 @@ fn converb_ip() {
         ("küp", "küp"),
     ]);
 }
+
+#[test]
+fn future_and_participle_acak_before_a_vowel() {
+    check(&[
+        ("edeceğini", "et"),
+        ("öleceğimi", "öl"),
+        ("verileceğini", "ver"),
+        ("tanıyacağız", "tanı"),
+        ("bırakacağım", "bırak"),
+        ("etmeyeceğini", "et"),
+        // nouns, some made from this participle, are in the root list
+        ("bacağı", "bacak"),
+        ("içeceği", "içecek"),
+        ("yakacağı", "yakacak"),
+        ("giyeceği", "giyecek"),
+    ]);
+}

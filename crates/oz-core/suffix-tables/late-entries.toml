@@ -72,3 +72,17 @@ forms   = ["yıp", "yip", "yup", "yüp", "ıp", "ip", "up", "üp"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The future and participle -(y)AcAK before a vowel, where k becomes ğ:
+# ol+acağ+ı, yap+acağ+ım, oku+yacağ+ı+nı. The form before a consonant
+# (-(y)AcAk) is the Fut entry in verb-inflection.toml. Nouns made from this
+# participle (içecek, yakacak) are in the root list and are reached one layer
+# earlier, so they stay whole.
+[[suffix]]
+label   = "Fut"
+class   = "VerbInflection"
+surface = "(y)AcAğ"
+forms   = ["yacağ", "yeceğ", "acağ", "eceğ"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

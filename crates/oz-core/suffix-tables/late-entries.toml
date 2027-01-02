@@ -163,3 +163,15 @@ forms   = ["yken", "ken"]
 harmony = "Any"
 buffer  = "Y"
 min_stem_syllables = 1
+
+# The copula conditional -(y)sA after a vowel: hasta+ysa, evde+yse,
+# oynadı+ysa. After a consonant it is -sA, the Cond entry. It needs a
+# noun-like root; after a verb form the search goes on to the next layer.
+[[suffix]]
+label   = "CopCond"
+class   = "NominalVerb"
+surface = "(y)sA"
+forms   = ["ysa", "yse"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1

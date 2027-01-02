@@ -264,3 +264,18 @@ fn copula_ken() {
         ("manken", "manken"),
     ]);
 }
+
+#[test]
+fn copula_conditional_ysa_after_a_vowel() {
+    check(&[
+        ("tekneyse", "tekne"),
+        ("oynadıysa", "oyna"),
+        ("olduysa", "ol"),
+        ("yaptıysan", "yap"),
+        ("evdeyse", "ev"),
+        ("hastaysa", "hasta"),
+        // the y belongs to the root
+        ("şeyse", "şey"),
+        ("saraysa", "saray"),
+    ]);
+}

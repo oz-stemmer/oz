@@ -70,9 +70,8 @@ mod imp {
         Some(match label {
             "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Poss1pl" | "Poss2pl" | "Acc"
             | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg"
-            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Adv" | "Rel" => {
-                Needs::Nominal
-            }
+            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Adv" | "Rel"
+            | "CopPast" => Needs::Nominal,
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
@@ -220,11 +219,28 @@ mod imp {
         front: Vec<Strip<'a>>,
     }
 
-    fn node_strips(word: &str) -> NodeStrips<'_> {
+    fn node_strips<'a>(dict: &RootDict, word: &'a str) -> NodeStrips<'a> {
         NodeStrips {
-            plain: strips(word).collect(),
+            plain: strips(word)
+                .filter(|s| !y_belongs_to_root(dict, s))
+                .collect(),
             front: front_harmony_strips(word).collect(),
         }
+    }
+
+    /// Copula endings that take a buffer y after a vowel: `hasta+ydı`, `hasta+ymış`,
+    /// `hasta+ysa`, `hasta+yken`.
+    const COPULA_Y: &[&str] = &["CopPast", "CopEv", "CopCond", "CopKen"];
+
+    /// `true` when the y of a copula form belongs to the root: `kolay+dı`, not `kola+ydı`; `şey+di`,
+    /// not `şe+ydi`. The y is a buffer only if the stem with y is not a root itself. Closed-class
+    /// words keep the copula reading (`o+ydu`, `ne+ydi`; `oy` and `ney` are roots too).
+    fn y_belongs_to_root(dict: &RootDict, s: &Strip) -> bool {
+        if !COPULA_Y.contains(&s.label) || !s.form.starts_with('y') {
+            return false;
+        }
+        let with_y = dict.kinds(&format!("{}y", s.stem));
+        with_y != 0 && dict.kinds(s.stem) & kind::CLOSED == 0
     }
 
     /// Best known root reachable from `node` with one strip, if any.
@@ -278,7 +294,7 @@ mod imp {
         // the right class. The default mode keeps the first known word (`kitaplık`, `evli`).
         let reduce_layers = if aggressive { max_layers } else { 0 };
         for _ in 0..reduce_layers {
-            let here = node_strips(&stem);
+            let here = node_strips(dict, &stem);
             let step = best_step(dict, &here, |s, rest| {
                 REDUCIBLE.iter().any(|&(label, word_kind, rest_kind)| {
                     s.label == label && kinds & word_kind != 0 && rest & rest_kind != 0
@@ -307,7 +323,8 @@ mod imp {
         let mut layer: Vec<(String, Vec<Suffix>)> = vec![(word.to_owned(), vec![])];
         let mut seen = 1;
         for _ in 0..max_layers {
-            let layer_strips: Vec<NodeStrips> = layer.iter().map(|(n, _)| node_strips(n)).collect();
+            let layer_strips: Vec<NodeStrips> =
+                layer.iter().map(|(n, _)| node_strips(dict, n)).collect();
 
             // Best step over the whole layer, with the path of the stem it was taken from.
             let mut best: Option<(Step, &Vec<Suffix>)> = None;
@@ -398,6 +415,16 @@ mod tests {
         assert_eq!(stem("golü").as_deref(), Some("gol"));
         // only on marked roots: kitap takes back suffixes only
         assert_ne!(stem("kitapte").as_deref(), Some("kitap"));
+    }
+
+    #[test]
+    fn copula_y_is_part_of_a_root_that_ends_in_y() {
+        // kolay, şey and saray end in y; kola, şe and sara are roots too
+        assert_eq!(stem("saraydı").as_deref(), Some("saray"));
+        assert_eq!(stem("kolaysa").as_deref(), Some("kolay"));
+        // closed-class words keep the copula reading although oy and ney are roots
+        assert_eq!(stem("oydu").as_deref(), Some("o"));
+        assert_eq!(stem("neydi").as_deref(), Some("ne"));
     }
 
     #[test]

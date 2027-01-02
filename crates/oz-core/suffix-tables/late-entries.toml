@@ -101,3 +101,16 @@ forms   = ["ki", "kü"]
 harmony = "Any"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The copula past -(y)DI after a vowel: hasta+ydı, iyi+ydi, kötü+ydü,
+# gelmeli+ydi. After a consonant the copula is -DI (ev+di), the PastDef
+# entry. It needs a noun-like root; after a verb form (gelmeli+ydi) the
+# search simply goes on to the next layer.
+[[suffix]]
+label   = "CopPast"
+class   = "NominalVerb"
+surface = "(y)DI"
+forms   = ["ydı", "ydi", "ydu", "ydü"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1

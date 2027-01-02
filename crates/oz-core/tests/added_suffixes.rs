@@ -155,3 +155,21 @@ fn loanwords_with_front_harmony() {
         ("kalıba", "kalıp"),
     ]);
 }
+
+#[test]
+fn copula_past_ydi_after_a_vowel() {
+    check(&[
+        ("gibiydi", "gibi"),
+        ("kişiydi", "kişi"),
+        ("adıydı", "ad"),
+        ("çekiciydi", "çekici"),
+        ("yazılıydı", "yazılı"),
+        ("oydu", "o"),
+        ("neydi", "ne"),
+        ("gelmeliydi", "gel"),
+        // the y belongs to the root: saray+dı, not sara+ydı
+        ("saraydı", "saray"),
+        ("günaydın", "günaydın"),
+        ("uyduruk", "uyduruk"),
+    ]);
+}

@@ -34,13 +34,13 @@ abanozgillerlen	V
 abanozgillerleş	V
 abanozlan	V
 abanozlaş	V
+abant	P
 abanî	N
 abanîlen	V
 abanîleş	V
 abar	V
 abart	V
 abartı	N
-abartılan	V
 abartılaş	V
 abat	N
 abatlan	V
@@ -147,6 +147,7 @@ abes	N
 abeslen	V
 abesleş	V
 abgun	P
+abhazca	P
 abhiz	P
 abi	N
 abide	N
@@ -319,9 +320,6 @@ acizleş	V
 acube	N
 acubelen	V
 acubeleş	V
-acul	N
-acullen	V
-aculleş	V
 acun	N
 acunlan	V
 acunlaş	V
@@ -358,7 +356,6 @@ acıkaralaş	V
 acıklı	N
 acıklılan	V
 acıklılaş	V
-acılan	V
 acılaş	V
 acımasız	N
 acımasızlan	V
@@ -555,6 +552,7 @@ adımsayarlaş	V
 adımölçer	N
 adımölçerlen	V
 adımölçerleş	V
+adıyaman	P
 aerobik	N
 aerobiklen	V
 aerobikleş	V
@@ -587,6 +585,7 @@ afaklaş	V
 afal	N
 afalla	V
 afallaş	V
+afar	P
 afaroz	N
 afarozlan	V
 afarozlaş	V
@@ -661,6 +660,8 @@ afra	N
 afralan	V
 afralaş	V
 afrika	P
+afrikaanca	P
+afrin	P
 afrodizyak	N
 afrodizyaklan	V
 afrodizyaklaş	V
@@ -679,6 +680,7 @@ afurlan	V
 afurlaş	V
 afuv	P
 afyon	NP
+afyonkarahisar	P
 afyonkeş	N
 afyonkeşlen	V
 afyonkeşleş	V
@@ -687,6 +689,7 @@ afyonlaş	V
 afşar	N
 afşarlan	V
 afşarlaş	V
+afşin	P
 ag	N
 aga	N
 agah	N
@@ -1108,11 +1111,12 @@ akdağmadeni	P
 akdemir	N
 akdemirlen	V
 akdemirleş	V
+akdeniz	P
 akdet	V
 akdiken	N
 akdikenlen	V
 akdikenleş	V
-akdoğan	N
+akdoğan	NP
 akdoğanlan	V
 akdoğanlaş	V
 akdut	N
@@ -1177,7 +1181,7 @@ akkorlaş	V
 akkuyruk	N
 akkuyruklan	V
 akkuyruklaş	V
-akkuş	N
+akkuş	NP
 akkuşlan	V
 akkuşlaş	V
 akköy	P
@@ -1220,9 +1224,6 @@ akmantar	N
 akmantarlan	V
 akmantarlaş	V
 akmar	P
-akmaz	N
-akmazlan	V
-akmazlaş	V
 akmer	P
 akne	N
 aknelen	V
@@ -1254,6 +1255,8 @@ akortlaş	V
 akpas	N
 akpaslan	V
 akpaslaş	V
+akpınar	P
+akra	P
 akraba	N
 akrabalan	V
 akrabalaş	V
@@ -1324,12 +1327,10 @@ aksat	V
 aksata	N
 aksatalan	V
 aksatalaş	V
-akse	N
 aksedir	N
 aksedirlen	V
 aksedirleş	V
 akseki	P
-akselen	V
 akselerasyon	N
 akselerasyonlan	V
 akselerasyonlaş	V
@@ -1339,7 +1340,6 @@ akselerograflaş	V
 akselerometre	N
 akselerometrelen	V
 akselerometreleş	V
-akseleş	V
 akseptans	N
 akseptanslan	V
 akseptanslaş	V
@@ -1380,7 +1380,7 @@ aksonlaş	V
 aksoğan	N
 aksoğanlan	V
 aksoğanlaş	V
-aksu	N
+aksu	NP
 aksulan	V
 aksulaş	V
 aksuna	N
@@ -1417,6 +1417,7 @@ aktarımlaş	V
 aktavşan	N
 aktavşanlan	V
 aktavşanlaş	V
+aktaş	P
 aktet	V
 aktif	N
 aktiflen	V
@@ -1487,9 +1488,6 @@ aktüeryalleş	V
 akupunktur	N
 akupunkturlan	V
 akupunkturlaş	V
-akur	N
-akurlan	V
-akurlaş	V
 akustik	N
 akustiklen	V
 akustikleş	V
@@ -1516,9 +1514,11 @@ akvaryumlan	V
 akvaryumlaş	V
 akyabalığı	N
 akyaka	P
+akyazı	P
 akyel	N
 akyellen	V
 akyelleş	V
+akyurt	P
 akyuvar	N
 akyuvarlan	V
 akyuvarlaş	V
@@ -1541,6 +1541,7 @@ akçakesme	N
 akçakesmelen	V
 akçakesmeleş	V
 akçakiraz	P
+akçakoca	P
 akçalan	V
 akçalaş	V
 akçar	P
@@ -1554,6 +1555,7 @@ akçöplemeleş	V
 akçıl	N
 akçıllan	V
 akçıllaş	V
+akören	P
 akü	N
 akülen	V
 aküleş	V
@@ -1571,7 +1573,6 @@ akıl	N
 akılalmaz	N
 akılalmazlan	V
 akılalmazlaş	V
-akılan	V
 akılaş	V
 akıldışı	N
 akıldışılan	V
@@ -1647,7 +1648,7 @@ alaboralaş	V
 alabros	N
 alabroslan	V
 alabroslaş	V
-alaca	N
+alaca	NP
 alacabalıkçıl	N
 alacabalıkçıllan	V
 alacabalıkçıllaş	V
@@ -1669,6 +1670,7 @@ alacamenekşeleş	V
 alacasansar	N
 alacasansarlan	V
 alacasansarlaş	V
+aladağ	P
 alafranga	N
 alafrangalan	V
 alafrangalaş	V
@@ -1763,7 +1765,7 @@ alazalan	V
 alazalaş	V
 alazla	V
 alazlaş	V
-alaçam	N
+alaçam	NP
 alaçamlan	V
 alaçamlaş	V
 alaçık	N
@@ -1815,7 +1817,6 @@ aldatmaca	N
 aldatmacalan	V
 aldatmacalaş	V
 aldatı	N
-aldatılan	V
 aldatılaş	V
 aldehit	N
 aldehitlen	V
@@ -1961,11 +1962,8 @@ alikadr	P
 alikıran	N
 alikıranlan	V
 alikıranlaş	V
-alil	N
 alilen	V
 alileş	V
-alillen	V
-alilleş	V
 alim	N
 alimallah	C
 alimane	N
@@ -2054,9 +2052,6 @@ allahüekber	C
 allahım	C
 allahısmarladık	C
 allak	C
-allame	N
-allamelen	V
-allameleş	V
 allaş	V
 allegretto	N
 allegrettolan	V
@@ -2074,6 +2069,7 @@ alman	P
 almanak	N
 almanaklan	V
 almanaklaş	V
+almanca	P
 almanya	P
 almatı	P
 almaç	N
@@ -2276,6 +2272,7 @@ altüst	N
 altüstlen	V
 altüstleş	V
 altı	C
+altıeylül	P
 altıgen	N
 altıgenlen	V
 altıgenleş	V
@@ -2294,6 +2291,7 @@ altınbaşlaş	V
 altıncı	C
 altıncılan	V
 altıncılaş	V
+altındağ	P
 altınekin	P
 altınlan	V
 altınlaş	V
@@ -2302,6 +2300,7 @@ altınoluklan	V
 altınoluklaş	V
 altınova	P
 altınsuyu	N
+altıntaş	P
 altıntop	N
 altıntoplan	V
 altıntoplaş	V
@@ -2363,7 +2362,6 @@ alçaklaş	V
 alçal	V
 alçalt	V
 alçaltı	N
-alçaltılan	V
 alçaltılaş	V
 alçarak	N
 alçaraklan	V
@@ -2576,6 +2574,7 @@ amentülen	V
 amentüleş	V
 amer	N
 amerika	P
+amerikalı	P
 amerikan	NP
 amerikanlan	V
 amerikanlaş	V
@@ -2623,6 +2622,7 @@ amforalan	V
 amforalaş	V
 amforlan	V
 amforlaş	V
+amharca	P
 amid	P
 amigo	N
 amigolan	V
@@ -2670,6 +2670,7 @@ amiyaneleş	V
 amlan	V
 amlaş	V
 amma	NC
+amman	P
 amme	N
 ammelen	V
 ammeleş	V
@@ -2755,6 +2756,7 @@ ampütasyon	N
 ampütasyonlan	V
 ampütasyonlaş	V
 amr	P
+amsterdam	P
 amudi	N
 amudilen	V
 amudileş	V
@@ -2801,6 +2803,7 @@ anadil	N
 anadili	N
 anadillen	V
 anadilleş	V
+anadolu	P
 anadut	N
 anadutlan	V
 anadutlaş	V
@@ -2894,6 +2897,7 @@ anamnezleş	V
 anamuhalefet	N
 anamuhalefetlen	V
 anamuhalefetleş	V
+anamur	P
 ananas	N
 ananaslan	V
 ananaslaş	V
@@ -3023,6 +3027,7 @@ andezitleş	V
 andiç	V
 andlan	V
 andlaş	V
+andorra	P
 android	N
 androidlen	V
 androidleş	V
@@ -3046,7 +3051,6 @@ andıklan	V
 andıklaş	V
 andır	V
 andırı	N
-andırılan	V
 andırılaş	V
 andırın	P
 andırış	N
@@ -3234,7 +3238,6 @@ anlamlan	V
 anlamlaş	V
 anlat	V
 anlatı	N
-anlatılan	V
 anlatılaş	V
 anlatım	N
 anlatımlan	V
@@ -3243,9 +3246,6 @@ anlayış	N
 anlayışlan	V
 anlayışlaş	V
 anlaş	V
-anlaşma	N
-anlaşmalan	V
-anlaşmalaş	V
 anlaşmazlık	N
 anlaşmazlıklan	V
 anlaşmazlıklaş	V
@@ -3262,9 +3262,6 @@ anlıkçılıklaş	V
 anlışanlı	N
 anlışanlılan	V
 anlışanlılaş	V
-anma	N
-anmalan	V
-anmalaş	V
 anmalık	N
 anmalıklan	V
 anmalıklaş	V
@@ -3337,10 +3334,12 @@ antagonlan	V
 antagonlaş	V
 antakya	P
 antalya	P
+antananarivo	P
 antant	N
 antantlan	V
 antantlaş	V
 antarktik	N
+antarktika	P
 antarktiklen	V
 antarktikleş	V
 antefleksiyon	N
@@ -3357,7 +3356,6 @@ anteritleş	V
 antet	N
 antetlen	V
 antetleş	V
-anti	N
 antialerjik	N
 antialerjiklen	V
 antialerjikleş	V
@@ -3445,8 +3443,6 @@ antikorlaş	V
 antikçağ	N
 antikçağlan	V
 antikçağlaş	V
-antilen	V
-antileş	V
 antilop	N
 antiloplan	V
 antiloplaş	V
@@ -3536,9 +3532,6 @@ antivirüslen	V
 antivirüsleş	V
 antlan	V
 antlaş	V
-antlaşma	N
-antlaşmalan	V
-antlaşmalaş	V
 antoloji	N
 antolojik	N
 antolojiklen	V
@@ -3639,7 +3632,6 @@ anı	N
 anık	N
 anıklan	V
 anıklaş	V
-anılan	V
 anılaş	V
 anımsa	V
 anında	N
@@ -3731,6 +3723,7 @@ aperitifleş	V
 aperiyodik	N
 aperiyodiklen	V
 aperiyodikleş	V
+apia	P
 apiko	N
 apikolan	V
 apikolaş	V
@@ -3879,6 +3872,7 @@ aradenizleş	V
 araf	NP
 araflan	V
 araflaş	V
+aragonca	P
 aragonit	N
 aragonitlen	V
 aragonitleş	V
@@ -3899,13 +3893,10 @@ arakîyelen	V
 arakîyeleş	V
 arala	V
 aralaş	V
-aralık	N
+aralık	NP
 aralıklan	V
 aralıklaş	V
 aram	P
-arama	N
-aramalan	V
-aramalaş	V
 aramcan	P
 aramdil	P
 aran	V
@@ -3921,10 +3912,8 @@ aranjmanlaş	V
 aranjör	N
 aranjörlen	V
 aranjörleş	V
-arantı	N
-arantılan	V
-arantılaş	V
 arap	NP
+arapgir	P
 arapkir	P
 araplan	V
 araplaş	V
@@ -3933,9 +3922,11 @@ arapsaçı	N
 arapsun	P
 arapsuyu	P
 arapzamkı	N
+arapça	P
 ararot	N
 ararotlan	V
 ararotlaş	V
+aras	P
 arasat	P
 arasta	N
 arastalan	V
@@ -3968,7 +3959,7 @@ arazlaş	V
 arazöz	N
 arazözlen	V
 arazözleş	V
-araç	N
+araç	NP
 araçlan	V
 araçlaş	V
 araürün	N
@@ -3978,17 +3969,13 @@ araşit	N
 araşitlen	V
 araşitleş	V
 araştır	V
-araştırma	N
 araştırmacı	N
 araştırmacılan	V
 araştırmacılaş	V
-araştırmalan	V
-araştırmalaş	V
 araştırman	N
 araştırmanlan	V
 araştırmanlaş	V
 araştırı	N
-araştırılan	V
 araştırılaş	V
 arbalet	N
 arbaletlen	V
@@ -4003,6 +3990,7 @@ arboretum	N
 arboretumlan	V
 arboretumlaş	V
 arda	N
+ardahan	P
 ardak	N
 ardaklan	V
 ardaklaş	V
@@ -4029,9 +4017,6 @@ ardış	V
 ardışık	N
 ardışıklan	V
 ardışıklaş	V
-ardışıl	N
-ardışıllan	V
-ardışıllaş	V
 ardışım	N
 ardışımlan	V
 ardışımlaş	V
@@ -4080,9 +4065,10 @@ arhavi	P
 ari	N
 arif	N
 arifane	N
-arife	N
+arife	NP
 arifelen	V
 arifeleş	V
+arifiye	P
 ariflen	V
 arifleş	V
 arilen	V
@@ -4250,7 +4236,9 @@ arnavut	P
 arnavutbiberi	N
 arnavutciğeri	N
 arnavutkaldırımı	N
+arnavutköy	P
 arnavutluk	P
+arnavutça	P
 arnika	N
 arnikalan	V
 arnikalaş	V
@@ -4342,6 +4330,7 @@ artkafalan	V
 artkafalaş	V
 artlan	V
 artlaş	V
+artova	P
 artrit	N
 artritlen	V
 artritleş	V
@@ -4354,6 +4343,7 @@ artsüreleş	V
 arttırım	N
 arttırımlan	V
 arttırımlaş	V
+artuklu	P
 artvin	P
 artzamanlı	N
 artzamanlılan	V
@@ -4368,7 +4358,6 @@ artıkdeğerlen	V
 artıkdeğerleş	V
 artıklan	V
 artıklaş	V
-artılan	V
 artılaş	V
 artım	N
 artımlan	V
@@ -4417,6 +4406,7 @@ arzuman	P
 arüsek	P
 arı	N
 arıbeyi	N
+arıburun	P
 arıcak	P
 arık	N
 arıklan	V
@@ -4497,6 +4487,7 @@ asallaş	V
 asamble	N
 asamblelen	V
 asambleleş	V
+asamca	P
 asansör	N
 asansörcü	N
 asansörcülen	V
@@ -4585,7 +4576,7 @@ ashab	P
 ashap	N
 ashaplan	V
 ashaplaş	V
-asi	N
+asi	NP
 aside	N
 asidelen	V
 asideleş	V
@@ -4665,6 +4656,7 @@ askıntılan	V
 askıntılaş	V
 asla	N
 aslan	N
+aslanapa	P
 aslanağzı	N
 aslanağzılan	V
 aslanağzılaş	V
@@ -4703,6 +4695,7 @@ asmakatlan	V
 asmakatlaş	V
 asmalan	V
 asmalaş	V
+asmara	P
 asmolen	N
 asmolenlen	V
 asmolenleş	V
@@ -4749,6 +4742,7 @@ assolist	N
 assolistlen	V
 assolistleş	V
 ast	N
+astana	P
 astar	N
 astarlan	V
 astarlaş	V
@@ -4832,6 +4826,7 @@ asudeleş	V
 asuman	N
 asumanlan	V
 asumanlaş	V
+asya	P
 asyön	N
 asyönlen	V
 asyönleş	V
@@ -4868,7 +4863,7 @@ ata	NV
 atabek	N
 atabeklen	V
 atabekleş	V
-atabey	N
+atabey	NP
 atabeylen	V
 atabeyleş	V
 ataerki	N
@@ -4901,6 +4896,7 @@ atarkanal	N
 atarkanallan	V
 atarkanallaş	V
 atasözü	N
+atatürk	P
 atavik	N
 ataviklen	V
 atavikleş	V
@@ -4912,6 +4908,7 @@ ataçlan	V
 ataçlaş	V
 ataş	N
 ataşe	N
+ataşehir	P
 ataşelen	V
 ataşeleş	V
 ataşlan	V
@@ -4980,6 +4977,7 @@ atiklen	V
 atikleş	V
 atilen	V
 atileş	V
+atina	P
 atipik	N
 atipiklen	V
 atipikleş	V
@@ -5100,7 +5098,6 @@ atılganlaş	V
 atıllan	V
 atıllaş	V
 atılı	N
-atılılan	V
 atılılaş	V
 atılım	N
 atılımlan	V
@@ -5157,6 +5154,7 @@ avantürleş	V
 avara	NC
 avaralan	V
 avaralaş	V
+avarca	P
 avare	N
 avarelen	V
 avareleş	V
@@ -5190,6 +5188,7 @@ aveneleş	V
 averaj	N
 averajlan	V
 averajlaş	V
+avesta	P
 avfi	P
 avgan	P
 avgın	N
@@ -5277,9 +5276,6 @@ ayakkabı	N
 ayakkabılan	V
 ayakkabılaş	V
 ayaklan	V
-ayaklanma	N
-ayaklanmalan	V
-ayaklanmalaş	V
 ayaklaş	V
 ayaksız	N
 ayaksızlan	V
@@ -5324,7 +5320,6 @@ ayarla	V
 ayarlaş	V
 ayart	V
 ayartı	N
-ayartılan	V
 ayartılaş	V
 ayaz	N
 ayazlan	V
@@ -5349,7 +5344,7 @@ aydemir	N
 aydemirlen	V
 aydemirleş	V
 ayderusi	P
-aydın	N
+aydın	NP
 aydıncık	P
 aydınger	N
 aydıngerlen	V
@@ -5409,6 +5404,7 @@ aylıklaş	V
 aylıkçı	N
 aylıkçılan	V
 aylıkçılaş	V
+aymara	P
 ayn	N
 ayna	N
 aynabakar	N
@@ -5472,9 +5468,6 @@ ayrıksılan	V
 ayrıksılaş	V
 ayrıl	V
 ayrılaş	V
-ayrılma	N
-ayrılmalan	V
-ayrılmalaş	V
 ayrılık	N
 ayrılıklan	V
 ayrılıklaş	V
@@ -5566,7 +5559,6 @@ ayıl	V
 ayılaş	V
 ayılt	V
 ayıltı	N
-ayıltılan	V
 ayıltılaş	V
 ayın	N
 ayınga	N
@@ -5652,6 +5644,7 @@ azelya	N
 azelyalan	V
 azelyalaş	V
 azerbaycan	P
+azerice	P
 azgelişmiş	N
 azgelişmişlen	V
 azgelişmişleş	V
@@ -5731,7 +5724,6 @@ azıdişi	N
 azık	N
 azıklan	V
 azıklaş	V
-azılan	V
 azılaş	V
 azımsa	V
 azınlık	N
@@ -5748,9 +5740,6 @@ açalyalaş	V
 açan	N
 açanlan	V
 açanlaş	V
-açar	N
-açarlan	V
-açarlaş	V
 açelya	N
 açelyalan	V
 açelyalaş	V
@@ -5792,9 +5781,6 @@ açıkkalpli	N
 açıkkalplilen	V
 açıkkalplileş	V
 açıkla	V
-açıklama	N
-açıklamalan	V
-açıklamalaş	V
 açıklaş	V
 açıklıkölçer	N
 açıklıkölçerlen	V
@@ -5811,7 +5797,6 @@ açıkyüreklileş	V
 açıköğretim	N
 açıköğretimlen	V
 açıköğretimleş	V
-açılan	V
 açılaş	V
 açılım	N
 açılımlan	V
@@ -5874,6 +5859,7 @@ ağaççileğileş	V
 ağaççık	N
 ağaççıklan	V
 ağaççıklaş	V
+ağaçören	P
 ağbenek	N
 ağbeneklen	V
 ağbenekleş	V
@@ -5935,14 +5921,13 @@ ağyarlan	V
 ağyarlaş	V
 ağı	N
 ağıl	N
-ağılan	V
 ağılaş	V
 ağıllan	V
 ağıllaş	V
 ağım	N
 ağımlan	V
 ağımlaş	V
-ağın	V
+ağın	VP
 ağır	NV
 ağırayak	N
 ağırayaklan	V
@@ -6034,12 +6019,9 @@ aşikârlaş	V
 aşina	N
 aşinalan	V
 aşinalaş	V
-aşir	N
 aşiret	N
 aşiretlen	V
 aşiretleş	V
-aşirlen	V
-aşirleş	V
 aşit	P
 aşiyan	NP
 aşiyanlan	V
@@ -6114,7 +6096,6 @@ aşırtı	N
 aşırtılan	V
 aşırtılaş	V
 aşırı	N
-aşırılan	V
 aşırılaş	V
 aşırıntı	N
 aşırıntılan	V
@@ -6231,6 +6212,7 @@ badısabalaş	V
 badıç	N
 badıçlan	V
 badıçlaş	V
+bafa	P
 bafra	P
 bagaj	N
 bagajlan	V
@@ -6246,6 +6228,7 @@ bahadırlaş	V
 bahaeddin	P
 bahalan	V
 bahalaş	V
+bahamalar	P
 bahamra	P
 bahane	N
 bahanelen	V
@@ -6270,6 +6253,7 @@ bahit	P
 bahname	N
 bahnamelen	V
 bahnameleş	V
+bahreyn	P
 bahri	N
 bahrilen	V
 bahrileş	V
@@ -6302,6 +6286,7 @@ bahşişleş	V
 bahşlan	V
 bahşlaş	V
 bahşol	V
+bahşılı	P
 bak	V
 bakakal	V
 bakalit	N
@@ -6310,7 +6295,6 @@ bakalitleş	V
 bakalorya	N
 bakaloryalan	V
 bakaloryalaş	V
-bakalım	N
 bakam	N
 bakamlan	V
 bakamlaş	V
@@ -6325,7 +6309,6 @@ bakanlıklan	V
 bakanlıklaş	V
 bakanvekili	N
 bakara	N
-bakarak	N
 bakaralan	V
 bakaralaş	V
 bakarkör	N
@@ -6409,11 +6392,11 @@ bakyazı	P
 bakî	N
 bakîlen	V
 bakîleş	V
+bakü	P
 bakı	N
 bakıcı	N
 bakıcılan	V
 bakıcılaş	V
-bakılan	V
 bakılaş	V
 bakım	NC
 bakımevi	N
@@ -6424,9 +6407,6 @@ bakıncak	N
 bakıncaklan	V
 bakıncaklaş	V
 bakındı	C
-bakıntı	N
-bakıntılan	V
-bakıntılaş	V
 bakır	N
 bakırköy	P
 bakırlan	V
@@ -6441,7 +6421,7 @@ bakışım	N
 bakışımlan	V
 bakışımlaş	V
 bal	N
-bala	N
+bala	NP
 balaban	N
 balabankuşu	N
 balabanlan	V
@@ -6544,6 +6524,7 @@ baliğleş	V
 balkabağı	N
 balkan	N
 balkanlan	V
+balkanlar	P
 balkanlaş	V
 balkanolog	N
 balkanologlan	V
@@ -6624,6 +6605,7 @@ balyoslaş	V
 balyoz	N
 balyozlan	V
 balyozlaş	V
+balâ	P
 balçak	N
 balçaklan	V
 balçaklaş	V
@@ -6674,6 +6656,8 @@ balıkçınlan	V
 balıkçınlaş	V
 balışeyh	P
 bam	N
+bamako	P
+bambara	P
 bambaşka	N
 bambaşkalan	V
 bambaşkalaş	V
@@ -6715,7 +6699,9 @@ bandır	V
 bandıra	N
 bandıralan	V
 bandıralaş	V
+bangkok	P
 bangladeş	P
+bangui	P
 bangır	C
 bangırda	V
 bangırtı	N
@@ -6727,6 +6713,7 @@ banileş	V
 banjo	N
 banjolan	V
 banjolaş	V
+banjul	P
 bank	N
 banka	N
 bankalan	V
@@ -6803,6 +6790,7 @@ baratarya	N
 barataryalan	V
 barataryalaş	V
 barba	N
+barbados	P
 barbakan	N
 barbakanlan	V
 barbakanlaş	V
@@ -7008,12 +6996,9 @@ basaklaş	V
 basamak	N
 basamaklan	V
 basamaklaş	V
-basar	N
 basari	N
 basarilen	V
 basarileş	V
-basarlan	V
-basarlaş	V
 basarna	N
 basarnalan	V
 basarnalaş	V
@@ -7056,6 +7041,7 @@ baskil	P
 basklarnet	N
 basklarnetlen	V
 basklarnetleş	V
+baskça	P
 baskül	N
 basküllen	V
 baskülleş	V
@@ -7086,6 +7072,7 @@ basmayazı	N
 basmayazılan	V
 basmayazılaş	V
 basra	P
+basseterre	P
 basso	N
 bassolan	V
 bassolaş	V
@@ -7135,7 +7122,6 @@ basıklaş	V
 basıla	N
 basılalan	V
 basılalaş	V
-basılan	V
 basılaş	V
 basım	N
 basımevi	N
@@ -7241,7 +7227,6 @@ batık	N
 batıklan	V
 batıklaş	V
 batıl	N
-batılan	V
 batılaş	V
 batıllan	V
 batıllaş	V
@@ -7267,7 +7252,7 @@ bay	NV
 bayan	NCP
 bayanlan	V
 bayanlaş	V
-bayat	N
+bayat	NP
 bayati	N
 bayatiaraban	N
 bayatiarabanlan	V
@@ -7309,6 +7294,7 @@ bayiilen	V
 bayiileş	V
 bayilen	V
 bayileş	V
+baykan	P
 baykuş	N
 baykuşgiller	N
 baykuşgillerlen	V
@@ -7332,6 +7318,7 @@ bayraktar	N
 bayraktarlan	V
 bayraktarlaş	V
 bayram	N
+bayramiç	P
 bayramlan	V
 bayramlaş	V
 bayrampaşa	P
@@ -7356,7 +7343,7 @@ baytlan	V
 baytlaş	V
 bayülgen	P
 bayıl	V
-bayındır	N
+bayındır	NP
 bayındırlan	V
 bayındırlaş	V
 bayır	N
@@ -7426,7 +7413,6 @@ bağcıklan	V
 bağcıklaş	V
 bağcılar	P
 bağda	NV
-bağdadi	N
 bağdadilen	V
 bağdadileş	V
 bağdadî	N
@@ -7511,7 +7497,6 @@ bağrışlan	V
 bağrışlaş	V
 bağı	N
 bağıl	N
-bağılan	V
 bağılaş	V
 bağıldak	N
 bağıldaklan	V
@@ -7581,6 +7566,7 @@ başaktrisleş	V
 başaktör	N
 başaktörlen	V
 başaktörleş	V
+başakşehir	P
 başaltı	N
 başaltılan	V
 başaltılaş	V
@@ -7592,7 +7578,6 @@ başantrenörlen	V
 başantrenörleş	V
 başar	V
 başarı	NP
-başarılan	V
 başarılaş	V
 başarılı	N
 başarılılan	V
@@ -7705,6 +7690,7 @@ başhostesleş	V
 başimam	N
 başimamlan	V
 başimamlaş	V
+başiskele	P
 başka	NC
 başkafiye	N
 başkafiyelen	V
@@ -7719,7 +7705,6 @@ başkalaşımlan	V
 başkalaşımlaş	V
 başkaldır	V
 başkaldırı	N
-başkaldırılan	V
 başkaldırılaş	V
 başkan	N
 başkanlan	V
@@ -7762,6 +7747,7 @@ başkumandan	N
 başkumandanlan	V
 başkumandanlaş	V
 başkurdistan	P
+başkurtça	P
 başkâtip	N
 başkâtiplen	V
 başkâtipleş	V
@@ -7944,7 +7930,6 @@ başvekâletlen	V
 başvekâletleş	V
 başvur	V
 başvuru	N
-başvurulan	V
 başvurulaş	V
 başyapıt	N
 başyapıtlan	V
@@ -8039,7 +8024,6 @@ beceriklileş	V
 beceriksiz	N
 beceriksizlen	V
 beceriksizleş	V
-becerilen	V
 becerileş	V
 becet	N
 becetlen	V
@@ -8195,13 +8179,11 @@ bekas	N
 bekaslan	V
 bekaslaş	V
 bekil	P
+bekilli	P
 bekin	V
 bekirhan	P
 bekit	V
 bekle	V
-bekleme	N
-beklemelen	V
-beklemeleş	V
 beklenti	N
 beklentilen	V
 beklentileş	V
@@ -8241,6 +8223,8 @@ belahatlen	V
 belahatleş	V
 belalan	V
 belalaş	V
+belarus	P
+belarusça	P
 belazuri	P
 belboy	N
 belboylan	V
@@ -8253,9 +8237,6 @@ beldeitayyibe	P
 beldelen	V
 beldeleş	V
 bele	V
-beledi	N
-beledilen	V
-beledileş	V
 belediye	N
 belediyelen	V
 belediyeleş	V
@@ -8265,7 +8246,7 @@ belekleş	V
 belemir	N
 belemirlen	V
 belemirleş	V
-belen	N
+belen	NP
 belenlen	V
 belenleş	V
 beler	V
@@ -8291,6 +8272,7 @@ belginleş	V
 belgit	N
 belgitlen	V
 belgitleş	V
+belgrad	P
 belhi	P
 belik	N
 beliklen	V
@@ -8324,7 +8306,6 @@ belirti	N
 belirtik	N
 belirtiklen	V
 belirtikleş	V
-belirtilen	V
 belirtileş	V
 belirtim	N
 belirtimlen	V
@@ -8344,6 +8325,7 @@ belitleş	V
 beliye	N
 beliyelen	V
 beliyeleş	V
+belize	P
 beliğ	N
 beliğlen	V
 beliğleş	V
@@ -8426,7 +8408,6 @@ bendehaneleş	V
 bendelen	V
 bendeleş	V
 bendeniz	C
-bendenizin	C
 bendezade	N
 bendezadelen	V
 bendezadeleş	V
@@ -8436,6 +8417,7 @@ bendirleş	V
 benek	N
 beneklen	V
 benekleş	V
+bengalce	P
 bengi	N
 bengilen	V
 bengileş	V
@@ -8449,8 +8431,8 @@ benibeşer	N
 benibeşerlen	V
 benibeşerleş	V
 benilde	V
-benim	C
 benimse	V
+benin	P
 beniz	N
 benizlen	V
 benizleş	V
@@ -8490,7 +8472,6 @@ benzerlen	V
 benzerleş	V
 benzet	V
 benzeti	N
-benzetilen	V
 benzetileş	V
 benzetim	N
 benzetimlen	V
@@ -8632,6 +8613,7 @@ bermudalaş	V
 bermutat	N
 bermutatlan	V
 bermutatlaş	V
+bern	P
 berra	P
 berrak	N
 berraklan	V
@@ -8690,9 +8672,6 @@ besle	V
 beslek	N
 besleklen	V
 beslekleş	V
-besleme	N
-beslemelen	V
-beslemeleş	V
 beslengi	N
 beslengilen	V
 beslengileş	V
@@ -8748,9 +8727,6 @@ betilen	V
 betileş	V
 betim	N
 betimle	V
-betimleme	N
-betimlemelen	V
-betimlemeleş	V
 betimleş	V
 betlen	V
 betleş	V
@@ -8820,6 +8796,7 @@ beyağaç	P
 beybaba	NC
 beybabalan	V
 beybabalaş	V
+beydağ	P
 beyefendi	N
 beyefendilen	V
 beyefendileş	V
@@ -8850,6 +8827,7 @@ beylen	V
 beylerbeyi	NP
 beyleş	V
 beylik	N
+beylikdüzü	P
 beyliklen	V
 beylikleş	V
 beylikova	P
@@ -8864,6 +8842,7 @@ beynelmilellen	V
 beynelmilelleş	V
 beyoğlu	P
 beypazarı	P
+beyrut	P
 beysbol	N
 beysbollan	V
 beysbollaş	V
@@ -8939,7 +8918,6 @@ beğence	N
 beğencelen	V
 beğenceleş	V
 beğeni	N
-beğenilen	V
 beğenileş	V
 beş	C
 beşamel	N
@@ -9078,11 +9056,7 @@ bici	N
 bicik	N
 biciklen	V
 bicikleş	V
-bicilen	V
 bicileş	V
-bidar	N
-bidarlan	V
-bidarlaş	V
 bidat	N
 bidatlan	V
 bidatlaş	V
@@ -9092,7 +9066,6 @@ bidayetleş	V
 bide	N
 bidelen	V
 bideleş	V
-bidil	P
 bidon	N
 bidonlan	V
 bidonlaş	V
@@ -9183,7 +9156,6 @@ bildirge	N
 bildirgelen	V
 bildirgeleş	V
 bildiri	N
-bildirilen	V
 bildirileş	V
 bildirim	N
 bildirimlen	V
@@ -9261,7 +9233,6 @@ bilgiçlen	V
 bilgiçleş	V
 bilhassa	NC
 bili	N
-bililen	V
 bilileş	V
 bililtizam	N
 bilim	N
@@ -9387,11 +9358,11 @@ binerleş	V
 bingi	N
 bingilen	V
 bingileş	V
+bingöl	P
 bini	N
 binici	N
 binicilen	V
 binicileş	V
-binilen	V
 binileş	V
 bininci	C
 binincilen	V
@@ -9513,14 +9484,10 @@ birleşi	N
 birleşik	N
 birleşiklen	V
 birleşikleş	V
-birleşilen	V
 birleşileş	V
 birleşim	N
 birleşimlen	V
 birleşimleş	V
-birleşme	N
-birleşmelen	V
-birleşmeleş	V
 birlik	N
 birliklen	V
 birlikleş	V
@@ -9576,11 +9543,13 @@ bisküvileş	V
 bisküvit	N
 bisküvitlen	V
 bisküvitleş	V
+bislama	P
 bislen	V
 bisleş	V
 bismil	P
 bismillah	C
 bismillâh	C
+bissau	P
 bistami	P
 bistem	P
 bistro	N
@@ -9643,6 +9612,7 @@ bitkinlen	V
 bitkinleş	V
 bitlen	V
 bitleş	V
+bitlis	P
 bitnik	N
 bitniklen	V
 bitnikleş	V
@@ -9781,13 +9751,10 @@ bizarlan	V
 bizarlaş	V
 bizatihi	N
 bizcileyin	N
-bizim	C
 bizlen	V
 bizlengiç	N
 bizlengiçlen	V
 bizlengiçleş	V
-bizler	C
-bizlerin	C
 bizleş	V
 bizmut	N
 bizmutlan	V
@@ -9857,6 +9824,7 @@ blastulalaş	V
 blender	N
 blenderlen	V
 blenderleş	V
+bloemfontein	P
 blog	N
 bloglan	V
 bloglaş	V
@@ -9970,6 +9938,7 @@ bolluklaş	V
 bolometre	N
 bolometrelen	V
 bolometreleş	V
+bolu	P
 bolvadin	P
 bolşevik	N
 bolşeviklen	V
@@ -10041,7 +10010,7 @@ boplaş	V
 bopstil	N
 bopstillen	V
 bopstilleş	V
-bor	N
+bor	NP
 bora	N
 borak	N
 boraklan	V
@@ -10115,6 +10084,7 @@ bos	N
 boslan	V
 boslaş	V
 boslu	C
+bosna	P
 bostan	N
 bostanlan	V
 bostanlaş	V
@@ -10127,6 +10097,7 @@ botlaş	V
 botoks	N
 botokslan	V
 botokslaş	V
+botsvana	P
 bourbon	N
 bourbonlan	V
 bourbonlaş	V
@@ -10144,9 +10115,6 @@ boyalaş	V
 boyana	N
 boyanalan	V
 boyanalaş	V
-boyar	N
-boyarlan	V
-boyarlaş	V
 boyarmadde	N
 boyarmaddelen	V
 boyarmaddeleş	V
@@ -10175,9 +10143,6 @@ boynalan	V
 boynalaş	V
 boynuz	N
 boynuzla	V
-boynuzlama	N
-boynuzlamalan	V
-boynuzlamalaş	V
 boynuzlaş	V
 boynuzlugiller	N
 boynuzlugillerlen	V
@@ -10226,7 +10191,7 @@ bozca	N
 bozcaada	P
 bozcalan	V
 bozcalaş	V
-bozdoğan	N
+bozdoğan	NP
 bozdoğanlan	V
 bozdoğanlaş	V
 bozgeven	N
@@ -10235,10 +10200,10 @@ bozgevenleş	V
 bozgun	N
 bozgunlan	V
 bozgunlaş	V
-bozkurt	N
+bozkurt	NP
 bozkurtlan	V
 bozkurtlaş	V
-bozkır	N
+bozkır	NP
 bozkırlan	V
 bozkırlaş	V
 bozla	V
@@ -10253,6 +10218,7 @@ bozova	P
 bozrak	N
 bozraklan	V
 bozraklaş	V
+boztepe	P
 bozuk	N
 bozukdüzen	N
 bozukdüzenlen	V
@@ -10288,6 +10254,7 @@ bozyürükleş	V
 bozördek	N
 bozördeklen	V
 bozördekleş	V
+bozüyük	P
 boğ	V
 boğa	N
 boğada	N
@@ -10328,9 +10295,6 @@ boğuklaş	V
 boğul	V
 boğum	N
 boğumla	V
-boğumlama	N
-boğumlamalan	V
-boğumlamalaş	V
 boğumlanma	N
 boğumlanmalan	V
 boğumlanmalaş	V
@@ -10358,9 +10322,6 @@ boşalım	N
 boşalımlan	V
 boşalımlaş	V
 boşan	V
-boşanma	N
-boşanmalan	V
-boşanmalaş	V
 boşboğaz	N
 boşboğazlan	V
 boşboğazlaş	V
@@ -10370,6 +10331,7 @@ boşluk	N
 boşluklan	V
 boşluklaş	V
 boşnak	P
+boşnakça	P
 boşuna	N
 boşver	VC
 brahma	NP
@@ -10388,14 +10350,19 @@ brandalaş	V
 branş	N
 branşlan	V
 branşlaş	V
+bratislava	P
 bravo	C
+brazzaville	P
 bre	C
+bretonca	P
 brezil	N
 brezillen	V
 brezilleş	V
+brezilya	P
 breş	N
 breşlen	V
 breşleş	V
+bridgetown	P
 brifing	N
 brifinglen	V
 brifingleş	V
@@ -10467,6 +10434,7 @@ brrrr	C
 brunch	N
 brunchlan	V
 brunchlaş	V
+brunei	P
 bröve	N
 brövelen	V
 bröveleş	V
@@ -10488,7 +10456,7 @@ buatlaş	V
 bubi	N
 bubilen	V
 bubileş	V
-bucak	N
+bucak	NP
 bucaklan	V
 bucaklaş	V
 buda	VP
@@ -10498,6 +10466,7 @@ budaklaş	V
 budala	N
 budalalan	V
 budalalaş	V
+budapeşte	P
 budist	P
 budizm	P
 budun	N
@@ -10609,6 +10578,7 @@ buldumcuk	N
 buldumcuklan	V
 buldumcuklaş	V
 bulgar	P
+bulgarca	P
 bulgari	N
 bulgarilen	V
 bulgarileş	V
@@ -10631,12 +10601,9 @@ bulgurlaş	V
 bullak	C
 bullan	V
 bullaş	V
-bulma	N
 bulmaca	N
 bulmacalan	V
 bulmacalaş	V
-bulmalan	V
-bulmalaş	V
 bultak	N
 bultaklan	V
 bultaklaş	V
@@ -10694,9 +10661,6 @@ bunaltılaş	V
 bunalım	N
 bunalımlan	V
 bunalımlaş	V
-bunama	N
-bunamalan	V
-bunamalaş	V
 bunca	C
 buncası	C
 bundan	C
@@ -10712,7 +10676,6 @@ bungunlaş	V
 bunlan	V
 bunlar	C
 bunlaş	V
-bunun	C
 bur	VC
 bura	C
 buracık	C
@@ -10725,6 +10688,7 @@ burbonlaş	V
 burcu	NV
 burculan	V
 burculaş	V
+burdur	P
 burgacık	C
 burgata	N
 burgatalan	V
@@ -10732,9 +10696,6 @@ burgatalaş	V
 burgaç	N
 burgaçlan	V
 burgaçlaş	V
-burger	N
-burgerlen	V
-burgerleş	V
 burgu	N
 burgula	V
 burgulaş	V
@@ -10758,12 +10719,14 @@ burlesk	N
 burlesklen	V
 burleskleş	V
 burma	N
+burmageçit	P
 burmalan	V
 burmalaş	V
 burnaz	N
 burnazlan	V
 burnazlaş	V
 burs	N
+bursa	P
 bursiyer	N
 bursiyerlen	V
 bursiyerleş	V
@@ -10779,7 +10742,6 @@ buruklaş	V
 burukluk	N
 burukluklan	V
 burukluklaş	V
-burulan	V
 burulaş	V
 burun	N
 burundi	P
@@ -10820,6 +10782,7 @@ but	N
 butafor	N
 butaforlan	V
 butaforlaş	V
+butan	P
 butik	N
 butiklen	V
 butikleş	V
@@ -10851,7 +10814,6 @@ buyurganlaş	V
 buyurlan	V
 buyurlaş	V
 buyuru	N
-buyurulan	V
 buyurulaş	V
 buz	N
 buzağı	N
@@ -10999,9 +10961,6 @@ böleçleş	V
 bölge	N
 bölgelen	V
 bölgeleş	V
-bölme	N
-bölmelen	V
-bölmeleş	V
 bölmeç	N
 bölmeçlen	V
 bölmeçleş	V
@@ -11010,7 +10969,6 @@ bölük	NP
 bölükbaşı	N
 bölüklen	V
 bölükleş	V
-bölülen	V
 bölüleş	V
 bölüm	N
 bölümle	V
@@ -11099,6 +11057,7 @@ bükleş	V
 büklüm	N
 büklümlen	V
 büklümleş	V
+bükreş	P
 bükük	N
 büküklen	V
 bükükleş	V
@@ -11198,9 +11157,6 @@ bütçele	V
 bütçeleş	V
 bütün	NC
 bütünle	V
-bütünler	N
-bütünlerlen	V
-bütünlerleş	V
 bütünleyen	N
 bütünleyenlen	V
 bütünleyenleş	V
@@ -11255,6 +11211,7 @@ büyüklen	V
 büyükleş	V
 büyükorhan	P
 büyükse	V
+büyükçekmece	P
 büyükşehir	N
 büyükşehirlen	V
 büyükşehirleş	V
@@ -11441,6 +11398,7 @@ caizleş	V
 caka	N
 cakalan	V
 cakalaş	V
+cakarta	P
 calib	P
 calip	N
 caliplen	V
@@ -11511,6 +11469,7 @@ canavarotu	N
 canayakın	N
 canayakınlan	V
 canayakınlaş	V
+canberra	P
 cancağız	N
 cancağızlan	V
 cancağızlaş	V
@@ -11541,6 +11500,7 @@ canhıraşlan	V
 canhıraşlaş	V
 cani	N
 canib	P
+canik	P
 canilen	V
 canileş	V
 canip	N
@@ -11612,6 +11572,7 @@ casinolaş	V
 casting	N
 castinglen	V
 castingleş	V
+castries	P
 casus	N
 casuslan	V
 casuslaş	V
@@ -12045,6 +12006,7 @@ cevvalleş	V
 cevvi	N
 cevvilen	V
 cevvileş	V
+ceyhan	P
 ceylan	N
 ceylanlan	V
 ceylanlaş	V
@@ -12058,6 +12020,7 @@ cezailen	V
 cezaileş	V
 cezalan	V
 cezalaş	V
+cezayir	P
 cezbe	N
 cezbelen	V
 cezbeleş	V
@@ -12107,6 +12070,7 @@ cibre	N
 cibrelen	V
 cibreleş	V
 cibril	P
+cibuti	P
 cici	N
 cicianne	N
 ciciannelen	V
@@ -12400,6 +12364,7 @@ cubur	C
 cudam	N
 cudamlan	V
 cudamlaş	V
+cudi	P
 cuk	N
 cukka	N
 cukkalan	V
@@ -12719,6 +12684,7 @@ dadalaş	V
 dadan	V
 daday	P
 dadaş	NC
+dadaşkent	P
 dadaşlan	V
 dadaşlaş	V
 dadist	N
@@ -12767,12 +12733,14 @@ dairevilen	V
 dairevileş	V
 dairlen	V
 dairleş	V
+dakar	P
 dakik	N
 dakika	N
 dakikalan	V
 dakikalaş	V
 dakiklen	V
 dakikleş	V
+dakka	P
 daktilo	N
 daktilograf	N
 daktilografi	N
@@ -12796,6 +12764,7 @@ dalaklaş	V
 dalalet	N
 dalaletlen	V
 dalaletleş	V
+dalaman	P
 dalan	N
 dalanlan	V
 dalanlaş	V
@@ -12857,9 +12826,6 @@ dalkıran	N
 dalkıranlan	V
 dalkıranlaş	V
 dalla	V
-dallama	N
-dallamalan	V
-dallamalaş	V
 dallaş	V
 daltaban	N
 daltabanlan	V
@@ -12963,6 +12929,7 @@ danaburnulan	V
 danaburnulaş	V
 danalan	V
 danalaş	V
+danca	P
 dandik	N
 dandiklen	V
 dandikleş	V
@@ -13037,9 +13004,6 @@ daracıklan	V
 daracıklaş	V
 daral	V
 daralaş	V
-daraltı	N
-daraltılan	V
-daraltılaş	V
 daraç	N
 daraçlan	V
 daraçlaş	V
@@ -13203,6 +13167,7 @@ davul	N
 davullan	V
 davullaş	V
 davultozu	N
+davutoğlu	P
 davya	N
 davyalan	V
 davyalaş	V
@@ -13407,7 +13372,7 @@ deflatörlen	V
 deflatörleş	V
 defle	V
 defleş	V
-defne	N
+defne	NP
 defnegiller	N
 defnegillerlen	V
 defnegillerleş	V
@@ -13624,7 +13589,6 @@ delikliler	N
 deliklilerlen	V
 deliklilerleş	V
 delil	N
-delilen	V
 delileş	V
 delillen	V
 delilleş	V
@@ -13671,9 +13635,10 @@ demir	N
 demirbaş	N
 demirbaşlan	V
 demirbaşlaş	V
-demirci	N
+demirci	NP
 demircilen	V
 demircileş	V
+demirel	P
 demirhane	N
 demirhanelen	V
 demirhaneleş	V
@@ -13750,6 +13715,7 @@ demoralizasyonlaş	V
 demoralize	N
 demoralizelen	V
 demoralizeleş	V
+demre	P
 denaet	N
 denaetlen	V
 denaetleş	V
@@ -13861,6 +13827,7 @@ denizkızılaş	V
 denizlalesi	N
 denizlen	V
 denizleş	V
+denizli	P
 denizlâlesi	N
 denizmaymunu	N
 denizminaresi	N
@@ -13989,6 +13956,7 @@ derebucak	P
 derece	NC
 derecele	V
 dereceleş	V
+derecik	P
 dereke	N
 derekelen	V
 derekeleş	V
@@ -14016,11 +13984,10 @@ derhâl	N
 deri	N
 derialtı	N
 derik	P
-derilen	V
 derileş	V
 derim	P
 derin	N
-derinkuyu	N
+derinkuyu	NP
 derinkuyulan	V
 derinkuyulaş	V
 derinlemesine	N
@@ -14483,13 +14450,9 @@ değimlen	V
 değimleş	V
 değin	NVC
 değini	N
-değinilen	V
 değinileş	V
 değinlen	V
 değinleş	V
-değinti	N
-değintilen	V
-değintileş	V
 değir	V
 değirmen	N
 değirmenlen	V
@@ -14517,9 +14480,6 @@ değişkenleş	V
 değişkin	N
 değişkinlen	V
 değişkinleş	V
-değişmez	N
-değişmezlen	V
-değişmezleş	V
 değiştirge	N
 değiştirgelen	V
 değiştirgeleş	V
@@ -14535,9 +14495,6 @@ değiştirimleş	V
 değiştokuş	N
 değiştokuşlan	V
 değiştokuşlaş	V
-değme	N
-değmelen	V
-değmeleş	V
 değnek	N
 değnekle	V
 değnekleş	V
@@ -14576,6 +14533,7 @@ dibalaş	V
 dibek	N
 dibeklen	V
 dibekleş	V
+dicle	P
 didaktik	N
 didaktiklen	V
 didaktikleş	V
@@ -14591,13 +14549,11 @@ dideleş	V
 didik	N
 didikle	V
 didikleş	V
+didim	P
 didin	V
 didingen	N
 didingenlen	V
 didingenleş	V
-didinti	N
-didintilen	V
-didintileş	V
 didiş	V
 didişim	N
 didişimlen	V
@@ -14667,7 +14623,6 @@ dikgenlen	V
 dikgenleş	V
 dikil	V
 dikili	NP
-dikililen	V
 dikilileş	V
 dikilitaş	N
 dikilitaşlan	V
@@ -14709,7 +14664,7 @@ diklikleş	V
 dikme	N
 dikmelen	V
 dikmeleş	V
-dikmen	N
+dikmen	NP
 dikmenlen	V
 dikmenleş	V
 dikse	N
@@ -14808,6 +14763,7 @@ dillidüdükleş	V
 dilmaç	N
 dilmaçlan	V
 dilmaçlaş	V
+dilovası	P
 dilpeyniri	N
 dilrah	P
 dilruba	P
@@ -15402,6 +15358,7 @@ do	N
 dobra	N
 dobralan	V
 dobralaş	V
+dodoma	P
 dodurga	P
 dogma	N
 dogmalan	V
@@ -15412,6 +15369,7 @@ dogmatikleş	V
 dogmatizm	N
 dogmatizmlen	V
 dogmatizmleş	V
+doha	P
 dok	N
 doklan	V
 doklaş	V
@@ -15534,9 +15492,6 @@ dolandırıcılaş	V
 dolandırıcılık	N
 dolandırıcılıklan	V
 dolandırıcılıklaş	V
-dolantı	N
-dolantılan	V
-dolantılaş	V
 dolanım	N
 dolanımlan	V
 dolanımlaş	V
@@ -15608,7 +15563,6 @@ dolomitleş	V
 dolu	NP
 doludizgin	N
 doluk	V
-dolulan	V
 dolulaş	V
 dolum	N
 dolumevi	N
@@ -15621,6 +15575,7 @@ domal	V
 domalan	N
 domalanlan	V
 domalanlaş	V
+domaniç	P
 domates	N
 domateslen	V
 domatesleş	V
@@ -15639,6 +15594,7 @@ dominantlaş	V
 domine	N
 dominelen	V
 domineleş	V
+dominika	P
 domino	N
 dominolan	V
 dominolaş	V
@@ -15675,7 +15631,6 @@ donanımlan	V
 donanımlaş	V
 donat	V
 donatı	N
-donatılan	V
 donatılaş	V
 donatım	N
 donatımlan	V
@@ -15812,9 +15767,6 @@ doğaötesileş	V
 doğaüstü	N
 doğaüstülen	V
 doğaüstüleş	V
-doğma	N
-doğmalan	V
-doğmalaş	V
 doğra	V
 doğram	N
 doğrama	N
@@ -15856,7 +15808,6 @@ doğubayazıt	P
 doğubilim	N
 doğubilimlen	V
 doğubilimleş	V
-doğulan	V
 doğulaş	V
 doğum	N
 doğumevi	N
@@ -15972,6 +15923,7 @@ dublekslen	V
 dubleksleş	V
 dublelen	V
 dubleleş	V
+dublin	P
 dublör	N
 dublörlen	V
 dublörleş	V
@@ -16003,6 +15955,7 @@ dulavratotu	N
 dulda	N
 duldalan	V
 duldalaş	V
+dulkadiroğlu	P
 dullan	V
 dullaş	V
 duluk	N
@@ -16085,7 +16038,6 @@ durhasan	P
 durmadan	N
 durna	P
 dursaliha	P
-dursun	C
 dursunali	P
 dursunbey	P
 duru	N
@@ -16118,7 +16070,6 @@ duvar	N
 duvarlan	V
 duvarlaş	V
 duy	NV
-duyar	N
 duyarga	N
 duyargalan	V
 duyargalaş	V
@@ -16128,8 +16079,6 @@ duyargalılarlaş	V
 duyarkat	N
 duyarkatlan	V
 duyarkatlaş	V
-duyarlan	V
-duyarlaş	V
 duyarlı	N
 duyarlılan	V
 duyarlılaş	V
@@ -16157,7 +16106,6 @@ duyu	N
 duyudışı	N
 duyudışılan	V
 duyudışılaş	V
-duyulan	V
 duyulaş	V
 duyultu	N
 duyultulan	V
@@ -16176,11 +16124,7 @@ duyunçlan	V
 duyunçlaş	V
 duyur	V
 duyuru	N
-duyurulan	V
 duyurulaş	V
-duyurum	N
-duyurumlan	V
-duyurumlaş	V
 duyuüstü	N
 duyuüstülen	V
 duyuüstüleş	V
@@ -16310,7 +16254,6 @@ dönü	N
 dönük	N
 dönüklen	V
 dönükleş	V
-dönülen	V
 dönüleş	V
 dönüm	N
 dönümlen	V
@@ -16549,14 +16492,12 @@ dürre	P
 dürt	V
 dürtü	N
 dürtükle	V
-dürtülen	V
 dürtüleş	V
 dürveş	P
 dürzü	NC
 dürzülen	V
 dürzüleş	V
 dürü	N
-dürülen	V
 dürüleş	V
 dürülü	N
 dürülülen	V
@@ -16614,12 +16555,12 @@ düzayaklaş	V
 düzbağırsak	N
 düzbağırsaklan	V
 düzbağırsaklaş	V
+düzce	P
 düze	NV
 düzel	V
 düzeleş	V
 düzelt	V
 düzelti	N
-düzeltilen	V
 düzeltileş	V
 düzeltim	N
 düzeltimlen	V
@@ -16644,9 +16585,6 @@ düzengeç	N
 düzengeçlen	V
 düzengeçleş	V
 düzenle	V
-düzenleme	N
-düzenlemelen	V
-düzenlemeleş	V
 düzenleş	V
 düzenleşik	N
 düzenleşiklen	V
@@ -16722,7 +16660,6 @@ düğmük	N
 düğmüklen	V
 düğmükleş	V
 düğü	N
-düğülen	V
 düğüleş	V
 düğüm	N
 düğümle	V
@@ -17023,6 +16960,7 @@ ecelen	V
 eceleş	V
 ecellen	V
 ecelleş	V
+ecevit	P
 echer	P
 ecinni	N
 ecinnilen	V
@@ -17084,8 +17022,6 @@ edibane	N
 edik	N
 ediklen	V
 edikleş	V
-edil	P
-edilen	V
 edileş	V
 edilgen	N
 edilgenlen	V
@@ -17106,9 +17042,6 @@ edin	V
 edinim	N
 edinimlen	V
 edinimleş	V
-edinme	N
-edinmelen	V
-edinmeleş	V
 edinsel	N
 edinsellen	V
 edinselleş	V
@@ -17234,7 +17167,7 @@ efşan	P
 egale	N
 egalelen	V
 egaleleş	V
-ege	N
+ege	NP
 egelen	V
 egeleş	V
 egemen	N
@@ -17394,9 +17327,6 @@ ekber	N
 ekberlen	V
 ekberleş	V
 eke	N
-ekecek	N
-ekeceklen	V
-ekecekleş	V
 ekelen	V
 ekeleş	V
 ekenek	N
@@ -17456,9 +17386,6 @@ eklenikleş	V
 eklenti	N
 eklentilen	V
 eklentileş	V
-ekler	N
-eklerlen	V
-eklerleş	V
 eklesil	N
 eklesillen	V
 eklesilleş	V
@@ -17612,12 +17539,10 @@ ekstremleş	V
 eksüre	N
 eksürelen	V
 eksüreleş	V
-ekti	N
-ektilen	V
-ektileş	V
 ektoderm	N
 ektodermlen	V
 ektodermleş	V
+ekvador	P
 ekvan	P
 ekvator	NP
 ekvatoral	N
@@ -17890,7 +17815,6 @@ eleştirel	N
 eleştirellen	V
 eleştirelleş	V
 eleştiri	N
-eleştirilen	V
 eleştirileş	V
 eleştirim	N
 eleştirimlen	V
@@ -18130,6 +18054,7 @@ emelleş	V
 emen	NP
 emenlen	V
 emenleş	V
+emet	P
 emevi	P
 emeç	N
 emeçlen	V
@@ -18281,6 +18206,7 @@ enbiyalaş	V
 encam	N
 encamlan	V
 encamlaş	V
+encemine	P
 encümen	N
 encümenlen	V
 encümenleş	V
@@ -18326,6 +18252,7 @@ endokrinolojileş	V
 endoktrinasyon	N
 endoktrinasyonlan	V
 endoktrinasyonlaş	V
+endonezce	P
 endonezya	P
 endorfin	N
 endorfinlen	V
@@ -18765,6 +18692,7 @@ erbaa	P
 erbain	N
 erbainlen	V
 erbainleş	V
+erbakan	P
 erbap	N
 erbaplan	V
 erbaplaş	V
@@ -18780,6 +18708,7 @@ erbinleş	V
 erbiyum	N
 erbiyumlan	V
 erbiyumlaş	V
+erciyes	P
 erciş	P
 ercüvan	P
 erdek	P
@@ -18793,6 +18722,7 @@ erdim	P
 erdişi	N
 erdişilen	V
 erdişileş	V
+erdoğan	P
 erek	N
 erekbilim	N
 erekbilimlen	V
@@ -18816,7 +18746,7 @@ erganun	N
 erganunlan	V
 erganunlaş	V
 ergen	N
-ergene	N
+ergene	NP
 ergenelen	V
 ergeneleş	V
 ergenlen	V
@@ -18825,9 +18755,6 @@ ergeç	N
 ergi	NV
 ergilen	V
 ergileş	V
-ergime	N
-ergimelen	V
-ergimeleş	V
 ergin	N
 erginle	V
 erginleş	V
@@ -18863,10 +18790,7 @@ erikalan	V
 erikalaş	V
 eriklen	V
 erikleş	V
-eril	N
-erillen	V
-erilleş	V
-erim	N
+erim	NP
 erimlen	V
 erimleş	V
 erin	V
@@ -18883,15 +18807,16 @@ eris	P
 eristik	N
 eristiklen	V
 eristikleş	V
+eritre	P
 eritrosit	N
 eritrositlen	V
 eritrositleş	V
+erivan	P
 eriyik	N
 eriyiklen	V
 eriyikleş	V
 eriş	V
 erişi	N
-erişilen	V
 erişileş	V
 erişim	N
 erişimlen	V
@@ -18958,6 +18883,8 @@ erlen	V
 erleş	V
 ermenek	P
 ermeni	P
+ermenice	P
+ermenistan	P
 ermin	NP
 erminlen	V
 erminleş	V
@@ -19021,6 +18948,7 @@ erzaklaş	V
 erzel	N
 erzellen	V
 erzelleş	V
+erzin	P
 erzincan	P
 erzurum	P
 erşad	P
@@ -19078,6 +19006,7 @@ esemeleş	V
 esen	N
 esenle	V
 esenleş	V
+esenyurt	P
 eser	NV
 esericedit	N
 esericeditlen	V
@@ -19245,9 +19174,12 @@ estetleş	V
 estomp	N
 estomplan	V
 estomplaş	V
+estonca	P
+estonya	P
 esvap	N
 esvaplan	V
 esvaplaş	V
+esvatini	P
 esved	P
 et	NV
 etajer	N
@@ -19551,7 +19483,7 @@ evratlaş	V
 evre	N
 evrelen	V
 evreleş	V
-evren	N
+evren	NP
 evrenbilim	N
 evrenbilimlen	V
 evrenbilimleş	V
@@ -19599,6 +19531,7 @@ evyeleş	V
 evç	N
 evçlen	V
 evçleş	V
+ewe	P
 ey	C
 eyalet	N
 eyaletlen	V
@@ -19702,9 +19635,6 @@ eziyet	N
 eziyetlen	V
 eziyetleş	V
 ezkaza	N
-ezme	N
-ezmelen	V
-ezmeleş	V
 eznev	P
 ezofori	N
 ezoforilen	V
@@ -19785,7 +19715,6 @@ eğlendiri	N
 eğlendirilen	V
 eğlendirileş	V
 eğleni	N
-eğlenilen	V
 eğlenileş	V
 eğlenti	N
 eğlentilen	V
@@ -19814,9 +19743,6 @@ eğrilce	N
 eğrilcelen	V
 eğrilceleş	V
 eğrileş	V
-eğrim	N
-eğrimlen	V
-eğrimleş	V
 eğrit	V
 eğsi	N
 eğsilen	V
@@ -20348,9 +20274,11 @@ farmasonlaş	V
 farmasötik	N
 farmasötiklen	V
 farmasötikleş	V
+faroece	P
 fars	NP
 farslan	V
 farslaş	V
+farsça	P
 fart	N
 farta	C
 fartlan	V
@@ -20427,10 +20355,11 @@ fatalizmlen	V
 fatalizmleş	V
 fatallan	V
 fatallaş	V
-fatih	N
+fatih	NP
 fatihane	N
 fatihlen	V
 fatihleş	V
+fatsa	P
 fatura	N
 faturala	V
 faturalaş	V
@@ -20626,6 +20555,7 @@ felekiyatlaş	V
 feleklen	V
 felekleş	V
 felemenk	P
+felemenkçe	P
 felen	V
 feleş	V
 felfelek	N
@@ -20921,6 +20851,7 @@ fethalan	V
 fethalaş	V
 fethet	V
 fetheyle	V
+fethiye	P
 fethiyye	P
 fethlen	V
 fethleş	V
@@ -21091,6 +21022,8 @@ fiilleş	V
 fiilî	N
 fiilîlen	V
 fiilîleş	V
+fiji	P
+fijice	P
 fikir	N
 fikirdeş	N
 fikirdeşlen	V
@@ -21315,6 +21248,7 @@ finansörleş	V
 fincan	N
 fincanlan	V
 fincanlaş	V
+fince	P
 fingir	C
 fingirdek	N
 fingirdeklen	V
@@ -22069,9 +22003,11 @@ fransiyum	N
 fransiyumlan	V
 fransiyumlaş	V
 fransız	P
+fransızca	P
 frapan	N
 frapanlan	V
 frapanlaş	V
+freetown	P
 frekans	N
 frekanslan	V
 frekanslaş	V
@@ -22195,6 +22131,7 @@ fulyalaş	V
 fulâr	N
 fulârlan	V
 fulârlaş	V
+funafuti	P
 funda	N
 fundagiller	N
 fundagillerlen	V
@@ -22369,6 +22306,7 @@ fındıkî	N
 fındıkîlen	V
 fındıkîleş	V
 fır	N
+fırat	P
 fırdolayı	N
 fırdöndü	N
 fırdöndülen	V
@@ -22472,9 +22410,6 @@ fışkır	V
 fışkırdak	N
 fışkırdaklan	V
 fışkırdaklaş	V
-fışkırtı	N
-fışkırtılan	V
-fışkırtılaş	V
 fışkırık	N
 fışkırıklan	V
 fışkırıklaş	V
@@ -22504,6 +22439,7 @@ gabin	N
 gabinlen	V
 gabinleş	V
 gabon	P
+gaborone	P
 gabra	P
 gabro	N
 gabrolan	V
@@ -22596,6 +22532,7 @@ galatıhisleş	V
 galatımeşhur	N
 galatımeşhurlan	V
 galatımeşhurlaş	V
+galce	P
 gale	N
 galebe	N
 galebelen	V
@@ -22691,6 +22628,7 @@ gamalaş	V
 gamba	N
 gambalan	V
 gambalaş	V
+gambiya	P
 gambot	N
 gambotlan	V
 gambotlaş	V
@@ -23196,6 +23134,7 @@ gazileş	V
 gazino	N
 gazinolan	V
 gazinolaş	V
+gaziosmanpaşa	P
 gazipaşa	P
 gazir	P
 gazire	P
@@ -23298,6 +23237,7 @@ gedik	N
 gediklen	V
 gedikleş	V
 gedil	V
+gediz	P
 gehgeh	N
 gehgehlen	V
 gehgehleş	V
@@ -23371,9 +23311,6 @@ gelişimleş	V
 gelişkin	N
 gelişkinlen	V
 gelişkinleş	V
-gelişme	N
-gelişmelen	V
-gelişmeleş	V
 gelişmişlik	N
 gelişmişliklen	V
 gelişmişlikleş	V
@@ -23466,7 +23403,7 @@ genzekleş	V
 genzel	N
 genzellen	V
 genzelleş	V
-genç	N
+genç	NP
 gençlen	V
 gençleş	V
 gençyaz	P
@@ -23479,6 +23416,7 @@ geometriklen	V
 geometrikleş	V
 geometrilen	V
 geometrileş	V
+georgetown	P
 gepegenç	N
 gepegençlen	V
 gepegençleş	V
@@ -23511,6 +23449,7 @@ gerdekleş	V
 gerdel	N
 gerdellen	V
 gerdelleş	V
+gerede	P
 gerek	NVC
 gereklen	V
 gerekleş	V
@@ -23537,7 +23476,6 @@ gerenleş	V
 gereç	N
 gereçlen	V
 gereçleş	V
-gereğince	N
 gergedan	N
 gergedangiller	N
 gergedangillerlen	V
@@ -23547,6 +23485,7 @@ gergedanlaş	V
 gergef	N
 gergeflen	V
 gergefleş	V
+gerger	P
 gergi	N
 gergilen	V
 gergileş	V
@@ -23652,7 +23591,6 @@ gestapolan	V
 gestapolaş	V
 getir	V
 getiri	N
-getirilen	V
 getirileş	V
 getirim	N
 getirimlen	V
@@ -23719,7 +23657,6 @@ gezgin	N
 gezginlen	V
 gezginleş	V
 gezi	N
-gezilen	V
 gezileş	V
 gezin	V
 gezinti	N
@@ -23744,9 +23681,7 @@ geçenekleş	V
 geçenlen	V
 geçenlerde	N
 geçenleş	V
-geçer	N
 geçerle	V
-geçerleş	V
 geçerli	N
 geçerlilen	V
 geçerlileş	V
@@ -23774,7 +23709,6 @@ geçirgen	N
 geçirgenlen	V
 geçirgenleş	V
 geçiri	N
-geçirilen	V
 geçirileş	V
 geçirim	N
 geçirimlen	V
@@ -23786,9 +23720,6 @@ geçiş	V
 geçişim	N
 geçişimlen	V
 geçişimleş	V
-geçişme	N
-geçişmelen	V
-geçişmeleş	V
 geçkin	N
 geçkinlen	V
 geçkinleş	V
@@ -23813,7 +23744,6 @@ gibileş	V
 giciş	V
 gider	NV
 giderayak	N
-giderek	N
 giderlen	V
 giderleş	V
 gideğen	N
@@ -23833,9 +23763,11 @@ gidişgelişleş	V
 gidon	N
 gidonlan	V
 gidonlaş	V
+gietaga	P
 gigahertz	N
 gigahertzlen	V
 gigahertzleş	V
+gikuyu	P
 gilaburu	N
 gilaburulan	V
 gilaburulaş	V
@@ -24216,6 +24148,7 @@ grekoromenlen	V
 grekoromenleş	V
 gren	N
 grena	N
+grenada	P
 grenalan	V
 grenalaş	V
 grenlen	V
@@ -24275,6 +24208,7 @@ groteskleş	V
 grup	N
 gruplan	V
 gruplaş	V
+grönlandca	P
 guaj	N
 guajlan	V
 guajlaş	V
@@ -24287,12 +24221,15 @@ guaranileş	V
 guard	N
 guardlan	V
 guardlaş	V
+guatemala	P
 guatr	N
 guatrlan	V
 guatrlaş	V
 guava	N
 guavalan	V
 guavalaş	V
+guceratça	P
+gucerâtça	P
 gucur	NC
 gucurlan	V
 gucurlaş	V
@@ -24389,6 +24326,7 @@ guvaşlaş	V
 guvernör	N
 guvernörlen	V
 guvernörleş	V
+guyana	P
 guşa	N
 guşalan	V
 guşalaş	V
@@ -24472,6 +24410,7 @@ göksevim	P
 göksoğan	N
 göksoğanlan	V
 göksoğanlaş	V
+göksun	P
 göksün	P
 göktaşı	N
 göktırmalayan	N
@@ -24487,6 +24426,7 @@ gökyüzüleş	V
 gökçay	P
 gökçe	N
 gökçeada	P
+gökçebey	P
 gökçek	N
 gökçeklen	V
 gökçekleş	V
@@ -24559,14 +24499,13 @@ göndergesel	N
 göndergesellen	V
 göndergeselleş	V
 gönderi	N
-gönderilen	V
 gönderileş	V
 gönderim	N
 gönderimlen	V
 gönderimleş	V
 gönderlen	V
 gönderleş	V
-gönen	NV
+gönen	NVP
 gönenlen	V
 gönenleş	V
 gönenç	N
@@ -24641,9 +24580,6 @@ görkemleş	V
 görklen	V
 görkleş	V
 görmece	N
-görmemiş	N
-görmemişlen	V
-görmemişleş	V
 görmemişlik	N
 görmemişliklen	V
 görmemişlikleş	V
@@ -24657,7 +24593,6 @@ görü	N
 görücü	N
 görücülen	V
 görücüleş	V
-görülen	V
 görüleş	V
 görüm	N
 görümce	N
@@ -24681,9 +24616,6 @@ görüntüleş	V
 görünüm	N
 görünümlen	V
 görünümleş	V
-görünür	N
-görünürlen	V
-görünürleş	V
 görünüş	N
 görünüşlen	V
 görünüşleş	V
@@ -24691,12 +24623,9 @@ görüş	NV
 görüşbirliği	N
 görüşlen	V
 görüşleş	V
-görüşme	N
 görüşmeci	N
 görüşmecilen	V
 görüşmecileş	V
-görüşmelen	V
-görüşmeleş	V
 göster	V
 gösterge	N
 göstergebilim	N
@@ -24711,7 +24640,6 @@ göstergeç	N
 göstergeçlen	V
 göstergeçleş	V
 gösteri	N
-gösterilen	V
 gösterileş	V
 gösterim	N
 gösterimlen	V
@@ -24725,7 +24653,6 @@ götleş	V
 götün	C
 götür	V
 götürü	N
-götürülen	V
 götürüleş	V
 götürüm	N
 götürümlen	V
@@ -24744,7 +24671,6 @@ gövemlen	V
 gövemleş	V
 göver	V
 göveri	N
-göverilen	V
 göverileş	V
 göverti	N
 gövertilen	V
@@ -24859,7 +24785,6 @@ göçelgelen	V
 göçelgeleş	V
 göçer	V
 göçeri	NP
-göçerilen	V
 göçerileş	V
 göçerkonar	N
 göçerkonarlan	V
@@ -24877,7 +24802,6 @@ göçü	N
 göçük	N
 göçüklen	V
 göçükleş	V
-göçülen	V
 göçüleş	V
 göçüm	N
 göçümlen	V
@@ -24890,9 +24814,6 @@ göğem	N
 göğemlen	V
 göğemleş	V
 göğer	V
-göğerti	N
-göğertilen	V
-göğertileş	V
 göğüs	N
 göğüsle	V
 göğüsleş	V
@@ -24928,8 +24849,6 @@ güdü	N
 güdük	N
 güdüklen	V
 güdükleş	V
-güdül	P
-güdülen	V
 güdüleş	V
 güdüm	N
 güdümbilim	N
@@ -24945,7 +24864,7 @@ güherpare	P
 güherçile	N
 güherçilelen	V
 güherçileleş	V
-gül	NV
+gül	NVP
 gülabdan	N
 gülabdanlan	V
 gülabdanlaş	V
@@ -25023,6 +24942,7 @@ gülmece	N
 gülmecelen	V
 gülmeceleş	V
 gülname	P
+gülnar	P
 gülnaz	P
 gülnüş	P
 gülrana	P
@@ -25107,6 +25027,7 @@ günahkârlan	V
 günahkârlaş	V
 günahlan	V
 günahlaş	V
+günaltay	P
 günaydın	NC
 günaydınlan	V
 günaydınlaş	V
@@ -25150,6 +25071,7 @@ gündemleş	V
 gündeş	N
 gündeşlen	V
 gündeşleş	V
+gündoğmuş	P
 gündoğumu	N
 gündoğusu	N
 gündöndü	N
@@ -25170,7 +25092,7 @@ gündüzün	N
 günebakan	N
 günebakanlan	V
 günebakanlaş	V
-güney	N
+güney	NP
 güneybalığı	P
 güneybatı	N
 güneybatılan	V
@@ -25194,6 +25116,7 @@ güneş	N
 güneşle	V
 güneşleş	V
 güneştopu	N
+güngören	P
 güngörmez	N
 güngörmezlen	V
 güngörmezleş	V
@@ -25243,6 +25166,7 @@ gürbüz	N
 gürbüzlen	V
 gürbüzleş	V
 gürcistan	P
+gürcüce	P
 güre	N
 gürel	N
 gürelen	V
@@ -25267,6 +25191,8 @@ gürleş	V
 gürman	P
 güroymak	P
 gürpedek	N
+gürpınar	P
+gürsel	P
 güruh	N
 güruhlan	V
 güruhlaş	V
@@ -25529,6 +25455,7 @@ habituslan	V
 habituslaş	V
 hablan	V
 hablaş	V
+habur	P
 hac	N
 hacamat	N
 hacamatla	V
@@ -25701,6 +25628,7 @@ hailleş	V
 hain	NC
 hainlen	V
 hainleş	V
+haiti	P
 haiz	N
 haizlen	V
 haizleş	V
@@ -26116,7 +26044,7 @@ hamutlaş	V
 hamız	N
 hamızlan	V
 hamızlaş	V
-han	N
+han	NP
 hanak	P
 hanay	N
 hanaylan	V
@@ -26151,7 +26079,7 @@ hangar	N
 hangarlan	V
 hangarlaş	V
 hangi	C
-hani	NC
+hani	NCP
 hanidir	N
 hanigiller	N
 hanigillerlen	V
@@ -26162,6 +26090,7 @@ hanlan	V
 hanlaş	V
 hannan	P
 hannas	P
+hanoi	P
 hansa	P
 hantal	N
 hantallan	V
@@ -26477,6 +26406,8 @@ hasafet	P
 hasalan	V
 hasalaş	V
 hasanali	P
+hasanbeyli	P
+hasandağı	P
 hasangazi	P
 hasankeyf	P
 hasar	N
@@ -26826,11 +26757,7 @@ hayhuy	N
 hayhuylan	V
 hayhuylaş	V
 haykır	V
-haykırtı	N
-haykırtılan	V
-haykırtılaş	V
 haykırı	N
-haykırılan	V
 haykırılaş	V
 hayla	V
 haylaz	N
@@ -26976,9 +26903,6 @@ hazretlen	V
 hazretleş	V
 hazro	P
 hazzet	V
-hazzetme	N
-hazzetmelen	V
-hazzetmeleş	V
 hazık	N
 hazıklan	V
 hazıklaş	V
@@ -27222,6 +27146,7 @@ helmeleş	V
 helmintoloji	N
 helmintolojilen	V
 helmintolojileş	V
+helsinki	P
 helva	N
 helvahane	N
 helvahanelen	V
@@ -27328,7 +27253,7 @@ hemşireleş	V
 hemşirezade	N
 hemşirezadelen	V
 hemşirezadeleş	V
-hendek	N
+hendek	NP
 hendeklen	V
 hendekleş	V
 hendese	N
@@ -27393,6 +27318,7 @@ hercümerçleş	V
 herek	N
 herekle	V
 herekleş	V
+herero	P
 hergele	N
 hergelelen	V
 hergeleleş	V
@@ -27474,6 +27400,8 @@ hevesleş	V
 hevesli	N
 heveslilen	V
 heveslileş	V
+hevsa	P
+hevsâ	P
 hey	C
 heyamola	NC
 heyamolalan	V
@@ -27880,6 +27808,7 @@ hintinciri	N
 hintkamışı	N
 hintkeneviri	N
 hintyağı	N
+hintçe	P
 hip	N
 hipemetinsel	N
 hipemetinsellen	V
@@ -28210,6 +28139,7 @@ holdingleş	V
 holigan	N
 holiganlan	V
 holiganlaş	V
+hollanda	P
 hollen	V
 holleş	V
 holmiyum	N
@@ -28271,6 +28201,7 @@ honalan	V
 honalaş	V
 honaz	P
 honduras	P
+honiara	P
 hoop	C
 hop	C
 hoparlör	N
@@ -28397,7 +28328,6 @@ hoşendam	P
 hoşgel	V
 hoşgör	V
 hoşgörü	N
-hoşgörülen	V
 hoşgörüleş	V
 hoşhoş	N
 hoşhoşlan	V
@@ -29017,6 +28947,7 @@ hırtılan	V
 hırtılaş	V
 hırvat	P
 hırvatistan	P
+hırvatça	P
 hırçın	N
 hırçınlan	V
 hırçınlaş	V
@@ -29175,6 +29106,7 @@ ibraname	N
 ibranamelen	V
 ibranameleş	V
 ibranca	P
+ibranice	P
 ibraz	N
 ibrazlan	V
 ibrazlaş	V
@@ -29320,7 +29252,7 @@ ideolojiklen	V
 ideolojikleş	V
 ideolojilen	V
 ideolojileş	V
-idil	N
+idil	NP
 idillen	V
 idilleş	V
 idiopati	N
@@ -29868,7 +29800,6 @@ ilerleklen	V
 ilerlekleş	V
 ilet	V
 ileti	N
-iletilen	V
 iletileş	V
 iletim	N
 iletimlen	V
@@ -29939,6 +29870,7 @@ ilişkin	C
 ilişkinlen	V
 ilişkinleş	V
 ilk	N
+ilkadım	P
 ilkah	N
 ilkahlan	V
 ilkahlaş	V
@@ -30178,6 +30110,7 @@ imamevi	N
 imamkayığı	N
 imamlan	V
 imamlaş	V
+imamoğlu	P
 iman	N
 imaniye	N
 imaniyelen	V
@@ -30394,7 +30327,6 @@ indeterminizmleş	V
 index	N
 indexlen	V
 indexleş	V
-indi	NC
 indifa	N
 indifai	N
 indifailen	V
@@ -30600,9 +30532,6 @@ inkıyatlan	V
 inkıyatlaş	V
 inle	V
 inleş	V
-inme	N
-inmelen	V
-inmeleş	V
 inorganik	N
 inorganiklen	V
 inorganikleş	V
@@ -30733,6 +30662,8 @@ interkomlaş	V
 interkoneksiyon	N
 interkoneksiyonlan	V
 interkoneksiyonlaş	V
+interlingua	P
+interlingue	P
 intermezzo	N
 intermezzolan	V
 intermezzolaş	V
@@ -30742,7 +30673,6 @@ internetlen	V
 internetleş	V
 internlen	V
 internleş	V
-inti	N
 intiba	N
 intibah	N
 intibahlan	V
@@ -30779,8 +30709,6 @@ intikalleş	V
 intikam	N
 intikamlan	V
 intikamlaş	V
-intilen	V
-intileş	V
 intisap	N
 intisaplan	V
 intisaplaş	V
@@ -30799,6 +30727,7 @@ intranetleş	V
 intravenöz	N
 intravenözlen	V
 intravenözleş	V
+inyupikçe	P
 inzal	N
 inzallen	V
 inzalleş	V
@@ -30820,6 +30749,7 @@ inzivalaş	V
 inç	N
 inçlen	V
 inçleş	V
+inönü	P
 inşa	N
 inşaa	N
 inşaalan	V
@@ -30998,6 +30928,7 @@ irkinti	N
 irkintilen	V
 irkintileş	V
 irlanda	P
+irlandaca	P
 irmik	N
 irmiklen	V
 irmikleş	V
@@ -31189,6 +31120,8 @@ iskân	N
 iskânlan	V
 iskânlaş	V
 islahiye	P
+islam	P
+islamabad	P
 islamcı	N
 islamcılan	V
 islamcılaş	V
@@ -31229,6 +31162,7 @@ ispanya	NP
 ispanyalan	V
 ispanyalaş	V
 ispanyol	P
+ispanyolca	P
 ispanyolet	N
 ispanyoletlen	V
 ispanyoletleş	V
@@ -31652,6 +31586,7 @@ istrongilos	N
 istrongiloslan	V
 istrongiloslaş	V
 isveç	P
+isveççe	P
 isviçre	P
 isyan	N
 isyankar	N
@@ -31680,6 +31615,7 @@ italiklen	V
 italikleş	V
 italya	P
 italyan	NP
+italyanca	P
 italyanlan	V
 italyanlaş	V
 itap	N
@@ -31775,7 +31711,6 @@ itilaflan	V
 itilaflaş	V
 itilalan	V
 itilalaş	V
-itilen	V
 itileş	V
 itilâ	N
 itilâf	N
@@ -32006,6 +31941,8 @@ izinleş	V
 izinname	N
 izinnamelen	V
 izinnameleş	V
+izlanda	P
+izlandaca	P
 izle	V
 izlek	N
 izleklen	V
@@ -32150,7 +32087,6 @@ içeri	NC
 içerik	N
 içeriklen	V
 içerikleş	V
-içerilen	V
 içerileş	V
 içerle	V
 içerlek	N
@@ -32181,7 +32117,6 @@ içhat	N
 içhatlan	V
 içhatlaş	V
 içi	N
-içilen	V
 içileş	V
 içim	N
 içimlen	V
@@ -32578,6 +32513,7 @@ jaleleş	V
 jaluzi	N
 jaluzilen	V
 jaluzileş	V
+jamaika	P
 jambon	N
 jambonlan	V
 jambonlaş	V
@@ -32594,6 +32530,7 @@ jant	N
 jantlan	V
 jantlaş	V
 japon	P
+japonca	P
 japone	N
 japonelen	V
 japoneleş	V
@@ -32854,9 +32791,6 @@ kabalist	N
 kabalistlen	V
 kabalistleş	V
 kaballa	V
-kaballama	N
-kaballamalan	V
-kaballamalaş	V
 kaban	N
 kabana	N
 kabanalan	V
@@ -32888,10 +32822,11 @@ kabasakallaş	V
 kabataslak	N
 kabataslaklan	V
 kabataslaklaş	V
+kabataş	P
 kabayel	N
 kabayellen	V
 kabayelleş	V
-kabil	N
+kabil	NP
 kabile	N
 kabilelen	V
 kabileleş	V
@@ -33057,7 +32992,6 @@ kadüklen	V
 kadükleş	V
 kadı	NP
 kadıköy	P
-kadılan	V
 kadılaş	V
 kadın	N
 kadınana	N
@@ -33179,7 +33113,6 @@ kahrol	V
 kahrolası	N
 kahrolasılan	V
 kahrolasılaş	V
-kahrolsun	C
 kahvaltı	N
 kahvaltılan	V
 kahvaltılaş	V
@@ -33240,12 +33173,9 @@ kakaçlaş	V
 kaket	V
 kaklan	V
 kaklaş	V
-kakma	N
 kakmacı	N
 kakmacılan	V
 kakmacılaş	V
-kakmalan	V
-kakmalaş	V
 kaknem	N
 kaknemlen	V
 kaknemleş	V
@@ -33264,7 +33194,6 @@ kakuleleş	V
 kakum	N
 kakumlan	V
 kakumlaş	V
-kakül	N
 kaküllen	V
 kakülleş	V
 kakı	V
@@ -33385,7 +33314,7 @@ kaldıraçlaş	V
 kaldırım	N
 kaldırımlan	V
 kaldırımlaş	V
-kale	N
+kale	NP
 kalebent	N
 kalebentlen	V
 kalebentleş	V
@@ -33533,9 +33462,6 @@ kallem	C
 kalleş	N
 kalleşlen	V
 kalleşleş	V
-kalma	N
-kalmalan	V
-kalmalaş	V
 kaloma	N
 kalomalan	V
 kalomalaş	V
@@ -33654,6 +33580,7 @@ kam	N
 kama	N
 kamala	V
 kamalaş	V
+kaman	P
 kamanço	N
 kamançolan	V
 kamançolaş	V
@@ -33677,6 +33604,7 @@ kambiyolaş	V
 kambiyum	N
 kambiyumlan	V
 kambiyumlaş	V
+kamboçya	P
 kambriyen	N
 kambriyenlen	V
 kambriyenleş	V
@@ -33707,6 +33635,7 @@ kameriyelen	V
 kameriyeleş	V
 kamerlen	V
 kamerleş	V
+kamerun	P
 kamerî	N
 kamerîlen	V
 kamerîleş	V
@@ -33732,6 +33661,7 @@ kamkazlaş	V
 kamlan	V
 kamlaş	V
 kamp	N
+kampala	P
 kampana	N
 kampanalan	V
 kampanalaş	V
@@ -33806,6 +33736,7 @@ kanaatkârlan	V
 kanaatkârlaş	V
 kanaatlen	V
 kanaatleş	V
+kanada	P
 kanadiyen	N
 kanadiyenlen	V
 kanadiyenleş	V
@@ -33894,7 +33825,7 @@ kandıra	P
 kanepe	N
 kanepelen	V
 kanepeleş	V
-kangal	N
+kangal	NP
 kangalla	V
 kangallaş	V
 kangren	N
@@ -34040,7 +33971,6 @@ kanık	NV
 kanıklan	V
 kanıklaş	V
 kanıksa	V
-kanılan	V
 kanılaş	V
 kanır	V
 kanırtmaç	N
@@ -34067,6 +33997,7 @@ kapa	V
 kapacık	N
 kapacıklan	V
 kapacıklaş	V
+kapadokya	P
 kapak	N
 kapaklan	V
 kapaklaş	V
@@ -34116,9 +34047,6 @@ kapasitör	N
 kapasitörlen	V
 kapasitörleş	V
 kapat	V
-kapatma	N
-kapatmalan	V
-kapatmalaş	V
 kapatım	N
 kapatımlan	V
 kapatımlaş	V
@@ -34322,6 +34250,7 @@ karabatakgillerlen	V
 karabatakgillerleş	V
 karabataklan	V
 karabataklaş	V
+karabağlar	P
 karabaş	N
 karabaşlan	V
 karabaşlaş	V
@@ -34361,6 +34290,7 @@ karabuğdaylan	V
 karabuğdaylaş	V
 karabük	P
 karaca	N
+karacabey	P
 karacahil	N
 karacahillen	V
 karacahilleş	V
@@ -34373,6 +34303,8 @@ karaciğer	N
 karaciğerlen	V
 karaciğerleş	V
 karacık	P
+karadağ	P
+karadeniz	P
 karadiken	N
 karadikenlen	V
 karadikenleş	V
@@ -34432,6 +34364,7 @@ karakalemleş	V
 karakarga	N
 karakargalan	V
 karakargalaş	V
+karakas	P
 karakavak	N
 karakavaklan	V
 karakavaklaş	V
@@ -34459,6 +34392,7 @@ karakollaş	V
 karakoncolos	N
 karakoncoloslan	V
 karakoncoloslaş	V
+karakoyunlu	P
 karakoçan	P
 karakter	N
 karakteristik	N
@@ -34513,9 +34447,6 @@ karala	V
 karalahana	N
 karalahanalan	V
 karalahanalaş	V
-karalama	N
-karalamalan	V
-karalamalaş	V
 karalaş	V
 karaleylek	N
 karaleyleklen	V
@@ -34526,7 +34457,7 @@ karaltılaş	V
 karalâhana	N
 karalâhanalan	V
 karalâhanalaş	V
-karaman	N
+karaman	NP
 karamandola	N
 karamandolalan	V
 karamandolalaş	V
@@ -34553,6 +34484,7 @@ karamuklaş	V
 karamusal	N
 karamusallan	V
 karamusallaş	V
+karamürsel	P
 karanfil	N
 karanfillen	V
 karanfilleş	V
@@ -34604,7 +34536,7 @@ karasevdalaş	V
 karasinek	N
 karasineklen	V
 karasinekleş	V
-karasu	N
+karasu	NP
 karasulan	V
 karasulaş	V
 karasığır	N
@@ -34622,6 +34554,8 @@ karatavukgillerlen	V
 karatavukgillerleş	V
 karatavuklan	V
 karatavuklaş	V
+karatay	P
+karataş	P
 karate	N
 karatelen	V
 karateleş	V
@@ -34703,9 +34637,6 @@ karbonadolan	V
 karbonadolaş	V
 karbonat	N
 karbonatla	V
-karbonatlama	N
-karbonatlamalan	V
-karbonatlamalaş	V
 karbonatlaş	V
 karbondioksit	N
 karbondioksitlen	V
@@ -34842,7 +34773,7 @@ kargirleş	V
 kargo	N
 kargolan	V
 kargolaş	V
-kargı	NV
+kargı	NVP
 kargıla	V
 kargılaş	V
 kargın	N
@@ -34985,7 +34916,7 @@ karstikleş	V
 karstlan	V
 karstlaş	V
 kart	N
-kartal	NV
+kartal	NVP
 kartallan	V
 kartallaş	V
 kartaloz	N
@@ -35000,6 +34931,7 @@ kartelalan	V
 kartelalaş	V
 kartellen	V
 kartelleş	V
+kartepe	P
 kartezyen	NP
 kartezyenlen	V
 kartezyenleş	V
@@ -35067,7 +34999,6 @@ karıklaş	V
 karıkoca	N
 karıkocalan	V
 karıkocalaş	V
-karılan	V
 karılaş	V
 karın	NV
 karınca	N
@@ -35130,9 +35061,6 @@ karşıgelimlen	V
 karşıgelimleş	V
 karşıla	V
 karşılaş	V
-karşılaşma	N
-karşılaşmalan	V
-karşılaşmalaş	V
 karşılaştır	V
 karşılık	NC
 karşılıkklı	N
@@ -35254,12 +35182,9 @@ kasvetleş	V
 kasık	N
 kasıklan	V
 kasıklaş	V
-kasıl	N
 kasılgan	N
 kasılganlan	V
 kasılganlaş	V
-kasıllan	V
-kasıllaş	V
 kasılım	N
 kasılımlan	V
 kasılımlaş	V
@@ -35305,6 +35230,7 @@ katakomplaş	V
 katakulli	N
 katakullilen	V
 katakullileş	V
+katalanca	P
 katalepsi	N
 katalepsilen	V
 katalepsileş	V
@@ -35332,7 +35258,7 @@ katamaranlaş	V
 katana	N
 katanalan	V
 katanalaş	V
-katar	N
+katar	NP
 katarakt	N
 kataraktlan	V
 kataraktlaş	V
@@ -35363,9 +35289,6 @@ kategorize	N
 kategorizelen	V
 kategorizeleş	V
 katet	V
-kateter	N
-kateterlen	V
-kateterleş	V
 katgüt	N
 katgütlen	V
 katgütleş	V
@@ -35396,15 +35319,13 @@ katkılan	V
 katkılaş	V
 katla	V
 katlan	V
-katlantı	N
-katlantılan	V
-katlantılaş	V
 katlaş	V
 katlet	V
 katliam	N
 katliamlan	V
 katliamlaş	V
 katman	N
+katmandu	P
 katmanlan	V
 katmanlaş	V
 katmer	N
@@ -35539,7 +35460,7 @@ kavaflaş	V
 kavait	N
 kavaitlen	V
 kavaitleş	V
-kavak	N
+kavak	NP
 kavaklan	V
 kavaklaş	V
 kavaklıdere	P
@@ -35709,6 +35630,7 @@ kayalaş	V
 kayan	N
 kayanlan	V
 kayanlaş	V
+kayapınar	P
 kayar	N
 kayarla	V
 kayarlaş	V
@@ -35726,14 +35648,8 @@ kayağantaş	N
 kayağantaşlan	V
 kayağantaşlaş	V
 kaybet	V
-kaybetme	N
-kaybetmelen	V
-kaybetmeleş	V
 kaybol	V
 kaydet	V
-kaydi	N
-kaydilen	V
-kaydileş	V
 kaydiye	N
 kaydiyelen	V
 kaydiyeleş	V
@@ -35798,12 +35714,9 @@ kaynanadililen	V
 kaynanadilileş	V
 kaynanalan	V
 kaynanalaş	V
-kaynar	N
-kaynarca	N
+kaynarca	NP
 kaynarcalan	V
 kaynarcalaş	V
-kaynarlan	V
-kaynarlaş	V
 kaynat	V
 kaynata	N
 kaynatalan	V
@@ -35812,6 +35725,7 @@ kaynaç	N
 kaynaçlan	V
 kaynaçlaş	V
 kaynaş	V
+kaynaşlı	P
 kaynaşık	N
 kaynaşıklan	V
 kaynaşıklaş	V
@@ -35837,6 +35751,7 @@ kayranlaş	V
 kayrar	P
 kays	P
 kayser	N
+kayseri	P
 kayserlen	V
 kayserleş	V
 kaytaban	N
@@ -35933,12 +35848,13 @@ kazak	N
 kazakistan	P
 kazaklan	V
 kazaklaş	V
+kazakça	P
 kazalan	V
 kazalaş	V
 kazamat	N
 kazamatlan	V
 kazamatlaş	V
-kazan	NV
+kazan	NVP
 kazandibi	N
 kazanlan	V
 kazanlaş	V
@@ -36014,11 +35930,7 @@ kazıkazanlan	V
 kazıkazanlaş	V
 kazıkla	V
 kazıklaş	V
-kazıl	N
-kazılan	V
 kazılaş	V
-kazıllan	V
-kazıllaş	V
 kazım	NP
 kazımkarabekir	P
 kazımlan	V
@@ -36042,6 +35954,7 @@ kaçamaklaş	V
 kaçgöç	N
 kaçgöçlen	V
 kaçgöçleş	V
+kaçkar	P
 kaçkın	N
 kaçkınlan	V
 kaçkınlaş	V
@@ -36050,16 +35963,10 @@ kaçıklan	V
 kaçıklaş	V
 kaçıl	V
 kaçımsa	V
-kaçımsar	N
-kaçımsarlan	V
-kaçımsarlaş	V
 kaçın	V
 kaçıngan	N
 kaçınganlan	V
 kaçınganlaş	V
-kaçıntı	N
-kaçıntılan	V
-kaçıntılaş	V
 kaçınık	N
 kaçınıklan	V
 kaçınıklaş	V
@@ -36067,12 +35974,6 @@ kaçınılmaz	N
 kaçınılmazlan	V
 kaçınılmazlaş	V
 kaçır	V
-kaçırma	N
-kaçırmalan	V
-kaçırmalaş	V
-kaçırım	N
-kaçırımlan	V
-kaçırımlaş	V
 kağan	N
 kağanlan	V
 kağanlaş	V
@@ -36089,7 +35990,7 @@ kağşa	V
 kağşak	N
 kağşaklan	V
 kağşaklaş	V
-kaş	N
+kaş	NP
 kaşa	V
 kaşalot	N
 kaşalotlan	V
@@ -36276,7 +36177,7 @@ kekrelen	V
 kekreleş	V
 kekâ	C
 kekâh	C
-kel	N
+kel	NP
 kelalaka	C
 kelam	N
 kelamlan	V
@@ -36553,7 +36454,7 @@ kepenekleş	V
 kepenk	N
 kepenklen	V
 kepenkleş	V
-kepez	N
+kepez	NP
 kepezlen	V
 kepezleş	V
 kepir	N
@@ -36662,6 +36563,7 @@ kermenleş	V
 kermes	N
 kermeslen	V
 kermesleş	V
+kernevekçe	P
 kerpeten	N
 kerpetenlen	V
 kerpetenleş	V
@@ -36692,7 +36594,6 @@ kerti	N
 kertik	N
 kertikle	V
 kertikleş	V
-kertilen	V
 kertileş	V
 kervan	N
 kervanbaşı	N
@@ -36790,7 +36691,7 @@ kesken	V
 keski	N
 keskilen	V
 keskileş	V
-keskin	N
+keskin	NP
 keskinlen	V
 keskinleş	V
 keslen	V
@@ -36988,6 +36889,7 @@ keşleş	V
 keşmekeş	N
 keşmekeşlen	V
 keşmekeşleş	V
+keşmirce	P
 keşşaf	N
 keşşaflan	V
 keşşaflaş	V
@@ -37011,12 +36913,14 @@ kibriya	P
 kibutz	N
 kibutzlan	V
 kibutzlaş	V
+kiev	P
 kifaf	N
 kifaflan	V
 kifaflaş	V
 kifayet	N
 kifayetlen	V
 kifayetleş	V
+kigali	P
 kik	N
 kikirik	N
 kikiriklen	V
@@ -37187,6 +37091,8 @@ kinestezileş	V
 kinetik	N
 kinetiklen	V
 kinetikleş	V
+kingston	P
+kingstown	P
 kinik	N
 kiniklen	V
 kinikleş	V
@@ -37201,6 +37107,7 @@ kinişlen	V
 kinişleş	V
 kinlen	V
 kinleş	V
+kinşasa	P
 kip	N
 kipe	N
 kipelen	V
@@ -37220,7 +37127,7 @@ kiracılan	V
 kiracılaş	V
 kirala	V
 kiralaş	V
-kiraz	N
+kiraz	NP
 kirazlan	V
 kirazlaş	V
 kirde	N
@@ -37241,6 +37148,7 @@ kireçtaşı	N
 kireçyeren	N
 kireçyerenlen	V
 kireçyerenleş	V
+kiribati	P
 kirik	N
 kiriklen	V
 kirikleş	V
@@ -37371,6 +37279,7 @@ kişilikdışılan	V
 kişilikdışılaş	V
 kişiliklen	V
 kişilikleş	V
+kişinev	P
 kişioğlu	N
 kişioğlulan	V
 kişioğlulaş	V
@@ -37564,6 +37473,7 @@ klâvyeleş	V
 klüz	N
 klüzlen	V
 klüzleş	V
+kmer	P
 koaksiyel	N
 koaksiyellen	V
 koaksiyelleş	V
@@ -37600,6 +37510,8 @@ kocabaş	N
 kocabaşlan	V
 kocabaşlaş	V
 kocabaşı	N
+kocadere	P
+kocaeli	P
 kocakarı	N
 kocakarılan	V
 kocakarılaş	V
@@ -37742,7 +37654,6 @@ kokteyl	N
 kokteyllen	V
 kokteylleş	V
 koku	N
-kokulan	V
 kokulaş	V
 kokurdan	N
 kokurdanlan	V
@@ -37883,9 +37794,11 @@ koloitleş	V
 kolokyum	N
 kolokyumlan	V
 kolokyumlaş	V
+kolombiya	P
 kolombiyum	N
 kolombiyumlan	V
 kolombiyumlaş	V
+kolombo	P
 kolon	N
 koloni	N
 kolonilen	V
@@ -38000,6 +37913,7 @@ komedyen	N
 komedyenlen	V
 komedyenleş	V
 komi	N
+komice	P
 komik	N
 komiklen	V
 komikleş	V
@@ -38025,6 +37939,7 @@ komodinleş	V
 komodor	N
 komodorlan	V
 komodorlaş	V
+komorlar	P
 komot	N
 komotlan	V
 komotlaş	V
@@ -38134,9 +38049,10 @@ komşu	N
 komşulan	V
 komşulaş	V
 kon	V
-konak	N
+konak	NP
 konakla	V
 konaklaş	V
+konakri	P
 konalga	N
 konalgalan	V
 konalgalaş	V
@@ -38158,9 +38074,6 @@ kondomlaş	V
 kondor	N
 kondorlan	V
 kondorlaş	V
-kondu	N
-kondulan	V
-kondulaş	V
 kondüit	N
 kondüitlen	V
 kondüitleş	V
@@ -38467,14 +38380,10 @@ konuklaş	V
 konuksever	N
 konukseverlen	V
 konukseverleş	V
-konulan	V
 konulaş	V
 konum	N
 konumlan	V
 konumlaş	V
-konur	N
-konurlan	V
-konurlaş	V
 konut	N
 konutlan	V
 konutlaş	V
@@ -38483,14 +38392,10 @@ konuşkan	N
 konuşkanlan	V
 konuşkanlaş	V
 konuşlan	V
-konuşma	N
 konuşmacı	N
 konuşmacılan	V
 konuşmacılaş	V
-konuşmalan	V
-konuşmalaş	V
 konuşu	N
-konuşulan	V
 konuşulaş	V
 konvansiyon	N
 konvansiyonel	N
@@ -38573,6 +38478,7 @@ kopek	N
 kopeklen	V
 kopekleş	V
 kopenak	P
+kopenhag	P
 kopil	N
 kopillen	V
 kopilleş	V
@@ -38625,6 +38531,8 @@ kordonelen	V
 kordoneleş	V
 kordonlan	V
 kordonlaş	V
+kore	P
+korece	P
 korelasyon	N
 korelasyonel	N
 korelasyonellen	V
@@ -38662,7 +38570,6 @@ korku	N
 korkudaş	N
 korkudaşlan	V
 korkudaşlaş	V
-korkulan	V
 korkulaş	V
 korkuluk	N
 korkuluklan	V
@@ -38670,6 +38577,7 @@ korkuluklaş	V
 korkunç	N
 korkunçlan	V
 korkunçlaş	V
+korkut	P
 korkuteli	P
 korlan	V
 korlaş	V
@@ -38721,6 +38629,7 @@ korsanzedeleş	V
 korse	N
 korselen	V
 korseleş	V
+korsikaca	P
 kort	N
 korte	N
 kortej	N
@@ -38748,12 +38657,9 @@ koruklan	V
 koruklaş	V
 korulan	V
 korulaş	V
-koruma	N
 korumacı	N
 korumacılan	V
 korumacılaş	V
-korumalan	V
-korumalaş	V
 korun	N
 korunak	N
 korunaklan	V
@@ -38769,6 +38675,7 @@ korunlaş	V
 korunum	N
 korunumlan	V
 korunumlaş	V
+korutürk	P
 korvet	N
 korvetlen	V
 korvetleş	V
@@ -38787,6 +38694,7 @@ koskocalaş	V
 koskocaman	N
 koskocamanlan	V
 koskocamanlaş	V
+kosova	P
 kostak	N
 kostaklan	V
 kostaklaş	V
@@ -38856,13 +38764,7 @@ kovuntu	N
 kovuntulan	V
 kovuntulaş	V
 kovuştur	V
-kovuşturma	N
-kovuşturmalan	V
-kovuşturmalaş	V
 koy	NV
-koyacak	N
-koyacaklan	V
-koyacaklaş	V
 koyak	N
 koyaklan	V
 koyaklaş	V
@@ -38875,9 +38777,8 @@ koygunlaş	V
 koylan	V
 koylaş	V
 koyu	N
-koyulan	V
 koyulaş	V
-koyulhisar	N
+koyulhisar	NP
 koyulhisarlan	V
 koyulhisarlaş	V
 koyult	V
@@ -38977,7 +38878,6 @@ koçlan	V
 koçlaş	V
 koçsa	V
 koçu	N
-koçulan	V
 koçulaş	V
 koğuş	N
 koğuşlan	V
@@ -39013,7 +38913,6 @@ koşuk	N
 koşuklan	V
 koşuklaş	V
 koşul	N
-koşulan	V
 koşulaş	V
 koşulla	V
 koşullaş	V
@@ -39144,6 +39043,7 @@ kreşendolan	V
 kreşendolaş	V
 kreşlen	V
 kreşleş	V
+krice	P
 kriket	N
 kriketlen	V
 kriketleş	V
@@ -39522,9 +39422,6 @@ kumkumalaş	V
 kumla	NV
 kumlalan	V
 kumlalaş	V
-kumlama	N
-kumlamalan	V
-kumlamalaş	V
 kumlaş	V
 kumluca	P
 kumpanya	N
@@ -39539,7 +39436,7 @@ kumpirleş	V
 kumral	N
 kumrallan	V
 kumrallaş	V
-kumru	N
+kumru	NP
 kumrul	P
 kumrulan	V
 kumrulaş	V
@@ -39708,9 +39605,6 @@ kurtadamlan	V
 kurtadamlaş	V
 kurtalan	P
 kurtar	V
-kurtarma	N
-kurtarmalan	V
-kurtarmalaş	V
 kurtarım	N
 kurtarımlan	V
 kurtarımlaş	V
@@ -39961,6 +39855,7 @@ kuytu	N
 kuytulan	V
 kuytulaş	V
 kuyu	N
+kuyucak	P
 kuyudat	N
 kuyudatlan	V
 kuyudatlaş	V
@@ -40292,6 +40187,7 @@ köprücükkemiği	N
 köprüköy	P
 köprülen	V
 köprüleş	V
+köprüçay	P
 köpük	N
 köpüklen	V
 köpükleş	V
@@ -40336,7 +40232,7 @@ körük	N
 körükle	V
 körükleş	V
 kös	N
-köse	N
+köse	NP
 kösele	N
 köselelen	V
 köseleleş	V
@@ -40435,9 +40331,6 @@ köşek	N
 köşekle	V
 köşekleş	V
 köşele	V
-köşeleme	N
-köşelemelen	V
-köşelemeleş	V
 köşeleş	V
 köşetaşı	N
 köşk	NP
@@ -40452,6 +40345,7 @@ kûfîleş	V
 kûhi	N
 kûhilen	V
 kûhileş	V
+küba	P
 kübik	N
 kübiklen	V
 kübikleş	V
@@ -40723,6 +40617,7 @@ kürt	P
 kürtaj	N
 kürtajlan	V
 kürtajlaş	V
+kürtçe	P
 kürtün	NP
 kürtünlen	V
 kürtünleş	V
@@ -40766,14 +40661,10 @@ küsuratlaş	V
 küsurlan	V
 küsurlaş	V
 küsü	N
-küsülen	V
 küsüleş	V
-küsür	N
 küsürat	N
 küsüratlan	V
 küsüratlaş	V
-küsürlen	V
-küsürleş	V
 küsüş	V
 küt	NC
 kütahya	P
@@ -40827,6 +40718,7 @@ küçükdilleş	V
 küçüklen	V
 küçükleş	V
 küçükse	V
+küçükçekmece	P
 küçül	V
 küçümen	N
 küçümenlen	V
@@ -40854,6 +40746,8 @@ kıblenüma	N
 kıblenümalan	V
 kıblenümalaş	V
 kıbrıs	P
+kıbrıscık	P
+kıbrıslı	P
 kıbrısçık	P
 kıdem	N
 kıdemlen	V
@@ -40933,9 +40827,6 @@ kılıflaş	V
 kılık	N
 kılıklan	V
 kılıklaş	V
-kılır	N
-kılırlan	V
-kılırlaş	V
 kılıç	N
 kılıçbalığı	N
 kılıçhane	N
@@ -40945,9 +40836,6 @@ kılıçkuyruk	N
 kılıçkuyruklan	V
 kılıçkuyruklaş	V
 kılıçla	V
-kılıçlama	N
-kılıçlamalan	V
-kılıçlamalaş	V
 kılıçlaş	V
 kılış	N
 kılışlan	V
@@ -40996,6 +40884,7 @@ kınnap	N
 kınnaplan	V
 kınnaplaş	V
 kınnesrin	P
+kınık	P
 kıp	V
 kıpkıp	N
 kıpkıplan	V
@@ -41014,7 +40903,6 @@ kıpı	N
 kıpık	N
 kıpıklan	V
 kıpıklaş	V
-kıpılan	V
 kıpılaş	V
 kıpır	C
 kıpırda	V
@@ -41031,9 +40919,6 @@ kıraathanelen	V
 kıraathaneleş	V
 kıraatlen	V
 kıraatleş	V
-kıracak	N
-kıracaklan	V
-kıracaklaş	V
 kırak	N
 kıraklan	V
 kıraklaş	V
@@ -41071,6 +40956,7 @@ kırdılı	C
 kırgın	N
 kırgınlan	V
 kırgınlaş	V
+kırgızca	P
 kırgızistan	P
 kırk	VC
 kırkambar	N
@@ -41105,7 +40991,6 @@ kırkyıl	N
 kırkyıllan	V
 kırkyıllaş	V
 kırkı	N
-kırkılan	V
 kırkılaş	V
 kırkım	N
 kırkımlan	V
@@ -41336,9 +41221,6 @@ kıtipiyoz	N
 kıtipiyozlan	V
 kıtipiyozlaş	V
 kıtla	V
-kıtlama	N
-kıtlamalan	V
-kıtlamalaş	V
 kıtlaş	V
 kıtlık	N
 kıtlıklan	V
@@ -41495,7 +41377,6 @@ kızarkadaşlaş	V
 kızarkadaşı	N
 kızart	V
 kızartı	N
-kızartılan	V
 kızartılaş	V
 kızarık	N
 kızarıklan	V
@@ -41588,6 +41469,7 @@ kızılçamlaş	V
 kızılören	P
 kızılötesi	N
 kızılözen	P
+kızılırmak	P
 kızılşap	N
 kızılşaplan	V
 kızılşaplaş	V
@@ -41612,7 +41494,6 @@ kış	N
 kışkır	V
 kışkırt	V
 kışkırtı	N
-kışkırtılan	V
 kışkırtılaş	V
 kışkış	C
 kışkışla	V
@@ -41929,6 +41810,8 @@ lantanitlen	V
 lantanitleş	V
 lantanlan	V
 lantanlaş	V
+laoca	P
+laos	P
 lap	NC
 lapa	N
 lapalan	V
@@ -42020,6 +41903,7 @@ latilokum	N
 latilokumlan	V
 latilokumlaş	V
 latin	P
+latince	P
 laubali	N
 laubalilen	V
 laubalileş	V
@@ -42114,6 +41998,7 @@ lazımlaş	V
 lazımlık	N
 lazımlıklan	V
 lazımlıklaş	V
+laçin	P
 laçka	N
 laçkalan	V
 laçkalaş	V
@@ -42183,7 +42068,7 @@ lehleş	V
 lehtar	N
 lehtarlan	V
 lehtarlaş	V
-lehçe	N
+lehçe	NP
 lehçelen	V
 lehçeleş	V
 lejant	N
@@ -42291,6 +42176,7 @@ lerzende	P
 lesepase	N
 lesepaselen	V
 lesepaseleş	V
+lesotho	P
 letafet	N
 letafetlen	V
 letafetleş	V
@@ -42300,6 +42186,8 @@ letarjiklen	V
 letarjikleş	V
 letarjilen	V
 letarjileş	V
+letonca	P
+letonya	P
 letçe	P
 leva	N
 levalan	V
@@ -42416,6 +42304,7 @@ liberasyonlaş	V
 libero	N
 liberolan	V
 liberolaş	V
+liberya	P
 libido	N
 libidolan	V
 libidolaş	V
@@ -42431,6 +42320,7 @@ libreleş	V
 libretto	N
 librettolan	V
 librettolaş	V
+libreville	P
 libya	P
 lice	P
 lida	P
@@ -42458,6 +42348,7 @@ ligleş	V
 lignin	N
 ligninlen	V
 ligninleş	V
+lihtenştayn	P
 lika	N
 likalan	V
 likalaş	V
@@ -42485,6 +42376,7 @@ likralaş	V
 likör	N
 likörlen	V
 likörleş	V
+lilongwe	P
 lim	N
 limaki	N
 limakilen	V
@@ -42495,6 +42387,7 @@ limanlaş	V
 limbo	N
 limbolan	V
 limbolaş	V
+limburgca	P
 lime	N
 limelen	V
 limeleş	V
@@ -42538,6 +42431,7 @@ lineerleş	V
 linet	N
 linetlen	V
 linetleş	V
+lingala	P
 linin	N
 lininlen	V
 lininleş	V
@@ -42646,6 +42540,8 @@ litreleş	V
 liturya	N
 lituryalan	V
 lituryalaş	V
+litvanca	P
+litvanya	P
 lityum	N
 lityumlan	V
 lityumlaş	V
@@ -42664,12 +42560,15 @@ liyakatleş	V
 liyezon	N
 liyezonlan	V
 liyezonlaş	V
+lizbon	P
 lizol	N
 lizollen	V
 lizolleş	V
 lizöz	N
 lizözlen	V
 lizözleş	V
+ljubljana	P
+lobamba	P
 lobelya	N
 lobelyalan	V
 lobelyalaş	V
@@ -42766,6 +42665,7 @@ lombozlaş	V
 lonca	N
 loncalan	V
 loncalaş	V
+londra	P
 longa	N
 longalan	V
 longalaş	V
@@ -42842,6 +42742,7 @@ loğusalaş	V
 loş	N
 loşlan	V
 loşlaş	V
+luanda	P
 lulubar	P
 lumbago	N
 lumbagolan	V
@@ -42859,6 +42760,7 @@ luplaş	V
 lupus	N
 lupuslan	V
 lupuslaş	V
+lusaka	P
 lustrin	N
 lustrinlen	V
 lustrinleş	V
@@ -42935,6 +42837,8 @@ lüknet	N
 lüknetlen	V
 lüknetleş	V
 lüks	N
+lüksemburg	P
+lüksemburgca	P
 lükslen	V
 lüksleş	V
 lüksmetre	N
@@ -43024,6 +42928,7 @@ mabut	N
 mabutlan	V
 mabutlaş	V
 macar	P
+macarca	P
 macaristan	P
 macenta	N
 macentalan	V
@@ -43072,7 +42977,7 @@ maddîlen	V
 maddîleş	V
 madem	C
 mademki	C
-maden	N
+maden	NP
 madeni	N
 madenilen	V
 madenileş	V
@@ -43109,6 +43014,7 @@ madreporlar	N
 madreporlarlan	V
 madreporlarlaş	V
 madreporlaş	V
+madrid	P
 madrup	N
 madruplan	V
 madruplaş	V
@@ -43456,6 +43362,7 @@ maişetleş	V
 majeste	N
 majestelen	V
 majesteleş	V
+majuro	P
 majör	N
 majörlen	V
 majörleş	V
@@ -43514,6 +43421,7 @@ makbuz	N
 makbuzlan	V
 makbuzlaş	V
 makedon	P
+makedonca	P
 makedonya	P
 maket	N
 maketlen	V
@@ -43643,20 +43551,25 @@ malarya	N
 malaryalan	V
 malaryalaş	V
 malatya	P
+malavi	P
+malayalam	P
 malayani	N
 malayanilen	V
 malayanileş	V
+malayca	P
 malaz	N
 malazgirt	P
 malazlan	V
 malazlaş	V
+maldivler	P
 malen	N
 malet	V
 malezya	P
 malgama	N
 malgamalan	V
 malgamalaş	V
-mali	N
+malgaşça	P
+mali	NP
 malihulya	N
 malihulyalan	V
 malihulyalaş	V
@@ -43698,6 +43611,8 @@ malmüdürülen	V
 malmüdürüleş	V
 malol	V
 malt	N
+malta	P
+maltaca	P
 maltaeriği	N
 maltahumması	N
 maltepe	P
@@ -43789,6 +43704,7 @@ mamül	N
 mamüllen	V
 mamülleş	V
 mana	NP
+managua	P
 manalan	V
 manalaş	V
 manas	NP
@@ -44026,6 +43942,7 @@ manyaklan	V
 manyaklaş	V
 manyalan	V
 manyalaş	V
+manyas	P
 manyat	N
 manyatlan	V
 manyatlaş	V
@@ -44090,6 +44007,7 @@ mapushanelen	V
 mapushaneleş	V
 mapuslan	V
 mapuslaş	V
+maputo	P
 maraba	N
 marabalan	V
 marabalaş	V
@@ -44108,6 +44026,7 @@ marangozlaş	V
 maranta	N
 marantalan	V
 marantalaş	V
+marathi	P
 maraton	N
 maratonlan	V
 maratonlaş	V
@@ -44126,6 +44045,7 @@ marazîleş	V
 marda	N
 mardalan	V
 mardalaş	V
+mardin	P
 mareşal	N
 mareşallen	V
 mareşalleş	V
@@ -44273,6 +44193,7 @@ marya	N
 maryalan	V
 maryalaş	V
 marş	NC
+marşalca	P
 marşandiz	N
 marşandizlen	V
 marşandizleş	V
@@ -44311,6 +44232,7 @@ masatopu	N
 masaüstü	N
 masaüstülen	V
 masaüstüleş	V
+maseru	P
 masif	N
 masiflen	V
 masifleş	V
@@ -44327,6 +44249,7 @@ maskaralaş	V
 maskarata	N
 maskaratalan	V
 maskaratalaş	V
+maskat	P
 maske	N
 maskele	V
 maskeleş	V
@@ -44542,6 +44465,7 @@ matuke	P
 maun	NP
 maunlan	V
 maunlaş	V
+mauritius	P
 maval	N
 mavallan	V
 mavallaş	V
@@ -44796,6 +44720,7 @@ maşukalan	V
 maşukalaş	V
 maşuklan	V
 maşuklaş	V
+mbabane	P
 me	C
 mead	N
 meadlan	V
@@ -45163,6 +45088,7 @@ meksefe	N
 meksefelen	V
 meksefeleş	V
 meksika	P
+meksiko	P
 mektep	N
 mekteplen	V
 mektepleş	V
@@ -45382,6 +45308,7 @@ menakıplaş	V
 menakıpname	N
 menakıpnamelen	V
 menakıpnameleş	V
+mename	P
 menapoz	N
 menapozlan	V
 menapozlaş	V
@@ -45391,7 +45318,7 @@ mendeburlaş	V
 mendelevyum	N
 mendelevyumlan	V
 mendelevyumlaş	V
-menderes	N
+menderes	NP
 mendereslen	V
 menderesleş	V
 mendil	N
@@ -45503,7 +45430,7 @@ mensuplaş	V
 mensur	N
 mensurlan	V
 mensurlaş	V
-menteşe	N
+menteşe	NP
 menteşelen	V
 menteşeleş	V
 mentol	N
@@ -45548,7 +45475,7 @@ meralan	V
 meralaş	V
 merallen	V
 meralleş	V
-meram	N
+meram	NP
 meramlan	V
 meramlaş	V
 merasim	N
@@ -45638,6 +45565,7 @@ meristemleş	V
 meriyet	N
 meriyetlen	V
 meriyetleş	V
+meriç	P
 merkantilist	N
 merkantilistlen	V
 merkantilistleş	V
@@ -45650,7 +45578,8 @@ merkatlaş	V
 merkep	N
 merkeplen	V
 merkepleş	V
-merkez	N
+merkez	NP
+merkezefendi	P
 merkezi	N
 merkezilen	V
 merkezileş	V
@@ -45698,7 +45627,7 @@ merserize	N
 merserizelen	V
 merserizeleş	V
 mersi	C
-mersin	N
+mersin	NP
 mersinbalığı	N
 mersingiller	N
 mersingillerlen	V
@@ -46336,6 +46265,7 @@ mezhep	N
 mezheplen	V
 mezhepleş	V
 mezid	P
+mezitli	P
 meziyet	N
 meziyetlen	V
 meziyetleş	V
@@ -46703,6 +46633,7 @@ mikromimari	N
 mikromimarilen	V
 mikromimarileş	V
 mikron	N
+mikronezya	P
 mikronlan	V
 mikronlaş	V
 mikroorganizma	N
@@ -46992,6 +46923,7 @@ minnoşlaş	V
 minorka	N
 minorkalan	V
 minorkalaş	V
+minsk	P
 mintan	N
 mintanlan	V
 mintanlaş	V
@@ -47338,6 +47270,7 @@ modülleş	V
 modülâsyon	N
 modülâsyonlan	V
 modülâsyonlaş	V
+mogadişu	P
 moher	N
 moherlen	V
 moherleş	V
@@ -47354,6 +47287,8 @@ molalaş	V
 molas	N
 molaslan	V
 molaslaş	V
+moldova	P
+moldovaca	P
 molekül	N
 moleküler	N
 molekülerlen	V
@@ -47387,6 +47322,7 @@ momentumlaş	V
 monadizm	N
 monadizmlen	V
 monadizmleş	V
+monako	P
 monarşi	N
 monarşik	N
 monarşiklen	V
@@ -47493,6 +47429,7 @@ monotipleş	V
 monoton	N
 monotonlan	V
 monotonlaş	V
+monrovia	P
 monsenyör	N
 monsenyörlen	V
 monsenyörleş	V
@@ -47503,6 +47440,7 @@ montajlaş	V
 monte	N
 montelen	V
 monteleş	V
+montevideo	P
 montgomer	N
 montgomerlen	V
 montgomerleş	V
@@ -47606,6 +47544,7 @@ morötesi	N
 morötesilen	V
 morötesileş	V
 moskof	P
+moskova	P
 mosmor	N
 mosmorlan	V
 mosmorlaş	V
@@ -47676,6 +47615,7 @@ mozole	N
 mozolelen	V
 mozoleleş	V
 moğol	P
+moğolca	P
 moğolistan	P
 mu	C
 muaccel	N
@@ -48390,7 +48330,7 @@ muranalaş	V
 murassa	N
 murassalan	V
 murassalaş	V
-murat	N
+murat	NP
 muratlan	V
 muratlaş	V
 murdar	N
@@ -48409,6 +48349,7 @@ murtlaş	V
 murç	N
 murçlan	V
 murçlaş	V
+musa	P
 musabeyli	P
 musaddak	N
 musaddaklan	V
@@ -48484,6 +48425,7 @@ musluklaş	V
 muson	N
 musonlan	V
 musonlaş	V
+mustafakemalpaşa	P
 mustarip	N
 mustariplen	V
 mustaripleş	V
@@ -48597,6 +48539,7 @@ mutlan	V
 mutlay	P
 mutlaş	V
 mutlu	N
+mutludere	P
 mutlukani	P
 mutlulan	V
 mutlulaş	V
@@ -48734,7 +48677,7 @@ muğlaklaş	V
 muğlâk	N
 muğlâklan	V
 muğlâklaş	V
-muş	N
+muş	NP
 muşahhas	N
 muşahhaslan	V
 muşahhaslaş	V
@@ -48752,6 +48695,8 @@ muştalaş	V
 muştu	N
 muştula	V
 muştulaş	V
+myanmar	P
+myanmarca	P
 mâni	N
 mânia	N
 mânialan	V
@@ -50374,7 +50319,7 @@ mısmıllaş	V
 mısra	N
 mısralan	V
 mısralaş	V
-mısır	N
+mısır	NP
 mısırlan	V
 mısırlaş	V
 mısıryağı	N
@@ -50500,6 +50445,7 @@ naima	P
 naip	N
 naiplen	V
 naipleş	V
+nairobi	P
 nakarat	N
 nakaratlan	V
 nakaratlaş	V
@@ -50801,6 +50747,7 @@ naspet	V
 nasr	P
 nasreddin	P
 nasruddin	P
+nassau	P
 nasyonal	N
 nasyonalist	N
 nasyonalistlen	V
@@ -50864,6 +50811,9 @@ natıkalaş	V
 natır	N
 natırlan	V
 natırlaş	V
+nauru	P
+nauruca	P
+navahoca	P
 navigasyon	N
 navigasyonlan	V
 navigasyonlaş	V
@@ -50876,6 +50826,7 @@ navçağanlaş	V
 naylon	N
 naylonlan	V
 naylonlaş	V
+naypyidaw	P
 naz	N
 nazal	N
 nazallan	V
@@ -50949,6 +50900,7 @@ naşileş	V
 naşir	N
 naşirlen	V
 naşirleş	V
+ndonga	P
 ne	C
 neba	P
 nebahaddin	P
@@ -51192,6 +51144,8 @@ neoplâzmalaş	V
 neozoik	N
 neozoiklen	V
 neozoikleş	V
+nepal	P
+nepalce	P
 nepotist	N
 nepotistlen	V
 nepotistleş	V
@@ -51425,6 +51379,8 @@ neşterleş	V
 neşvünema	N
 neşvünemalan	V
 neşvünemalaş	V
+ngerulmud	P
+niamey	P
 nice	N
 nicel	N
 nicele	V
@@ -51474,6 +51430,7 @@ nihilizm	N
 nihilizmlen	V
 nihilizmleş	V
 nijad	P
+nijer	P
 nijerya	P
 nik	N
 nikah	N
@@ -51515,7 +51472,7 @@ nikâh	N
 nikâhlan	V
 nikâhlaş	V
 nilden	P
-nilüfer	N
+nilüfer	NP
 nilüfergiller	N
 nilüfergillerlen	V
 nilüfergillerleş	V
@@ -51658,6 +51615,7 @@ nizamîlen	V
 nizamîleş	V
 nizip	P
 niçin	NC
+niğde	P
 niş	N
 nişaburek	N
 nişabureklen	V
@@ -51784,6 +51742,7 @@ normatifleş	V
 normlan	V
 normlaş	V
 norveç	P
+norveççe	P
 nostalji	N
 nostaljik	N
 nostaljiklen	V
@@ -51832,6 +51791,7 @@ novemvijintilyonlaş	V
 novemvijintilyonuncu	C
 novemvijintilyonunculan	V
 novemvijintilyonunculaş	V
+nuakşot	P
 nuhayle	P
 nuhi	P
 nuhuset	N
@@ -52174,6 +52134,7 @@ oduncullaş	V
 odunkömürü	N
 odunlan	V
 odunlaş	V
+odunpazarı	P
 odyoloji	N
 odyolojik	N
 odyolojiklen	V
@@ -52231,6 +52192,7 @@ oilleş	V
 oje	N
 ojelen	V
 ojeleş	V
+ojibvaca	P
 ojit	N
 ojitlen	V
 ojitleş	V
@@ -52293,6 +52255,7 @@ oksipital	N
 oksipitallen	V
 oksipitalleş	V
 oksit	N
+oksitanca	P
 oksitle	V
 oksitleş	V
 oksiyür	N
@@ -52379,6 +52342,7 @@ okyanusaşırılan	V
 okyanusaşırılaş	V
 okyanuslan	V
 okyanuslaş	V
+okyanusya	P
 oküler	N
 okülerlen	V
 okülerleş	V
@@ -52423,7 +52387,6 @@ olağanlaş	V
 olağanüstü	N
 olağanüstülen	V
 olağanüstüleş	V
-oldu	C
 oldubitti	N
 oldubittilen	V
 oldubittileş	V
@@ -52487,14 +52450,11 @@ olivinlen	V
 olivinleş	V
 ollan	V
 ollaş	V
-olmadı	C
 olmadık	N
 olmadıklan	V
 olmadıklaş	V
 olmazsa	C
-olsa	C
 olsar	P
-olsun	C
 olta	N
 oltalan	V
 oltalaş	V
@@ -52514,9 +52474,6 @@ olumsuzlaş	V
 olupbitti	N
 olupbittilen	V
 olupbittileş	V
-olur	NP
-olurlan	V
-olurlaş	V
 oluş	V
 oluşuk	N
 oluşuklan	V
@@ -52652,7 +52609,6 @@ onkolojilen	V
 onkolojileş	V
 onlan	V
 onlar	C
-onların	C
 onlaş	V
 onmadık	N
 onmadıklan	V
@@ -52684,7 +52640,6 @@ ontolojileş	V
 onum	N
 onumlan	V
 onumlaş	V
-onun	C
 onuncu	C
 onunculan	V
 onunculaş	V
@@ -52830,7 +52785,7 @@ ordinolaş	V
 ordonat	N
 ordonatlan	V
 ordonatlaş	V
-ordu	N
+ordu	NP
 ordubozan	N
 ordubozanlan	V
 ordubozanlaş	V
@@ -52960,6 +52915,7 @@ orojeniklen	V
 orojenikleş	V
 orojenilen	V
 orojenileş	V
+oromca	P
 orospu	N
 orospulan	V
 orospulaş	V
@@ -52979,6 +52935,7 @@ ortadirekleş	V
 ortaelçi	N
 ortaelçilen	V
 ortaelçileş	V
+ortahisar	P
 ortak	N
 ortaklan	V
 ortaklaş	V
@@ -53354,22 +53311,17 @@ otoyollaş	V
 otozomal	N
 otozomallan	V
 otozomallaş	V
+ottawa	P
 otu	N
 otulan	V
 otulaş	V
 otur	V
-oturacak	N
-oturacaklan	V
-oturacaklaş	V
 oturak	N
 oturaklan	V
 oturaklaş	V
 oturgan	N
 oturganlan	V
 oturganlaş	V
-oturma	N
-oturmalan	V
-oturmalaş	V
 oturtma	N
 oturtmalan	V
 oturtmalaş	V
@@ -53394,11 +53346,13 @@ otyiyenleş	V
 otçul	N
 otçullan	V
 otçullaş	V
+ouagadougou	P
 outlook	N
 outlooklan	V
 outlooklaş	V
 ov	V
 ova	N
+ovacık	P
 oval	N
 ovala	V
 ovalaş	V
@@ -53659,6 +53613,7 @@ palasparelen	V
 palaspareleş	V
 palatekin	P
 palatimur	P
+palau	P
 palavra	N
 palavralan	V
 palavralaş	V
@@ -53694,9 +53649,11 @@ paleozoikleş	V
 palet	N
 paletlen	V
 paletleş	V
+pali	P
 palikarya	N
 palikaryalan	V
 palikaryalaş	V
+palikir	P
 palladyum	N
 palladyumlan	V
 palladyumlaş	V
@@ -53746,6 +53703,7 @@ pamuk	N
 pamukaki	N
 pamukakilen	V
 pamukakileş	V
+pamukkale	P
 pamuklan	V
 pamuklaş	V
 pamukotu	N
@@ -54029,6 +53987,7 @@ paralojizmleş	V
 paralâks	N
 paralâkslan	V
 paralâkslaş	V
+paramaribo	P
 paramedikal	N
 paramedikallen	V
 paramedikalleş	V
@@ -54122,6 +54081,7 @@ parfümleş	V
 parga	N
 pargalan	V
 pargalaş	V
+paris	P
 parite	N
 paritelen	V
 pariteleş	V
@@ -54501,6 +54461,7 @@ payandala	V
 payandalaş	V
 payanlan	V
 payanlaş	V
+payas	P
 payda	N
 paydalan	V
 paydalaş	V
@@ -54700,6 +54661,7 @@ pekdemir	P
 pekent	N
 pekentlen	V
 pekentleş	V
+peker	P
 pekergin	P
 pekgöz	P
 peki	C
@@ -54815,6 +54777,7 @@ penalaş	V
 penaltı	N
 penaltılan	V
 penaltılaş	V
+pencapça	P
 pencere	N
 pencerelen	V
 pencereleş	V
@@ -55094,6 +55057,7 @@ pertavsızlaş	V
 pertek	P
 pertlen	V
 pertleş	V
+peru	P
 peruk	N
 peruka	N
 perukalan	V
@@ -55290,6 +55254,7 @@ peştemaliye	N
 peştemaliyelen	V
 peştemaliyeleş	V
 peştu	P
+peştuca	P
 pi	N
 pianta	N
 piantalan	V
@@ -55645,7 +55610,6 @@ pişi	N
 pişik	N
 pişiklen	V
 pişikleş	V
-pişilen	V
 pişileş	V
 pişim	N
 pişimlen	V
@@ -55827,6 +55791,7 @@ plütonyumlaş	V
 plüviyometre	N
 plüviyometrelen	V
 plüviyometreleş	V
+podgorica	P
 podyum	N
 podyumlan	V
 podyumlaş	V
@@ -56088,6 +56053,7 @@ portbebelen	V
 portbebeleş	V
 porte	N
 portekiz	P
+portekizce	P
 portelen	V
 porteleş	V
 portfolyo	N
@@ -56257,6 +56223,7 @@ poşulaş	V
 prafa	N
 prafalan	V
 prafalaş	V
+prag	P
 pragmacı	N
 pragmacılan	V
 pragmacılaş	V
@@ -56269,6 +56236,7 @@ pragmatistleş	V
 pragmatizm	N
 pragmatizmlen	V
 pragmatizmleş	V
+praia	P
 pralin	N
 pralinlen	V
 pralinleş	V
@@ -56343,9 +56311,6 @@ presesyon	N
 presesyonlan	V
 presesyonlaş	V
 presle	V
-presleme	N
-preslemelen	V
-preslemeleş	V
 presleş	V
 prestij	N
 prestijlen	V
@@ -56353,6 +56318,7 @@ prestijleş	V
 presto	N
 prestolan	V
 prestolaş	V
+pretoria	P
 prevantif	N
 prevantiflen	V
 prevantifleş	V
@@ -56404,6 +56370,7 @@ prizmalaş	V
 prizmatik	N
 prizmatiklen	V
 prizmatikleş	V
+priştine	P
 probabilizm	N
 probabilizmlen	V
 probabilizmleş	V
@@ -56777,6 +56744,7 @@ pupalaş	V
 puro	N
 purolan	V
 purolaş	V
+pursaklar	P
 pus	NV
 pusar	V
 pusarık	N
@@ -56813,6 +56781,7 @@ puzzleleş	V
 puşt	NC
 puştlan	V
 puştlaş	V
+pyongyang	P
 pöf	C
 pöfle	V
 pöh	C
@@ -56948,6 +56917,7 @@ pıhtılan	V
 pıhtılaş	V
 pılı	C
 pınar	N
+pınarbaşı	P
 pınarhisar	P
 pınarlan	V
 pınarlaş	V
@@ -57019,7 +56989,9 @@ pıtırtılaş	V
 pıyrım	C
 pışpışla	V
 pışt	C
+quito	P
 rab	NP
+rabat	P
 rabbani	N
 rabbanilen	V
 rabbanileş	V
@@ -57315,6 +57287,7 @@ ram	N
 ramak	N
 ramaklan	V
 ramaklaş	V
+ramallah	P
 ramazan	N
 ramazanlan	V
 ramazanlaş	V
@@ -57841,9 +57814,6 @@ renkkörü	N
 renkle	V
 renkleş	V
 renkse	V
-renkser	N
-renkserlen	V
-renkserleş	V
 renktaş	N
 renktaşlan	V
 renktaşlaş	V
@@ -58158,6 +58128,7 @@ ricalleş	V
 ricat	N
 ricatlen	V
 ricatleş	V
+riga	P
 rijit	N
 rijitlen	V
 rijitleş	V
@@ -58260,6 +58231,7 @@ riyazîleş	V
 riyolit	N
 riyolitlen	V
 riyolitleş	V
+rize	P
 riziko	N
 rizikolan	V
 rizikolaş	V
@@ -58331,6 +58303,8 @@ romantikleş	V
 romantizm	N
 romantizmlen	V
 romantizmleş	V
+romanya	P
+romanşça	P
 romatizma	N
 romatizmal	N
 romatizmalan	V
@@ -58355,6 +58329,7 @@ ropdöşambrlan	V
 ropdöşambrlaş	V
 roplan	V
 roplaş	V
+roseau	P
 rosto	N
 rostolan	V
 rostolaş	V
@@ -58394,6 +58369,8 @@ rozetleş	V
 ruam	N
 ruamlan	V
 ruamlaş	V
+ruanda	P
+ruandaca	P
 ruba	N
 rubai	N
 rubailen	V
@@ -58490,11 +58467,13 @@ rumbalan	V
 rumbalaş	V
 rumeli	P
 rumen	P
+rumence	P
 rumi	P
 rumuz	N
 rumuzlan	V
 rumuzlaş	V
 run	N
+rundice	P
 runik	N
 runiklen	V
 runikleş	V
@@ -58514,6 +58493,7 @@ rustik	N
 rustiklen	V
 rustikleş	V
 rusya	P
+rusça	P
 rutenyum	N
 rutenyumlan	V
 rutenyumlaş	V
@@ -58805,12 +58785,9 @@ sabuniyeleş	V
 sabunla	V
 sabunlaş	V
 sabuntaşı	N
-sabur	N
 sabura	N
 saburalan	V
 saburalaş	V
-saburlan	V
-saburlaş	V
 sabık	N
 sabıka	N
 sabıkalan	V
@@ -59067,7 +59044,7 @@ sairfilmenamlaş	V
 sairlen	V
 sairleş	V
 sak	N
-saka	N
+saka	NP
 sakaf	N
 sakaflan	V
 sakaflaş	V
@@ -59100,6 +59077,7 @@ sakarlaş	V
 sakaroz	N
 sakarozlan	V
 sakarozlaş	V
+sakarya	P
 sakat	N
 sakatat	N
 sakatatlan	V
@@ -59269,7 +59247,6 @@ saldırgan	N
 saldırganlan	V
 saldırganlaş	V
 saldırı	N
-saldırılan	V
 saldırılaş	V
 salep	N
 salepgiller	N
@@ -59409,7 +59386,6 @@ salı	N
 salık	N
 salıklan	V
 salıklaş	V
-salılan	V
 salılaş	V
 salın	V
 salıncak	N
@@ -59460,6 +59436,8 @@ samimîlen	V
 samimîleş	V
 samlan	V
 samlaş	V
+samoa	P
+samoaca	P
 samsa	N
 samsalan	V
 samsalaş	V
@@ -59516,8 +59494,8 @@ sancaklaş	V
 sancaktar	N
 sancaktarlan	V
 sancaktarlaş	V
+sancaktepe	P
 sancı	NV
-sancılan	V
 sancılaş	V
 sandal	N
 sandalağacı	N
@@ -59584,12 +59562,14 @@ sansasyonelleş	V
 sansasyonlan	V
 sansasyonlaş	V
 sanskrit	P
+sanskritçe	P
 sansüalizm	N
 sansüalizmlen	V
 sansüalizmleş	V
 sansür	N
 sansürle	V
 sansürleş	V
+santiago	P
 santiar	N
 santiarlan	V
 santiarlaş	V
@@ -59661,9 +59641,7 @@ sanı	N
 sanık	N
 sanıklan	V
 sanıklaş	V
-sanılan	V
 sanılaş	V
-sanırım	N
 sap	NV
 sapa	NP
 sapak	N
@@ -59732,6 +59710,7 @@ sara	N
 saraciye	N
 saraciyelen	V
 saraciyeleş	V
+saracoğlu	P
 sarahat	NP
 sarahaten	N
 sarahatlen	V
@@ -59745,13 +59724,11 @@ saraklaş	V
 saralan	V
 saralaş	V
 sarar	V
-sarartı	N
-sarartılan	V
-sarartılaş	V
 sarat	N
 saratlan	V
 saratlaş	V
 saray	NP
+saraybosna	P
 saraydüzü	P
 saraykent	P
 sarayköy	P
@@ -59780,6 +59757,7 @@ sardalyeleş	V
 sardoğan	N
 sardoğanlan	V
 sardoğanlaş	V
+sarduca	P
 sardun	N
 sardunlan	V
 sardunlaş	V
@@ -59829,9 +59807,6 @@ sarkomlaş	V
 sarkık	N
 sarkıklan	V
 sarkıklaş	V
-sarkıl	N
-sarkıllan	V
-sarkıllaş	V
 sarkıntı	N
 sarkıntılan	V
 sarkıntılaş	V
@@ -59900,6 +59875,7 @@ sarsımlaş	V
 sarsıntı	N
 sarsıntılan	V
 sarsıntılaş	V
+sart	P
 sarubatu	P
 saruhanlı	P
 sarçe	P
@@ -59957,6 +59933,7 @@ sarıkamış	P
 sarıkanat	N
 sarıkanatlan	V
 sarıkanatlaş	V
+sarıkaya	P
 sarıklan	V
 sarıklaş	V
 sarıkuyruk	N
@@ -59974,7 +59951,6 @@ sarılı	N
 sarılık	N
 sarılıklan	V
 sarılıklaş	V
-sarılılan	V
 sarılılaş	V
 sarım	NP
 sarımercimek	N
@@ -60009,7 +59985,7 @@ sarızambaklaş	V
 sarıçalı	N
 sarıçalılan	V
 sarıçalılaş	V
-sarıçam	N
+sarıçam	NP
 sarıçamlan	V
 sarıçamlaş	V
 sarıçiçek	N
@@ -60084,7 +60060,6 @@ satıh	N
 satıhlan	V
 satıhlaş	V
 satıkbuğra	P
-satılan	V
 satılaş	V
 satılık	N
 satılıklan	V
@@ -60165,11 +60140,7 @@ savsözleş	V
 savtuna	P
 savul	V
 savun	V
-savunma	N
-savunmalan	V
-savunmalaş	V
 savunu	N
-savunulan	V
 savunulaş	V
 savur	VP
 savurgan	N
@@ -60192,7 +60163,7 @@ sayamaklaş	V
 sayaç	N
 sayaçlan	V
 sayaçlaş	V
-saydam	N
+saydam	NP
 saydamlan	V
 saydamlaş	V
 saye	NCP
@@ -60252,9 +60223,6 @@ sayyad	P
 sayı	N
 sayıkla	V
 sayıla	V
-sayılama	N
-sayılamalan	V
-sayılamalaş	V
 sayılaş	V
 sayıltı	N
 sayıltılan	V
@@ -60319,7 +60287,6 @@ saçı	N
 saçık	N
 saçıklan	V
 saçıklaş	V
-saçılan	V
 saçılaş	V
 saçıntı	N
 saçıntılan	V
@@ -60396,7 +60363,6 @@ sağyağ	N
 sağyağlan	V
 sağyağlaş	V
 sağı	N
-sağılan	V
 sağılaş	V
 sağım	N
 sağımlan	V
@@ -60426,6 +60392,7 @@ sebayüdüleş	V
 sebebiyet	N
 sebebiyetlen	V
 sebebiyetleş	V
+seben	P
 sebep	NC
 sebeplen	V
 sebepleş	V
@@ -60457,7 +60424,6 @@ secde	N
 secdelen	V
 secdeleş	V
 seci	N
-secilen	V
 secileş	V
 seciye	NP
 seciyelen	V
@@ -60598,11 +60564,8 @@ sekene	N
 sekenelen	V
 sekeneleş	V
 seki	N
-sekil	N
 sekile	V
 sekileş	V
-sekillen	V
-sekilleş	V
 sekime	P
 sekincilik	N
 sekinciliklen	V
@@ -60820,7 +60783,7 @@ selikalan	V
 selikalaş	V
 selil	P
 selile	P
-selim	N
+selim	NP
 selimiye	P
 selimlen	V
 selimleş	V
@@ -60876,10 +60839,12 @@ selâtin	N
 selâtinlen	V
 selâtinleş	V
 selçik	P
+selçuk	P
 selçuki	N
 selçukilen	V
 selçukileş	V
 selçuklu	P
+selçuklular	P
 selçukî	N
 selçukîlen	V
 selçukîleş	V
@@ -61106,7 +61071,6 @@ senfoniklen	V
 senfonikleş	V
 senfonilen	V
 senfonileş	V
-senin	C
 seninki	C
 senir	N
 senirkent	P
@@ -61286,6 +61250,7 @@ serdengeçti	N
 serdengeçtilen	V
 serdengeçtileş	V
 serdet	V
+serdivan	P
 serdümen	N
 serdümenlen	V
 serdümenleş	V
@@ -61344,7 +61309,6 @@ serigrafi	N
 serigrafilen	V
 serigrafileş	V
 serik	P
-serilen	V
 serileş	V
 serim	N
 serimlen	V
@@ -61563,9 +61527,11 @@ setret	V
 setriavret	N
 setriavretlen	V
 setriavretleş	V
+seul	P
 sev	V
 seva	P
 sevad	P
+sevahilice	P
 sevap	N
 sevaplan	V
 sevaplaş	V
@@ -61587,7 +61553,6 @@ sevi	N
 sevici	N
 sevicilen	V
 sevicileş	V
-sevilen	V
 sevileş	V
 sevim	N
 sevimlen	V
@@ -61634,6 +61599,7 @@ seyahatleş	V
 seyahatname	N
 seyahatnamelen	V
 seyahatnameleş	V
+seydikemer	P
 seydiler	P
 seydişehir	P
 seyek	N
@@ -61649,6 +61615,7 @@ seyfeddin	P
 seyfiye	N
 seyfiyelen	V
 seyfiyeleş	V
+seyhan	P
 seyidhan	P
 seyir	NV
 seyirci	N
@@ -61668,6 +61635,7 @@ seyitali	P
 seyitgazi	P
 seyitlen	V
 seyitleş	V
+seylanca	P
 seylani	N
 seylanilen	V
 seylanileş	V
@@ -61712,6 +61680,7 @@ seyyid	P
 seyyie	N
 seyyielen	V
 seyyieleş	V
+seyşeller	P
 sez	V
 seza	NC
 sezalan	V
@@ -61728,7 +61697,6 @@ sezgi	N
 sezgilen	V
 sezgileş	V
 sezi	N
-sezilen	V
 sezileş	V
 sezin	V
 sezinle	V
@@ -61758,7 +61726,6 @@ seçi	N
 seçik	N
 seçiklen	V
 seçikleş	V
-seçilen	V
 seçileş	V
 seçilim	N
 seçilimlen	V
@@ -61783,9 +61750,6 @@ seğir	V
 seğirdim	N
 seğirdimlen	V
 seğirdimleş	V
-seğirme	N
-seğirmelen	V
-seğirmeleş	V
 seğirt	V
 seğmen	N
 seğmenlen	V
@@ -61796,6 +61760,7 @@ sfagnumlaş	V
 sfenks	N
 sfenkslen	V
 sfenksleş	V
+shona	P
 si	N
 sibak	N
 sibaklan	V
@@ -61984,7 +61949,6 @@ silikonlaş	V
 silikoz	N
 silikozlan	V
 silikozlaş	V
-sililen	V
 silileş	V
 silindir	N
 silindiraj	N
@@ -62011,7 +61975,6 @@ silivri	P
 silk	V
 silkele	V
 silki	N
-silkilen	V
 silkileş	V
 silkin	V
 silkinti	N
@@ -62142,6 +62105,7 @@ sinagoglaş	V
 sinameki	N
 sinamekilen	V
 sinamekileş	V
+sinanpaşa	P
 sinaps	N
 sinapslan	V
 sinapslaş	V
@@ -62157,6 +62121,7 @@ sincabileş	V
 sincabî	N
 sincabîlen	V
 sincabîleş	V
+sincan	P
 sincap	N
 sincapgiller	N
 sincapgillerlen	V
@@ -62164,6 +62129,7 @@ sincapgillerleş	V
 sincaplan	V
 sincaplaş	V
 sincik	P
+sindhi	P
 sindir	V
 sindirim	N
 sindirimlen	V
@@ -62247,6 +62213,7 @@ sinestezileş	V
 sinevizyon	N
 sinevizyonlan	V
 sinevizyonlaş	V
+singapur	P
 singin	N
 singinlen	V
 singinleş	V
@@ -62257,7 +62224,6 @@ sini	N
 sinik	N
 siniklen	V
 sinikleş	V
-sinilen	V
 sinileş	V
 sinir	N
 sinirbilim	N
@@ -62493,6 +62459,7 @@ sitteisevirlen	V
 sitteisevirleş	V
 sittinsene	N
 sivas	P
+sivaslı	P
 siverek	P
 sivil	N
 sivilce	N
@@ -62513,7 +62480,7 @@ sivridillileş	V
 sivrifare	N
 sivrifarelen	V
 sivrifareleş	V
-sivrihisar	N
+sivrihisar	NP
 sivrihisarlan	V
 sivrihisarlaş	V
 sivrikuyruk	N
@@ -62606,9 +62573,6 @@ siyonizm	N
 siyonizmlen	V
 siyonizmleş	V
 siz	C
-sizin	C
-sizler	C
-sizlerin	C
 siğil	N
 siğillen	V
 siğilleş	V
@@ -62688,7 +62652,9 @@ slotlan	V
 slotlaş	V
 slovak	P
 slovakya	P
+slovakça	P
 sloven	P
+slovence	P
 slovenya	P
 slâyt	N
 slâytlan	V
@@ -62786,7 +62752,6 @@ sokulgan	N
 sokulganlan	V
 sokulganlaş	V
 sokulu	N
-sokululan	V
 sokululaş	V
 sokum	N
 sokumlan	V
@@ -62866,6 +62831,8 @@ somaklan	V
 somaklaş	V
 somalan	V
 somalaş	V
+somali	P
+somalice	P
 somata	N
 somatalan	V
 somatalaş	V
@@ -62983,7 +62950,7 @@ sor	V
 sorgu	N
 sorgula	V
 sorgulaş	V
-sorgun	N
+sorgun	NP
 sorgunlan	V
 sorgunlaş	V
 sorguç	N
@@ -63005,7 +62972,6 @@ sorti	N
 sortilen	V
 sortileş	V
 soru	NV
-sorulan	V
 sorulaş	V
 sorum	N
 sorumlan	V
@@ -63026,9 +62992,6 @@ sorutkan	N
 sorutkanlan	V
 sorutkanlaş	V
 soruştur	V
-soruşturma	N
-soruşturmalan	V
-soruşturmalaş	V
 sos	N
 sosis	N
 sosislen	V
@@ -63278,6 +63241,7 @@ spesiyalleş	V
 spiker	N
 spikerlen	V
 spikerleş	V
+spil	P
 spiral	N
 spirallen	V
 spiralleş	V
@@ -63560,6 +63524,7 @@ stilolaş	V
 stoacılık	N
 stoacılıklan	V
 stoacılıklaş	V
+stockholm	P
 stok	N
 stokastik	N
 stokastiklen	V
@@ -63689,6 +63654,7 @@ subye	N
 subyelen	V
 subyeleş	V
 suböreği	N
+sucre	P
 sucu	N
 sucuk	N
 sucuklan	V
@@ -63701,7 +63667,7 @@ sucullaş	V
 sudak	N
 sudaklan	V
 sudaklaş	V
-sudan	N
+sudan	NP
 sudanlan	V
 sudanlaş	V
 sudeka	P
@@ -63775,9 +63741,6 @@ sulakyurt	P
 sulamaç	N
 sulamaçlan	V
 sulamaçlaş	V
-sular	C
-sularlan	V
-sularlaş	V
 sulaş	V
 sulfata	N
 sulfatalan	V
@@ -63803,6 +63766,8 @@ sultalaş	V
 sultan	N
 sultanbeyli	P
 sultandağı	P
+sultangazi	P
+sultanhanı	P
 sultanhisar	P
 sultani	N
 sultanibuselik	N
@@ -63851,6 +63816,7 @@ sulusepkenleş	V
 sumak	N
 sumaklan	V
 sumaklaş	V
+sumbas	P
 sumen	N
 sumenlen	V
 sumenleş	V
@@ -63868,6 +63834,7 @@ sunaklan	V
 sunaklaş	V
 sunalan	V
 sunalaş	V
+sundaca	P
 sundurma	N
 sundurmalan	V
 sundurmalaş	V
@@ -63897,7 +63864,6 @@ sunucu	N
 sunuculan	V
 sunuculaş	V
 sunuhi	P
-sunulan	V
 sunulaş	V
 sunum	N
 sunumlan	V
@@ -63953,7 +63919,9 @@ suret	NC
 sureta	N
 suretlen	V
 suretleş	V
+surinam	P
 suriye	P
+suriyeli	P
 surlan	V
 surlaş	V
 sururi	P
@@ -64011,6 +63979,7 @@ sutyen	N
 sutyenlen	V
 sutyenleş	V
 suud	P
+suva	P
 suvar	V
 suvarım	N
 suvarımlan	V
@@ -64119,7 +64088,6 @@ sömürgen	N
 sömürgenlen	V
 sömürgenleş	V
 sömürü	N
-sömürülen	V
 sömürüleş	V
 sön	V
 sönük	N
@@ -64211,9 +64179,6 @@ sözkonusulan	V
 sözkonusulaş	V
 sözle	V
 sözleş	V
-sözleşme	N
-sözleşmelen	V
-sözleşmeleş	V
 sözlü	N
 sözlük	N
 sözlükbilim	N
@@ -64231,7 +64196,7 @@ sözümonalaş	V
 sözünübilmez	N
 sözünübilmezlen	V
 sözünübilmezleş	V
-söğüt	N
+söğüt	NP
 söğütgiller	N
 söğütgillerlen	V
 söğütgillerleş	V
@@ -64341,6 +64306,7 @@ sülalelen	V
 sülaleleş	V
 sülasi	P
 sülek	P
+süleymanpaşa	P
 sülf	N
 sülfamit	N
 sülfamitlen	V
@@ -64361,9 +64327,6 @@ sülfürimetre	N
 sülfürimetrelen	V
 sülfürimetreleş	V
 sülfürle	V
-sülfürleme	N
-sülfürlemelen	V
-sülfürlemeleş	V
 sülfürleş	V
 süline	N
 sülinelen	V
@@ -64500,6 +64463,7 @@ süperstarlaş	V
 süpervizyon	N
 süpervizyonlan	V
 süpervizyonlaş	V
+süphan	P
 süphanallah	C
 süprüntü	N
 süprüntülen	V
@@ -64517,9 +64481,6 @@ sürahileş	V
 sürat	N
 süratlen	V
 süratleş	V
-sürdürüm	N
-sürdürümlen	V
-sürdürümleş	V
 süre	NC
 süreaşımı	N
 sürece	C
@@ -64623,9 +64584,6 @@ sürtüklen	V
 sürtükleş	V
 sürtün	V
 sürtüş	V
-sürtüşme	N
-sürtüşmelen	V
-sürtüşmeleş	V
 sürur	N
 sürurlan	V
 sürurlaş	V
@@ -64643,7 +64601,6 @@ sürücü	N
 sürücülen	V
 sürücüleş	V
 sürükle	V
-sürülen	V
 sürüleş	V
 sürüm	N
 sürümdeğer	N
@@ -64851,9 +64808,6 @@ sıhrî	N
 sıhrîlen	V
 sıhrîleş	V
 sık	NV
-sıkacak	N
-sıkacaklan	V
-sıkacaklaş	V
 sıkboğaz	N
 sıkboğazlan	V
 sıkboğazlaş	V
@@ -64953,9 +64907,6 @@ sınırdaşlan	V
 sınırdaşlaş	V
 sınırdışı	N
 sınırla	V
-sınırlama	N
-sınırlamalan	V
-sınırlamalaş	V
 sınırlaş	V
 sıpa	N
 sıpalan	V
@@ -65010,6 +64961,7 @@ sırnaşık	N
 sırnaşıklan	V
 sırnaşıklaş	V
 sırp	P
+sırpça	P
 sırret	V
 sırrol	V
 sırsıklam	N
@@ -65117,7 +65069,6 @@ sızlayışlan	V
 sızlayışlaş	V
 sızı	N
 sızıl	C
-sızılan	V
 sızılaş	V
 sızıldan	V
 sızıltı	N
@@ -65392,6 +65343,7 @@ tacaver	P
 taceddin	P
 tacik	P
 tacikistan	P
+tacikçe	P
 tacil	N
 tacillen	V
 tacilleş	V
@@ -65460,6 +65412,7 @@ tagaddileş	V
 tagallüp	N
 tagallüplen	V
 tagallüpleş	V
+tagalogca	P
 tagayyür	N
 tagayyürlen	V
 tagayyürleş	V
@@ -65553,6 +65506,7 @@ tahirbuseliklen	V
 tahirbuselikleş	V
 tahirlen	V
 tahirleş	V
+tahitice	P
 tahiyye	P
 tahkik	N
 tahkikat	N
@@ -65618,6 +65572,7 @@ tahnitleş	V
 tahra	N
 tahralan	V
 tahralaş	V
+tahran	P
 tahribat	N
 tahribatlan	V
 tahribatlaş	V
@@ -65738,6 +65693,7 @@ taife	NP
 taifelen	V
 taifeleş	V
 tail	P
+taipei	P
 tair	P
 taire	P
 tak	NV
@@ -65859,9 +65815,6 @@ taklipleş	V
 taklit	N
 taklitlen	V
 taklitleş	V
-takma	N
-takmalan	V
-takmalaş	V
 takograf	N
 takograflan	V
 takograflaş	V
@@ -65918,12 +65871,9 @@ taksonomi	N
 taksonomilen	V
 taksonomileş	V
 takt	N
-takti	N
 taktik	N
 taktiklen	V
 taktikleş	V
-taktilen	V
-taktileş	V
 taktir	N
 taktirlen	V
 taktirleş	V
@@ -66003,6 +65953,7 @@ talakıselaseleş	V
 talan	N
 talanla	V
 talanlaş	V
+talas	P
 talaz	N
 talazlan	V
 talazlaş	V
@@ -66087,6 +66038,7 @@ tallahilen	V
 tallahileş	V
 tallan	V
 tallaş	V
+tallinn	P
 taltif	N
 taltiflen	V
 taltifleş	V
@@ -66150,6 +66102,7 @@ tamgün	N
 tamik	N
 tamiklen	V
 tamikleş	V
+tamilce	P
 tamim	N
 tamimlen	V
 tamimleş	V
@@ -66360,7 +66313,6 @@ tapyokalaş	V
 tapı	N
 tapık	C
 tapıkla	V
-tapılan	V
 tapılaş	V
 tapın	V
 tapınak	N
@@ -66405,9 +66357,6 @@ taraklaş	V
 taralı	N
 taralılan	V
 taralılaş	V
-tarama	N
-taramalan	V
-taramalaş	V
 taranga	N
 tarangalan	V
 tarangalaş	V
@@ -66516,22 +66465,18 @@ tarsinleş	V
 tarsus	P
 tart	NV
 tartakla	V
-tartar	N
 tartarat	N
 tartaratlan	V
 tartaratlaş	V
 tartarik	N
 tartariklen	V
 tartarikleş	V
-tartarlan	V
-tartarlaş	V
 tartlan	V
 tartlaş	V
 tartura	N
 tarturalan	V
 tarturalaş	V
 tartı	N
-tartılan	V
 tartılaş	V
 tartım	N
 tartımlan	V
@@ -66539,9 +66484,6 @@ tartımlaş	V
 tartış	NV
 tartışlan	V
 tartışlaş	V
-tartışma	N
-tartışmalan	V
-tartışmalaş	V
 tartışmalı	N
 tartışmalılan	V
 tartışmalılaş	V
@@ -66689,6 +66631,7 @@ tasımlaş	V
 tat	NVP
 tatar	N
 tatarböreği	N
+tatarca	P
 tatarcık	N
 tatarcıklan	V
 tatarcıklaş	V
@@ -66857,6 +66800,7 @@ taya	N
 tayalan	V
 tayalaş	V
 taybe	P
+tayca	P
 taydaş	N
 taydaşlan	V
 taydaşlaş	V
@@ -66892,6 +66836,7 @@ taylak	N
 taylaklan	V
 taylaklaş	V
 taylan	V
+tayland	P
 taylaş	V
 tayt	N
 taytlan	V
@@ -67007,6 +66952,7 @@ taşikardileş	V
 taşizm	N
 taşizmlen	V
 taşizmleş	V
+taşkent	P
 taşkömür	N
 taşkömürlen	V
 taşkömürleş	V
@@ -67056,12 +67002,6 @@ taşımacılaş	V
 taşımlan	V
 taşımlaş	V
 taşın	V
-taşınmaz	N
-taşınmazlan	V
-taşınmazlaş	V
-taşıntı	N
-taşıntılan	V
-taşıntılaş	V
 taşır	V
 taşıt	N
 taşıtlan	V
@@ -67456,6 +67396,7 @@ tegafülleş	V
 teganni	N
 tegannilen	V
 tegannileş	V
+tegucigalpa	P
 tehacüm	N
 tehacümlen	V
 tehacümleş	V
@@ -67822,9 +67763,6 @@ telakki	N
 telakkilen	V
 telakkileş	V
 telala	V
-telalama	N
-telalamalan	V
-telalamalaş	V
 telalan	V
 telalaş	V
 telatin	N
@@ -67935,9 +67873,6 @@ telesekreter	N
 telesekreterlen	V
 telesekreterleş	V
 telesi	V
-telesime	N
-telesimelen	V
-telesimeleş	V
 telesine	N
 telesinelen	V
 telesineleş	V
@@ -68036,6 +67971,7 @@ telsizleş	V
 teltik	N
 teltiklen	V
 teltikleş	V
+telugu	P
 telve	N
 telvelen	V
 telveleş	V
@@ -68179,9 +68115,6 @@ teminlen	V
 teminleş	V
 temiz	N
 temizle	V
-temizleme	N
-temizlemelen	V
-temizlemeleş	V
 temizleş	V
 temizlikçi	N
 temizlikçilen	V
@@ -68266,6 +68199,7 @@ tendon	N
 tendonlan	V
 tendonlaş	V
 tendubay	P
+tendürek	P
 tendürüst	N
 tendürüstlen	V
 tendürüstleş	V
@@ -68443,7 +68377,6 @@ tepi	N
 tepik	N
 tepikle	V
 tepikleş	V
-tepilen	V
 tepileş	V
 tepin	V
 tepir	N
@@ -68523,6 +68456,7 @@ terbiyevîleş	V
 terbiyum	N
 terbiyumlan	V
 terbiyumlaş	V
+tercan	P
 tercih	N
 tercihan	N
 tercihane	N
@@ -69354,7 +69288,9 @@ teşvişleş	V
 teşyi	N
 teşyilen	V
 teşyileş	V
+thimphu	P
 ti	NC
+tibetçe	P
 tican	P
 ticani	N
 ticanilen	V
@@ -69380,6 +69316,7 @@ ticarîleş	V
 tifdruk	N
 tifdruklan	V
 tifdruklaş	V
+tiflis	P
 tifo	N
 tifolan	V
 tifolaş	V
@@ -69499,7 +69436,7 @@ tiramisulaş	V
 tiramola	N
 tiramolalan	V
 tiramolalaş	V
-tiran	N
+tiran	NP
 tiranlan	V
 tiranlaş	V
 tirat	N
@@ -69588,9 +69525,6 @@ titreklen	V
 titrekleş	V
 titrem	N
 titremle	V
-titremleme	N
-titremlemelen	V
-titremlemeleş	V
 titremleş	V
 titreş	V
 titreşim	N
@@ -69628,7 +69562,7 @@ tok	N
 toka	N
 tokalan	V
 tokalaş	V
-tokat	N
+tokat	NP
 tokatla	V
 tokatlaş	V
 tokaç	N
@@ -69777,7 +69711,8 @@ tonbalığı	N
 toner	N
 tonerlen	V
 tonerleş	V
-tonga	N
+tonga	NP
+tongaca	P
 tongalan	V
 tongalaş	V
 tonik	N
@@ -69935,6 +69870,7 @@ toprakbastılaş	V
 toprakbilim	N
 toprakbilimlen	V
 toprakbilimleş	V
+toprakkale	P
 toprakla	V
 topraklaş	V
 toprakrengi	N
@@ -70013,6 +69949,7 @@ tornetleş	V
 tornistan	N
 tornistanlan	V
 tornistanlaş	V
+toroslar	P
 torpido	N
 torpidobot	N
 torpidobotlan	V
@@ -70129,6 +70066,7 @@ tozşekerleş	V
 toğrul	N
 toğrullan	V
 toğrullaş	V
+trablus	P
 trabzon	P
 trader	N
 traderlen	V
@@ -70567,6 +70505,7 @@ trükleş	V
 tsunami	N
 tsunamilen	V
 tsunamileş	V
+tswana	P
 tu	C
 tual	N
 tuallen	V
@@ -70850,7 +70789,6 @@ tutuklulaş	V
 tutuksuz	N
 tutuksuzlan	V
 tutuksuzlaş	V
-tutulan	V
 tutulaş	V
 tutulma	N
 tutulmalan	V
@@ -70878,6 +70816,7 @@ tuvaletlen	V
 tuvaletleş	V
 tuvallen	V
 tuvalleş	V
+tuvalu	P
 tuyuğ	N
 tuyuğlan	V
 tuyuğlaş	V
@@ -70926,6 +70865,7 @@ tuğyanlaş	V
 tuş	N
 tuşla	V
 tuşlaş	V
+tuşpa	P
 tvist	N
 tvistlen	V
 tvistleş	V
@@ -70970,7 +70910,6 @@ törpüleş	V
 tös	C
 töskür	V
 töskürü	N
-töskürülen	V
 töskürüleş	V
 tövbe	N
 tövbekar	N
@@ -71160,26 +71099,32 @@ türetimleş	V
 türev	N
 türevlen	V
 türevleş	V
+türk	P
+türkeli	P
 türki	N
 türkilen	V
 türkileş	V
 türkistan	P
 türkiyat	P
+türkiye	P
 türkkupası	N
 türkkupasılan	V
 türkkupasılaş	V
 türkkıyması	N
 türkkıymasılan	V
 türkkıymasılaş	V
+türkmence	P
 türkmenistan	P
 türkolog	P
 türkoloji	P
+türkoğlu	P
 türkuaz	N
 türkuazlan	V
 türkuazlaş	V
 türkuvaz	N
 türkuvazlan	V
 türkuvazlaş	V
+türkçe	P
 türkü	N
 türkücü	N
 türkücülen	V
@@ -71339,7 +71284,6 @@ tıntın	N
 tıntınlan	V
 tıntınlaş	V
 tını	N
-tınılan	V
 tınılaş	V
 tıp	N
 tıpa	N
@@ -71524,6 +71468,7 @@ uknum	NP
 uknumlan	V
 uknumlaş	V
 ukrayna	P
+ukraynaca	P
 ukubet	N
 ukubetlen	V
 ukubetleş	V
@@ -71544,7 +71489,7 @@ ulaç	N
 ulaçlan	V
 ulaçlaş	V
 ulağ	P
-ulaş	V
+ulaş	VP
 ulaşım	N
 ulaşımlan	V
 ulaşımlaş	V
@@ -71570,7 +71515,9 @@ ultraviyole	N
 ultraviyolelen	V
 ultraviyoleleş	V
 ulu	NV
+ulubey	P
 uluborlu	P
+uludağ	P
 uludere	P
 ulufe	N
 ulufelen	V
@@ -71587,7 +71534,7 @@ ulumlaş	V
 uluorta	N
 uluortalan	V
 uluortalaş	V
-ulus	N
+ulus	NP
 ulusal	N
 ulusallan	V
 ulusallaş	V
@@ -71633,14 +71580,13 @@ umdeleş	V
 ummadık	N
 ummadıklan	V
 ummadıklaş	V
-umman	N
+umman	NP
 ummanlan	V
 ummanlaş	V
 umre	N
 umrelen	V
 umreleş	V
 umu	N
-umulan	V
 umulaş	V
 umum	NC
 umumhane	N
@@ -71736,6 +71682,7 @@ urban	P
 urbanizm	N
 urbanizmlen	V
 urbanizmleş	V
+urduca	P
 urfa	P
 urgan	N
 urganlan	V
@@ -71760,9 +71707,6 @@ usan	V
 usangın	N
 usangınlan	V
 usangınlaş	V
-usantı	N
-usantılan	V
-usantılaş	V
 usanç	N
 usançlan	V
 usançlaş	V
@@ -71875,9 +71819,6 @@ uyaran	N
 uyaranlan	V
 uyaranlaş	V
 uyarla	V
-uyarlama	N
-uyarlamalan	V
-uyarlamalaş	V
 uyarlaç	N
 uyarlaçlan	V
 uyarlaçlaş	V
@@ -71886,7 +71827,6 @@ uyartı	N
 uyartılan	V
 uyartılaş	V
 uyarı	N
-uyarılan	V
 uyarılaş	V
 uyarım	N
 uyarımlan	V
@@ -71911,9 +71851,6 @@ uygar	N
 uygarlan	V
 uygarlaş	V
 uygula	V
-uygulama	N
-uygulamalan	V
-uygulamalaş	V
 uygulayım	N
 uygulayımbilim	N
 uygulayımbilimlen	V
@@ -71926,6 +71863,7 @@ uygunlaş	V
 uygunsuz	N
 uygunsuzlan	V
 uygunsuzlaş	V
+uygurca	P
 uyku	N
 uykulan	V
 uykulaş	V
@@ -71999,9 +71937,6 @@ uzanım	N
 uzanımlan	V
 uzanımlaş	V
 uzat	V
-uzatma	N
-uzatmalan	V
-uzatmalaş	V
 uzatım	N
 uzatımlan	V
 uzatımlaş	V
@@ -72023,11 +71958,7 @@ uziletişimlen	V
 uziletişimleş	V
 uzlan	V
 uzlaş	V
-uzlaşma	N
-uzlaşmalan	V
-uzlaşmalaş	V
 uzlaşı	N
-uzlaşılan	V
 uzlaşılaş	V
 uzlaşım	N
 uzlaşımlan	V
@@ -72050,6 +71981,7 @@ uzundere	P
 uzuneşek	N
 uzuneşeklen	V
 uzuneşekleş	V
+uzungöl	P
 uzunkuyruk	N
 uzunkuyruklan	V
 uzunkuyruklaş	V
@@ -72091,9 +72023,6 @@ uçandaireleş	V
 uçankale	N
 uçankalelen	V
 uçankaleleş	V
-uçar	N
-uçarlan	V
-uçarlaş	V
 uçarı	N
 uçarılan	V
 uçarılaş	V
@@ -72147,7 +72076,6 @@ uğraş	NVP
 uğraşlan	V
 uğraşlaş	V
 uğraşı	N
-uğraşılan	V
 uğraşılaş	V
 uğru	N
 uğrula	V
@@ -72170,7 +72098,7 @@ uğut	N
 uğutlan	V
 uğutlaş	V
 uğuştur	V
-uşak	N
+uşak	NP
 uşakkapan	N
 uşakkapanlan	V
 uşakkapanlaş	V
@@ -72206,6 +72134,7 @@ vadet	V
 vadi	N
 vadilen	V
 vadileş	V
+vaduz	P
 vafe	P
 vafid	P
 vafire	P
@@ -72362,6 +72291,8 @@ valizleş	V
 valla	C
 vallaha	C
 vallahi	C
+valletta	P
+valonca	P
 vals	N
 valslen	V
 valsleş	V
@@ -72401,6 +72332,7 @@ vantriloklaş	V
 vantuz	N
 vantuzlan	V
 vantuzlaş	V
+vanuatu	P
 vapur	N
 vapurdumanı	N
 vapurdumanılan	V
@@ -72526,6 +72458,7 @@ varyoslan	V
 varyoslaş	V
 varış	P
 varışlı	P
+varşova	P
 vasal	N
 vasallan	V
 vasallaş	V
@@ -72584,6 +72517,7 @@ vatanseverleş	V
 vatanî	N
 vatanîlen	V
 vatanîleş	V
+vatikan	P
 vatka	N
 vatkalan	V
 vatkalaş	V
@@ -72845,6 +72779,7 @@ vemiz	P
 vena	N
 venalan	V
 venalaş	V
+venezuela	P
 ventilasyon	N
 ventilasyonlan	V
 ventilasyonlaş	V
@@ -72860,9 +72795,6 @@ verdi	N
 verdilen	V
 verdileş	V
 vere	N
-verecek	N
-vereceklen	V
-verecekleş	V
 verelen	V
 vereleş	V
 verem	N
@@ -72885,7 +72817,6 @@ veri	N
 verici	N
 vericilen	V
 vericileş	V
-verilen	V
 verileş	V
 verim	N
 verimkar	N
@@ -73046,6 +72977,7 @@ vicdanlaş	V
 vicdanî	N
 vicdanîlen	V
 vicdanîleş	V
+victoria	P
 vida	N
 vidad	P
 vidala	NV
@@ -73073,7 +73005,9 @@ videoteypleş	V
 vido	N
 vidolan	V
 vidolaş	V
+vientiane	P
 vietnam	P
+vietnamca	P
 vigla	N
 viglalan	V
 viglalaş	V
@@ -73113,6 +73047,7 @@ villalaş	V
 villâ	N
 villâlan	V
 villâlaş	V
+vilnius	P
 vilâdî	N
 vilâdîlen	V
 vilâdîleş	V
@@ -73220,6 +73155,7 @@ viyak	C
 viyakla	V
 viyalan	V
 viyalaş	V
+viyana	P
 viyol	N
 viyola	N
 viyolalan	V
@@ -73281,6 +73217,7 @@ vokalleş	V
 volan	N
 volanlan	V
 volanlaş	V
+volapük	P
 volatilite	N
 volatilitelen	V
 volatiliteleş	V
@@ -73483,9 +73420,11 @@ washington	P
 web	N
 weblen	V
 webleş	V
+wellington	P
 wiki	N
 wikilen	V
 wikileş	V
+windhoek	P
 ya	C
 yaa	C
 yaaa	C
@@ -73563,15 +73502,14 @@ yahudi	NP
 yahudilen	V
 yahudileş	V
 yahut	C
+yahyal	P
 yahyalı	P
 yahşi	N
+yahşihan	P
 yahşilen	V
 yahşileş	V
 yak	NV
 yaka	NP
-yakacak	N
-yakacaklan	V
-yakacaklaş	V
 yakacık	P
 yakakent	P
 yakala	V
@@ -73584,7 +73522,6 @@ yakarca	N
 yakarcalan	V
 yakarcalaş	V
 yakarı	N
-yakarılan	V
 yakarılaş	V
 yakaza	N
 yakazalan	V
@@ -73611,11 +73548,11 @@ yakmaçlaş	V
 yaktın	P
 yakub	P
 yakut	N
+yakutiye	P
 yakutlan	V
 yakutlaş	V
 yakzan	P
 yakı	N
-yakılan	V
 yakılaş	V
 yakım	N
 yakımlan	V
@@ -73703,6 +73640,7 @@ yalnız	NC
 yalnızca	N
 yalnızlan	V
 yalnızlaş	V
+yalova	P
 yalpa	N
 yalpak	N
 yalpaklan	V
@@ -73719,7 +73657,7 @@ yaltak	N
 yaltaklan	V
 yaltaklaş	V
 yalvar	V
-yalvaç	N
+yalvaç	NP
 yalvaçlan	V
 yalvaçlaş	V
 yalçın	N
@@ -73787,6 +73725,7 @@ yamanlaş	V
 yamaç	N
 yamaçlan	V
 yamaçlaş	V
+yamoussoukro	P
 yampiri	N
 yampirilen	V
 yampirileş	V
@@ -73983,12 +73922,9 @@ yapbozlaş	V
 yapkın	N
 yapkınlan	V
 yapkınlaş	V
-yapma	N
 yapmacık	N
 yapmacıklan	V
 yapmacıklaş	V
-yapmalan	V
-yapmalaş	V
 yaprak	N
 yaprakbiti	N
 yaprakkurusu	N
@@ -74028,7 +73964,6 @@ yapıklaş	V
 yapılabilirlik	N
 yapılabilirliklen	V
 yapılabilirlikleş	V
-yapılan	V
 yapılaş	V
 yapılaşma	N
 yapılaşmalan	V
@@ -74097,7 +74032,6 @@ yaratı	N
 yaratık	N
 yaratıklan	V
 yaratıklaş	V
-yaratılan	V
 yaratılaş	V
 yaratım	N
 yaratımlan	V
@@ -74127,7 +74061,7 @@ yardımlaş	V
 yardımsever	N
 yardımseverlen	V
 yardımseverleş	V
-yaren	N
+yaren	NP
 yarenbaşı	N
 yarenbaşılan	V
 yarenbaşılaş	V
@@ -74226,12 +74160,9 @@ yarıçaplaş	V
 yarış	NV
 yarışlan	V
 yarışlaş	V
-yarışma	N
 yarışmacı	N
 yarışmacılan	V
 yarışmacılaş	V
-yarışmalan	V
-yarışmalaş	V
 yarışım	N
 yarışımlan	V
 yarışımlaş	V
@@ -74287,7 +74218,7 @@ yatalaklaş	V
 yatay	N
 yataylan	V
 yataylaş	V
-yatağan	N
+yatağan	NP
 yatağanlan	V
 yatağanlaş	V
 yatkı	N
@@ -74311,7 +74242,6 @@ yatı	N
 yatık	N
 yatıklan	V
 yatıklaş	V
-yatılan	V
 yatılaş	V
 yatılı	N
 yatılılan	V
@@ -74326,6 +74256,7 @@ yatırım	N
 yatırımlan	V
 yatırımlaş	V
 yatış	V
+yaunde	P
 yav	C
 yavan	N
 yavanlan	V
@@ -74415,9 +74346,6 @@ yayık	NP
 yayıkla	V
 yayıklaş	V
 yayıl	V
-yayılma	N
-yayılmalan	V
-yayılmalaş	V
 yayılım	N
 yayılımlan	V
 yayılımlaş	V
@@ -74507,7 +74435,6 @@ yazıişleri	N
 yazık	NC
 yazıklan	V
 yazıklaş	V
-yazılan	V
 yazılaş	V
 yazılı	N
 yazılılan	V
@@ -74573,7 +74500,6 @@ yağölçer	N
 yağölçerlen	V
 yağölçerleş	V
 yağı	N
-yağılan	V
 yağılaş	V
 yağıltı	N
 yağıltılan	V
@@ -74596,9 +74522,6 @@ yağışölçerleş	V
 yaş	N
 yaşa	VC
 yaşam	N
-yaşama	N
-yaşamalan	V
-yaşamalaş	V
 yaşambilim	N
 yaşambilimlen	V
 yaşambilimleş	V
@@ -74650,7 +74573,6 @@ yedigenlen	V
 yedigenleş	V
 yedigir	P
 yedikardeş	P
-yedilen	V
 yedileş	V
 yedinci	C
 yedincilen	V
@@ -74804,6 +74726,7 @@ yemekhanelen	V
 yemekhaneleş	V
 yemeklen	V
 yemekleş	V
+yemen	P
 yemeni	N
 yemenilen	V
 yemenileş	V
@@ -75007,7 +74930,6 @@ yeti	N
 yetik	N
 yetiklen	V
 yetikleş	V
-yetilen	V
 yetileş	V
 yetim	N
 yetimhane	N
@@ -75118,15 +75040,18 @@ yeşilova	P
 yeşilsazan	N
 yeşilsazanlan	V
 yeşilsazanlaş	V
+yeşilyurt	P
 yeşilzeytin	N
 yeşilzeytinlen	V
 yeşilzeytinleş	V
 yeşilçekirge	N
 yeşilçekirgelen	V
 yeşilçekirgeleş	V
+yeşilırmak	P
 yeşim	N
 yeşimlen	V
 yeşimleş	V
+yidiş	P
 yilbik	N
 yilbiklen	V
 yilbikleş	V
@@ -75158,9 +75083,6 @@ yitim	N
 yitimlen	V
 yitimleş	V
 yitir	V
-yitirim	N
-yitirimlen	V
-yitirimleş	V
 yiv	N
 yivaçar	N
 yivaçarlan	V
@@ -75291,7 +75213,6 @@ yontu	N
 yontuk	N
 yontuklan	V
 yontuklaş	V
-yontulan	V
 yontulaş	V
 yoo	C
 yor	V
@@ -75310,8 +75231,8 @@ yorgunlan	V
 yorgunlaş	V
 yort	V
 yortu	N
-yortulan	V
 yortulaş	V
+yorubaca	P
 yorum	N
 yorumla	V
 yorumlaş	V
@@ -75399,12 +75320,9 @@ yumuk	N
 yumuklan	V
 yumuklaş	V
 yumul	V
-yumur	N
 yumurcak	N
 yumurcaklan	V
 yumurcaklaş	V
-yumurlan	V
-yumurlaş	V
 yumurta	N
 yumurtacık	N
 yumurtacıklan	V
@@ -75434,13 +75352,15 @@ yumuşakçalarlaş	V
 yumuşakçalaş	V
 yun	V
 yuna	N
-yunak	N
+yunak	NP
 yunaklan	V
 yunaklaş	V
 yunalan	V
 yunalaş	V
+yunanca	P
 yunanistan	P
 yunus	N
+yunusemre	P
 yunuslan	V
 yunuslaş	V
 yurdcan	P
@@ -75582,9 +75502,6 @@ yöneyselleş	V
 yönlen	V
 yönleş	V
 yönse	V
-yönseme	N
-yönsemelen	V
-yönsemeleş	V
 yöntem	N
 yöntembilim	N
 yöntembilimlen	V
@@ -75609,9 +75526,6 @@ yüceleş	V
 yücelim	N
 yücelimlen	V
 yücelimleş	V
-yücelti	N
-yüceltilen	V
-yüceltileş	V
 yük	N
 yükle	V
 yüklem	N
@@ -75687,6 +75601,7 @@ yüregir	P
 yürek	N
 yüreklen	V
 yürekleş	V
+yüreğir	P
 yürü	V
 yürük	N
 yürüklen	V
@@ -75701,9 +75616,6 @@ yürüt	V
 yürüteç	N
 yürüteçlen	V
 yürüteçleş	V
-yürütme	N
-yürütmelen	V
-yürütmeleş	V
 yürütüm	N
 yürütümlen	V
 yürütümleş	V
@@ -75759,9 +75671,6 @@ yüzleş	V
 yüzlük	N
 yüzlüklen	V
 yüzlükleş	V
-yüzme	N
-yüzmelen	V
-yüzmeleş	V
 yüznumara	N
 yüznumaralan	V
 yüznumaralaş	V
@@ -75799,7 +75708,6 @@ yıkı	N
 yıkık	N
 yıkıklan	V
 yıkıklaş	V
-yıkılan	V
 yıkılaş	V
 yıkım	N
 yıkımlan	V
@@ -75840,7 +75748,7 @@ yıldıra	V
 yıldırak	NP
 yıldıraklan	V
 yıldıraklaş	V
-yıldırım	N
+yıldırım	NP
 yıldırımkıran	N
 yıldırımkıranlan	V
 yıldırımkıranlaş	V
@@ -75854,6 +75762,7 @@ yıldızanasonu	N
 yıldızbilim	N
 yıldızbilimlen	V
 yıldızbilimleş	V
+yıldızeli	P
 yıldızkümesi	N
 yıldızla	V
 yıldızlaş	V
@@ -75875,6 +75784,7 @@ yıllaş	V
 yıllık	N
 yıllıklan	V
 yıllıklaş	V
+yılmaz	P
 yılsonu	N
 yılık	N
 yılıklan	V
@@ -75988,6 +75898,7 @@ zafiyetleş	V
 zafran	N
 zafranlan	V
 zafranlaş	V
+zagreb	P
 zahir	N
 zahirde	N
 zahirdelen	V
@@ -76125,7 +76036,7 @@ zannet	V
 zanneyle	V
 zannol	V
 zannolun	V
-zap	V
+zap	VP
 zaparta	N
 zapartalan	V
 zapartalaş	V
@@ -76524,6 +76435,7 @@ zeytunîlen	V
 zeytunîleş	V
 zeyyal	P
 zeyyan	P
+zhuangca	P
 zibaru	P
 zibidi	N
 zibidilen	V
@@ -76611,6 +76523,7 @@ zilzurna	N
 zimamdar	N
 zimamdarlan	V
 zimamdarlaş	V
+zimbabve	P
 zimmet	N
 zimmetlen	V
 zimmetleş	V
@@ -76764,9 +76677,6 @@ zorgu	N
 zorgulan	V
 zorgulaş	V
 zorla	V
-zorlama	N
-zorlamalan	V
-zorlamalaş	V
 zorlaş	V
 zorlu	N
 zorlulan	V
@@ -76797,6 +76707,7 @@ zulalaş	V
 zulmet	NV
 zulmetlen	V
 zulmetleş	V
+zulu	P
 zulüm	N
 zulümlen	V
 zulümleş	V
@@ -77087,6 +76998,7 @@ zıypaklaş	V
 çabuk	NC
 çabuklan	V
 çabuklaş	V
+çad	P
 çadır	N
 çadırlan	V
 çadırlaş	V
@@ -77113,19 +77025,13 @@ zıypaklaş	V
 çakaralmazlaş	V
 çakarlan	V
 çakarlaş	V
-çaker	N
-çakerlen	V
-çakerleş	V
 çakkal	C
 çaklan	V
 çaklaş	V
-çakma	N
 çakmak	N
 çakmaklan	V
 çakmaklaş	V
 çakmaktaşı	N
-çakmalan	V
-çakmalaş	V
 çakozla	V
 çakra	N
 çakralan	V
@@ -77182,9 +77088,6 @@ zıypaklaş	V
 çakşırlaş	V
 çal	NVP
 çala	N
-çalacak	N
-çalacaklan	V
-çalacaklaş	V
 çalak	N
 çalakalem	N
 çalakamçı	N
@@ -77234,12 +77137,9 @@ zıypaklaş	V
 çalkılaş	V
 çallan	V
 çallaş	V
-çalma	N
 çalmacı	N
 çalmacılan	V
 çalmacılaş	V
-çalmalan	V
-çalmalaş	V
 çalmaç	N
 çalmaçlan	V
 çalmaçlaş	V
@@ -77262,7 +77162,6 @@ zıypaklaş	V
 çalıkuşu	N
 çalıkuşulan	V
 çalıkuşulaş	V
-çalılan	V
 çalılaş	V
 çalım	N
 çalımla	V
@@ -77277,9 +77176,6 @@ zıypaklaş	V
 çalışkan	N
 çalışkanlan	V
 çalışkanlaş	V
-çalışma	N
-çalışmalan	V
-çalışmalaş	V
 çalıştay	N
 çalıştaylan	V
 çalıştaylaş	V
@@ -77291,6 +77187,7 @@ zıypaklaş	V
 çamat	N
 çamatlan	V
 çamatlaş	V
+çamaş	P
 çamaşır	N
 çamaşırhane	N
 çamaşırhanelen	V
@@ -77304,6 +77201,8 @@ zıypaklaş	V
 çamgillerleş	V
 çamlan	V
 çamlaş	V
+çamlıdere	P
+çamlıhemşin	P
 çamlık	N
 çamlıklan	V
 çamlıklaş	V
@@ -77349,6 +77248,7 @@ zıypaklaş	V
 çangırtı	N
 çangırtılan	V
 çangırtılaş	V
+çankaya	P
 çankırı	P
 çanlan	V
 çanlaş	V
@@ -77395,7 +77295,6 @@ zıypaklaş	V
 çapralaş	V
 çapraz	N
 çaprazla	V
-çaprazlama	N
 çaprazlamasına	N
 çaprazlaş	V
 çaprazvari	N
@@ -77563,7 +77462,6 @@ zıypaklaş	V
 çatıklan	V
 çatıklaş	V
 çatıl	C
-çatılan	V
 çatılaş	V
 çatın	V
 çatır	C
@@ -77575,9 +77473,6 @@ zıypaklaş	V
 çatışkı	N
 çatışkılan	V
 çatışkılaş	V
-çatışma	N
-çatışmalan	V
-çatışmalaş	V
 çatışık	N
 çatışıklan	V
 çatışıklaş	V
@@ -77614,7 +77509,7 @@ zıypaklaş	V
 çavşır	N
 çavşırlan	V
 çavşırlaş	V
-çay	N
+çay	NP
 çayan	NP
 çayanlan	V
 çayanlaş	V
@@ -77631,7 +77526,7 @@ zıypaklaş	V
 çayhane	N
 çayhanelen	V
 çayhaneleş	V
-çaykara	N
+çaykara	NP
 çaykaralan	V
 çaykaralaş	V
 çaylak	N
@@ -77646,6 +77541,7 @@ zıypaklaş	V
 çayırlaş	V
 çayırmelikesi	N
 çayırotu	N
+çayırova	P
 çayırsedefi	N
 çaça	N
 çaçabalığı	N
@@ -77677,11 +77573,9 @@ zıypaklaş	V
 çağla	NV
 çağlalan	V
 çağlalaş	V
-çağlar	N
-çağlarlan	V
-çağlarlaş	V
 çağlayan	N
 çağlayancerit	P
+çağlayangil	P
 çağlayanlan	V
 çağlayanlaş	V
 çağlayık	NP
@@ -77716,9 +77610,6 @@ zıypaklaş	V
 çağırtı	N
 çağırtılan	V
 çağırtılaş	V
-çağırım	N
-çağırımlan	V
-çağırımlaş	V
 çaşıt	N
 çaşıtla	V
 çaşıtlaş	V
@@ -77834,12 +77725,9 @@ zıypaklaş	V
 çekiştir	V
 çeklen	V
 çekleş	V
-çekme	N
 çekmece	N
 çekmecelen	V
 çekmeceleş	V
-çekmelen	V
-çekmeleş	V
 çekmen	N
 çekmenlen	V
 çekmenleş	V
@@ -77848,9 +77736,11 @@ zıypaklaş	V
 çektiri	N
 çektirilen	V
 çektirileş	V
+çekya	P
 çekyat	N
 çekyatlan	V
 çekyatlaş	V
+çekçe	P
 çekçek	N
 çekçeklen	V
 çekçekleş	V
@@ -77858,7 +77748,7 @@ zıypaklaş	V
 çeküllen	V
 çekülleş	V
 çel	V
-çelebi	N
+çelebi	NP
 çelebilen	V
 çelebileş	V
 çelek	N
@@ -77878,13 +77768,11 @@ zıypaklaş	V
 çelgileş	V
 çelgin	P
 çelik	N
+çelikhan	P
 çelikhane	N
 çelikhanelen	V
 çelikhaneleş	V
 çelikle	V
-çelikleme	N
-çeliklemelen	V
-çeliklemeleş	V
 çelikleş	V
 çelikçomak	N
 çelikçomaklan	V
@@ -77917,7 +77805,7 @@ zıypaklaş	V
 çeltek	N
 çelteklen	V
 çeltekleş	V
-çeltik	N
+çeltik	NP
 çeltiklen	V
 çeltikleş	V
 çeman	P
@@ -78054,6 +77942,7 @@ zıypaklaş	V
 çetrefil	N
 çetrefillen	V
 çetrefilleş	V
+çevaca	P
 çeven	P
 çevgen	N
 çevgenlen	V
@@ -78075,14 +77964,10 @@ zıypaklaş	V
 çeviribilim	N
 çeviribilimlen	V
 çeviribilimleş	V
-çevirilen	V
 çevirileş	V
 çevirim	N
 çevirimlen	V
 çevirimleş	V
-çevirme	N
-çevirmelen	V
-çevirmeleş	V
 çevirmen	N
 çevirmenlen	V
 çevirmenleş	V
@@ -78132,6 +78017,7 @@ zıypaklaş	V
 çeçe	N
 çeçelen	V
 çeçeleş	V
+çeçence	P
 çeçlen	V
 çeçleş	V
 çeğmel	N
@@ -78246,6 +78132,7 @@ zıypaklaş	V
 çinakop	N
 çinakoplan	V
 çinakoplaş	V
+çince	P
 çine	P
 çinekop	N
 çinekoplan	V
@@ -78345,9 +78232,6 @@ zıypaklaş	V
 çitlembiklen	V
 çitlembikleş	V
 çitleş	V
-çitme	N
-çitmelen	V
-çitmeleş	V
 çitmik	N
 çitmiklen	V
 çitmikleş	V
@@ -78375,9 +78259,6 @@ zıypaklaş	V
 çizburger	N
 çizburgerlen	V
 çizburgerleş	V
-çizecek	N
-çizeceklen	V
-çizecekleş	V
 çizel	N
 çizelge	N
 çizelgelen	V
@@ -78412,7 +78293,6 @@ zıypaklaş	V
 çiziklen	V
 çizikleş	V
 çiziktir	V
-çizilen	V
 çizileş	V
 çizim	N
 çizimlen	V
@@ -78438,9 +78318,6 @@ zıypaklaş	V
 çiçekseverlen	V
 çiçekseverleş	V
 çiçeksi	V
-çiçeksime	N
-çiçeksimelen	V
-çiçeksimeleş	V
 çiçektozu	N
 çiğ	N
 çiğbörek	N
@@ -78668,6 +78545,8 @@ zıypaklaş	V
 çorlan	V
 çorlaş	V
 çorman	P
+çoruh	P
+çorum	P
 çotanak	N
 çotanaklan	V
 çotanaklaş	V
@@ -78706,7 +78585,7 @@ zıypaklaş	V
 çoğurcuk	N
 çoğurcuklan	V
 çoğurcuklaş	V
-çubuk	N
+çubuk	NP
 çubukla	V
 çubuklaş	V
 çucu	N
@@ -78731,14 +78610,12 @@ zıypaklaş	V
 çukur	N
 çukurlan	V
 çukurlaş	V
+çukurova	P
 çul	N
 çulha	N
 çulhalan	V
 çulhalaş	V
 çulla	V
-çullama	N
-çullamalan	V
-çullamalaş	V
 çullaş	V
 çulluk	N
 çullukgiller	N
@@ -78767,6 +78644,7 @@ zıypaklaş	V
 çuvaldızlaş	V
 çuvalla	V
 çuvallaş	V
+çuvaşça	P
 çuşka	N
 çuşkalan	V
 çuşkalaş	V
@@ -78934,9 +78812,6 @@ zıypaklaş	V
 çıfıtlan	V
 çıfıtlaş	V
 çık	V
-çıkacak	N
-çıkacaklan	V
-çıkacaklaş	V
 çıkagel	V
 çıkak	N
 çıkaklan	V
@@ -78963,9 +78838,6 @@ zıypaklaş	V
 çıkma	N
 çıkmalan	V
 çıkmalaş	V
-çıkmaz	N
-çıkmazlan	V
-çıkmazlaş	V
 çıkra	N
 çıkralan	V
 çıkralaş	V
@@ -79015,7 +78887,7 @@ zıypaklaş	V
 çımbarlaş	V
 çımkır	V
 çın	NC
-çınar	N
+çınar	NP
 çınarcık	P
 çınargiller	N
 çınargillerlen	V
@@ -79090,14 +78962,10 @@ zıypaklaş	V
 çırnıklan	V
 çırnıklaş	V
 çırp	V
-çırpma	N
-çırpmalan	V
-çırpmalaş	V
 çırpı	N
 çırpıcı	N
 çırpıcılan	V
 çırpıcılaş	V
-çırpılan	V
 çırpılaş	V
 çırpın	V
 çırpıntı	N
@@ -79179,7 +79047,6 @@ zıypaklaş	V
 çığırtkanlan	V
 çığırtkanlaş	V
 çığırtı	N
-çığırtılan	V
 çığırtılaş	V
 çığırış	N
 çığırışlan	V
@@ -79202,9 +79069,6 @@ zıypaklaş	V
 ödeklen	V
 ödekleş	V
 ödem	N
-ödeme	N
-ödemelen	V
-ödemeleş	V
 ödemlen	V
 ödemleş	V
 ödence	N
@@ -79313,7 +79177,6 @@ zıypaklaş	V
 ölçerleş	V
 ölçude	C
 ölçü	NC
-ölçülen	V
 ölçüleş	V
 ölçüm	N
 ölçümle	V
@@ -79328,7 +79191,6 @@ zıypaklaş	V
 ölüdoğa	N
 ölüdoğalan	V
 ölüdoğalaş	V
-ölülen	V
 ölüleş	V
 ölüm	NC
 ölümcül	N
@@ -79435,7 +79297,6 @@ zıypaklaş	V
 önergelen	V
 önergeleş	V
 öneri	N
-önerilen	V
 önerileş	V
 önerti	N
 önertilen	V
@@ -79448,7 +79309,6 @@ zıypaklaş	V
 önezeleş	V
 öngör	V
 öngörü	N
-öngörülen	V
 öngörüleş	V
 öngörüşme	N
 öngörüşmelen	V
@@ -79617,9 +79477,6 @@ zıypaklaş	V
 örneklemleş	V
 örnekleş	V
 örnekse	V
-örnekseme	N
-örneksemelen	V
-örneksemeleş	V
 örneğin	C
 örs	N
 örsele	V
@@ -79639,14 +79496,12 @@ zıypaklaş	V
 örtük	N
 örtüklen	V
 örtükleş	V
-örtülen	V
 örtüleş	V
 örtün	V
 örü	N
 örük	N
 örüklen	V
 örükleş	V
-örülen	V
 örüleş	V
 örüm	N
 örümce	N
@@ -79708,7 +79563,6 @@ zıypaklaş	V
 ötürük	N
 ötürüklen	V
 ötürükleş	V
-ötürülen	V
 ötürüleş	V
 öv	V
 öveç	N
@@ -79718,26 +79572,17 @@ zıypaklaş	V
 övgülen	V
 övgüleş	V
 övün	V
-övünce	N
-övüncelen	V
-övünceleş	V
 övünek	N
 övüneklen	V
 övünekleş	V
 övüngen	N
 övüngenlen	V
 övüngenleş	V
-övüntü	N
-övüntülen	V
-övüntüleş	V
 övünç	N
 övünçlen	V
 övünçleş	V
 öykü	N
 öyküle	V
-öyküleme	N
-öykülemelen	V
-öykülemeleş	V
 öyküleş	V
 öykün	V
 öyle	NC
@@ -79749,9 +79594,11 @@ zıypaklaş	V
 öylesine	N
 öyleyse	C
 öz	N
+özal	P
 özalgı	N
 özalgılan	V
 özalgılaş	V
+özalp	P
 özbakım	N
 özbakımlan	V
 özbakımlaş	V
@@ -79762,6 +79609,7 @@ zıypaklaş	V
 özbağışıklıklan	V
 özbağışıklıklaş	V
 özbekistan	P
+özbekçe	P
 özbeslenen	N
 özbeslenenlen	V
 özbeslenenleş	V
@@ -79846,7 +79694,6 @@ zıypaklaş	V
 özengenliklen	V
 özengenlikleş	V
 özeni	N
-özenilen	V
 özenileş	V
 özenlen	V
 özenleş	V
@@ -80034,16 +79881,12 @@ zıypaklaş	V
 öğrenimleş	V
 öğret	NV
 öğreti	N
-öğretilen	V
 öğretileş	V
 öğretim	N
 öğretimlen	V
 öğretimleş	V
 öğretlen	V
 öğretleş	V
-öğretme	N
-öğretmelen	V
-öğretmeleş	V
 öğretmen	N
 öğretmenevi	N
 öğretmenlen	V
@@ -80250,12 +80093,12 @@ zıypaklaş	V
 üreysel	N
 üreysellen	V
 üreyselleş	V
+ürgüplü	P
 ürk	V
 ürkek	N
 ürkeklen	V
 ürkekleş	V
 ürkü	N
-ürkülen	V
 ürküleş	V
 ürküntü	N
 ürküntülen	V
@@ -80311,6 +80154,7 @@ zıypaklaş	V
 üsküf	N
 üsküflen	V
 üsküfleş	V
+üsküp	P
 üsküre	N
 üskürelen	V
 üsküreleş	V
@@ -80478,9 +80322,6 @@ zıypaklaş	V
 üzlük	N
 üzlüklen	V
 üzlükleş	V
-üzme	N
-üzmelen	V
-üzmeleş	V
 üzül	V
 üzüm	NP
 üzümlen	V
@@ -80518,9 +80359,6 @@ zıypaklaş	V
 üçkâğıtlan	V
 üçkâğıtlaş	V
 üçle	V
-üçler	NP
-üçlerlen	V
-üçlerleş	V
 üçleş	V
 üçtaş	N
 üçtaşlan	V
@@ -80562,6 +80400,7 @@ zıypaklaş	V
 üşütükleş	V
 üşüş	V
 ıcığı	C
+ıgbo	P
 ıh	VC
 ıhh	C
 ıhhh	C
@@ -80572,9 +80411,6 @@ zıypaklaş	V
 ıhlamurgillerleş	V
 ıhlamurlan	V
 ıhlamurlaş	V
-ıhma	N
-ıhmalan	V
-ıhmalaş	V
 ıkla	V
 ıklım	C
 ıknat	P
@@ -80590,7 +80426,7 @@ zıypaklaş	V
 ılgım	N
 ılgımlan	V
 ılgımlaş	V
-ılgın	N
+ılgın	NP
 ılgıncar	N
 ılgıncarlan	V
 ılgıncarlaş	V
@@ -80664,7 +80500,7 @@ zıypaklaş	V
 ırkîleş	V
 ırlan	V
 ırlaş	V
-ırmak	N
+ırmak	NP
 ırmaklan	V
 ırmaklaş	V
 ırz	N
@@ -81030,6 +80866,7 @@ zıypaklaş	V
 şahikalan	V
 şahikalaş	V
 şahin	N
+şahinbey	P
 şahinlen	V
 şahinleş	V
 şahit	N
@@ -81194,6 +81031,7 @@ zıypaklaş	V
 şalvar	N
 şalvarlan	V
 şalvarlaş	V
+şam	P
 şama	N
 şamalan	V
 şamalaş	V
@@ -81266,6 +81104,7 @@ zıypaklaş	V
 şanjmanlaş	V
 şanlan	V
 şanlaş	V
+şanlıurfa	P
 şano	N
 şanolan	V
 şanolaş	V
@@ -81369,6 +81208,7 @@ zıypaklaş	V
 şark	NP
 şarkadak	N
 şarki	N
+şarkikaraağaç	P
 şarkilen	V
 şarkileş	V
 şarkiyat	N
@@ -81487,7 +81327,6 @@ zıypaklaş	V
 şaşkınlan	V
 şaşkınlaş	V
 şaşı	N
-şaşılan	V
 şaşılaş	V
 şaşır	V
 şaşırtmaca	N
@@ -81664,9 +81503,6 @@ zıypaklaş	V
 şekerciboyası	N
 şekerkamışı	N
 şekerle	V
-şekerleme	N
-şekerlemelen	V
-şekerlemeleş	V
 şekerleş	V
 şekerpancarı	N
 şekerpare	N
@@ -82026,6 +81862,7 @@ zıypaklaş	V
 şilep	N
 şileplen	V
 şilepleş	V
+şili	P
 şilin	N
 şilinlen	V
 şilinleş	V

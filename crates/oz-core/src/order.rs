@@ -26,6 +26,9 @@ enum Slot {
     Voice,
     /// The negative `-mA`, which is also the verbal noun (`okuma`).
     Negative,
+    /// The ability suffix `-(y)Abil`: after voice and the negative, before tense
+    /// (`ol+ma+yabil+ir`), and before the negative of a verbal noun (`yap+abil+me+mek`).
+    Ability,
     /// Tense, mood and the other verb-only endings: `-Iyor`, `-Ir`, `-mAz`, `-mAlI`,
     /// `-ArAk`, `-IncA`, `-Irken`. As verb endings they take no case or possessive ending.
     /// Words such as `gelir`, `yazar`, `çıkmaz` that do are nouns of their own; telling
@@ -53,6 +56,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "Caus" => &[Voice, Copula],
         "Pass" | "Refl" | "Recip" => &[Voice],
         "Neg" => &[Negative],
+        "Abil" => &[Ability],
         "VerbAgent" => &[VerbToNoun],
         "Inf" | "Fut" | "PartDIk" => &[Participle],
         // Prog, AorPos, AorNeg, Nec, GerDiv, GerWhen, GerWhile and any label added
@@ -74,12 +78,14 @@ fn slot_may_precede(inner: Slot, outer: Slot, verbal: bool) -> bool {
         Person | Copula => true,
         // A case or possessive ending needs a noun before it: a bare verb stem or a
         // finite verb ending (`-Iyor`, `-DI`, `-sA` ...) cannot stand there.
-        Case => !matches!(inner, Case | Voice | Tense | Copula),
-        Poss => !matches!(inner, Case | Poss | Voice | Tense | Copula),
-        Plural => !matches!(inner, Case | Poss | Plural | Voice),
+        Case => !matches!(inner, Case | Voice | Ability | Tense | Copula),
+        Poss => !matches!(inner, Case | Poss | Voice | Ability | Tense | Copula),
+        Plural => !matches!(inner, Case | Poss | Plural | Voice | Ability),
         NounDerivation => matches!(inner, NounDerivation | VerbToNoun),
-        VerbToNoun | Tense | Participle => matches!(inner, Voice | Negative),
-        Negative | Voice => inner == Voice,
+        VerbToNoun | Tense | Participle => matches!(inner, Voice | Negative | Ability),
+        Negative => matches!(inner, Voice | Ability),
+        Ability => matches!(inner, Voice | Negative),
+        Voice => inner == Voice,
     }
 }
 
@@ -157,6 +163,16 @@ mod tests {
         assert!(!may_precede_after("Acc", "PastDef", "oku"));
         assert!(may_precede_after("Neg", "PastDef", "gelme")); // gel+me+di
         assert!(may_precede_after("Pass", "PastEv", "yapıl")); // yap+ıl+mış
+    }
+
+    #[test]
+    fn ability_sits_between_negative_and_tense() {
+        assert!(may_precede("Neg", "Abil")); // ol+ma+yabil+ir
+        assert!(may_precede("Abil", "AorPos")); // yap+abil+ir
+        assert!(may_precede("Abil", "Neg")); // yap+abil+me+mek
+        assert!(may_precede("Pass", "Abil")); // yap+ıl+abil+ir
+        assert!(!may_precede("Abil", "Loc")); // no case right after -(y)Abil
+        assert!(!may_precede("Loc", "Abil"));
     }
 
     #[test]

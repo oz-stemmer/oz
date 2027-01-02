@@ -34,3 +34,20 @@ fn participle_dik_before_a_vowel() {
         ("antepfıstığı", "antepfıstığı"),
     ]);
 }
+
+#[test]
+fn ability_abil() {
+    check(&[
+        ("yapabilirsiniz", "yap"),
+        ("edebilirim", "et"),
+        ("kalabildi", "kal"),
+        ("bulabilirsiniz", "bul"),
+        ("edebilmek", "et"),
+        ("okuyabilir", "oku"),
+        ("olmayabilir", "ol"),
+        ("yapamayabilir", "yap"),
+        ("gelmeyebilir", "gel"),
+        ("kabile", "kabile"),
+        ("rehabilite", "rehabilite"),
+    ]);
+}

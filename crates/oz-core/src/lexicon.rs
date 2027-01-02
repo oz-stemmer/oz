@@ -71,7 +71,7 @@ mod imp {
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
-            | "VerbNoun" | "PartDIk" => Needs::Verb,
+            | "VerbNoun" | "PartDIk" | "Abil" => Needs::Verb,
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).
             "P1sg" | "P2sg" => Needs::Any,
             _ => return None,

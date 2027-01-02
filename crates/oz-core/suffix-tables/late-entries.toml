@@ -21,3 +21,14 @@ forms   = ["dığ", "diğ", "duğ", "düğ", "tığ", "tiğ", "tuğ", "tüğ"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# Ability -(y)Abil: yap+abil+ir, oku+yabil+ir, ol+ma+yabil+ir. Only the A
+# changes; the i of "bil" never does. It needs a verb root.
+[[suffix]]
+label   = "Abil"
+class   = "VerbInflection"
+surface = "(y)Abil"
+forms   = ["yabil", "yebil", "abil", "ebil"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

@@ -4,7 +4,32 @@ This crate builds the Öz Turkish stemmer as a WebAssembly file, so it runs in a
 Node.js without a server. It gives the same stems as the `oz` command: the tests check every word
 of the test corpus in both modes.
 
-It is not on npm yet. Build it yourself as shown below.
+It is on npm as `oz-stemmer-wasm`:
+
+```bash
+npm install oz-stemmer-wasm
+```
+
+```js
+import init, { stem } from "oz-stemmer-wasm";
+
+await init(); // a bundler or a web server must serve oz_wasm_bg.wasm next to the script
+stem("kitaplardan"); // "kitap"
+```
+
+In Node.js, load the file yourself:
+
+```js
+import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { initSync, stem } from "oz-stemmer-wasm";
+
+const wasm = createRequire(import.meta.url).resolve("oz-stemmer-wasm/oz_wasm_bg.wasm");
+initSync({ module: readFileSync(wasm) });
+stem("evler"); // "ev"
+```
+
+The rest of this page explains how to build it yourself.
 
 ## Build
 

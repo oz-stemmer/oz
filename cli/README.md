@@ -3,9 +3,10 @@
 The `oz` command finds the stem of Turkish words. It reads one word per line and prints one stem
 per line.
 
-```bash
-cargo install oz-cli
+Install it with `cargo install oz-cli`, or download it for Linux, macOS or Windows from the
+[releases page](https://github.com/oz-stemmer/oz/releases).
 
+```bash
 echo "evler" | oz                      # ev
 echo "kitaplardan" | oz                # kitap
 echo "evliler" | oz                    # evli
@@ -25,4 +26,5 @@ limits.
 
 To use the stemmer from Rust code, use the [`oz-core`](https://crates.io/crates/oz-core) crate.
 
-License: Apache 2.0.
+License: Apache 2.0. The built-in word list keeps the licences of its sources; see the `NOTICE`
+file.

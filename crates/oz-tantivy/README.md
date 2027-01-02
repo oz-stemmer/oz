@@ -21,7 +21,7 @@ by 0.081 over no stemming. The default mode raised it by 0.075, Snowball by 0.06
 
 ```toml
 [dependencies]
-oz-tantivy = { git = "https://github.com/oz-stemmer/oz" }
+oz-tantivy = "0.1"
 tantivy = "0.27"
 ```
 

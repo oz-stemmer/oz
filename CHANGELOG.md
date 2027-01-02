@@ -6,13 +6,46 @@ All notable changes to this project are listed here. The format follows
 
 ## [Unreleased]
 
-The first release is planned as 0.1.0. Nothing is on crates.io yet.
+## [0.1.0]
+
+The first release. It is published as:
+
+- on crates.io: `oz-core` (the library), `oz-dict` (the built-in word list), `oz-cli` (the `oz`
+  command) and `oz-tantivy` (Turkish filters for the Tantivy search engine);
+- on PyPI: `oz-stemmer` (`import oz_stemmer`), with ready-built wheels for Linux (x86_64 and
+  aarch64), macOS (arm64 and x86_64) and Windows (x86_64), for CPython 3.9 and newer;
+- on npm: `oz-stemmer`, a native Node.js module with ready-built binaries for Linux, macOS and
+  Windows (x64 and arm64), and `oz-stemmer-wasm`, the WebAssembly build for web pages and
+  Node.js;
+- on the GitHub release page: the `oz` command for Linux, macOS and Windows (x86_64 and arm64).
+
+### How well it works
+
+These numbers were measured on this version. The README explains each test and how to run it
+again.
+
+- **The project's own test set** (218 words): the default mode gets 199 stems right (91.3%),
+  `--aggressive` 202 (92.7%). Snowball Turkish gets 117 (53.7%). The rules were written with
+  this set in view, so expect lower accuracy on other text.
+- **A held-out test** (17,895 different words from eight Universal Dependencies Turkish
+  treebanks, release 2.19): the default mode matches the treebank lemma for 85.8% of the words
+  (95% interval 84.9% to 86.7%), Snowball Turkish for 50.7%. The later suffix additions were
+  chosen by a study that had also read the errors on this set, so this number may flatter Öz a
+  little.
+- **Search** (the Turkish part of WebFAQ: 10,000 questions, 144,846 answers, BM25): nDCG@10 is
+  0.552 with the default mode and 0.558 with the aggressive mode, against 0.535 with Snowball
+  Turkish and 0.475 with no stemming.
+- **Speed:** the `oz` command stems about 494,000 words per second on one core of an Apple M1 in
+  the default mode, and about 323,000 with `--aggressive`.
+- **Size** (Apple M1): the `oz` program is 683,120 bytes and the WebAssembly file 355,903 bytes,
+  both with the built-in word list inside.
 
 ### Added
 
-- `oz-core`: a rule-based Turkish stemmer. Its table has 40 suffix groups: plural, possessives,
-  noun cases, verb tenses, person endings and common derivations. It checks vowel harmony before
-  it removes a suffix, and it restores the final consonant afterwards (`kitab` becomes `kitap`).
+- `oz-core`: a rule-based Turkish stemmer. Its suffix table has 64 entries: plural,
+  possessives, noun cases, verb tenses, person endings, participles, the copula and common
+  derivations. It checks vowel harmony before it removes a suffix, and it restores the final
+  consonant afterwards (`kitab` becomes `kitap`).
 - Two modes. The default mode removes suffixes until it reaches a known root and keeps that word;
   the aggressive mode also removes derivational suffixes (`evli` becomes `ev`). A word with no
   known root goes to the rules alone: one suffix in the default mode, up to eight in the
@@ -20,34 +53,27 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
 - `Stemmer::analyze` returns the stem, the removed suffixes and a simple confidence score.
 - `oz-cli`: the `oz` command. It reads one word per line and prints the stem, with
   `--aggressive` and `--json` options.
-- `oz-dict`: a list of 32,758 Turkish roots converted from the Zemberek-NLP lexicon (Apache 2.0),
-  compiled into a finite-state transducer (FST) at build time. The stemmer uses a root list by
-  default (`dict` feature), so `trafik` and `ankara` stay whole and `şehre` gives `şehir`.
-  `scripts/build_dict.py --source` replaces it with another list.
-- `oz-dict`: a second root list, now the default, made from Google turkish-morphology
-  (Apache 2.0) and TRmorph (MIT), with about 650 well-known names from Wikidata (CC0). It has
-  about 82,500 roots, most of them verbs built by rule. Before the suffix additions below, it got
-  78.0% of the held-out words right, against 76.8% with the Zemberek list; with them it gets 85.8%,
-  against 84.6%. Build with `OZ_DICT=zemberek` to use the
-  Zemberek list instead.
-- A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
-  that accuracy on it stays at or above 91%.
-- `oz-core`: more suffixes, each measured on the BOUN train and dev splits before it was kept
-  (see `docs/ERRORS.md`): the participles `-DIk`, `-DIğ-`, `-(y)An`, the future `-(y)AcAğ-`,
-  ability `-(y)Abil`, inability `-(y)AmA`, the converb `-(y)Ip`, the copula (`-(y)DI`,
-  `-(y)mIş`, `-(y)sA` after a vowel, and `-(y)ken`), the relative `-ki`, the equative `-CA`, the
-  optative `-(y)AlIm`, `-mIyor`, and the possessive + n + case unit (`alanında`). They are in
-  `crates/oz-core/suffix-tables/late-entries.toml`.
+- `oz-dict`: the built-in word list, compiled into a finite-state transducer (FST) when Öz is
+  built. The default list has 82,557 roots made from Google turkish-morphology (Apache 2.0) and
+  TRmorph (MIT), most of them verbs built by rule, and about 650 well-known names from Wikidata
+  (CC0). Building with `OZ_DICT=zemberek` uses instead a list of 32,758 roots converted from the
+  Zemberek-NLP lexicon (Apache 2.0). The stemmer stops at a known root, so `trafik` and `ankara`
+  stay whole and `şehre` gives `şehir`.
+- `oz-dict`: roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
+  carry the mark `F`: 546 in the default list and 538 in the Zemberek list. `kinds()` can return
+  this bit, so test kinds with `&`, not `==`.
 - `oz-core`: a table of 201 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
   `o`, `bu`, `şu`, `kendi`, the question particle `mi`, and `demek`, `yemek` with i (`bana` gives
   `ben`, `diyor` gives `de`). It is `crates/oz-core/suffix-tables/irregular-forms.toml`.
-- `oz-dict`: roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
-  carry the mark `F`: 546 in the default list, taken from the marks Google turkish-morphology and
-  TRmorph put on these vowels, and 538 in the Zemberek list. `kinds()` can now return this bit,
-  so test kinds with `&`, not `==`.
+- `oz-tantivy`: a Turkish lowercaser and an Öz stemming filter for Tantivy, and a ready analyzer.
+- The Python package `oz-stemmer`, the Node.js module `oz-stemmer` and the WebAssembly package
+  `oz-stemmer-wasm`. Their tests check that they give the same stems as the `oz` command.
+- A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
+  that accuracy on it stays at or above 91%.
 - Property tests and a fuzz target. They check that the stemmer never panics, always finishes,
   never returns a stem longer than the input, and gives the same answer every time.
-- Package details for crates.io, a security policy and this changelog.
+- A release workflow that builds and checks every package before it uploads any, a security
+  policy and this changelog.
 
 ### Known limits
 
@@ -55,4 +81,7 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   as the country, not `su` with a suffix.
 - For a word with no known root, stemming the stem again can remove more, because the default mode
   then removes one suffix per call.
-- `oz-ml`, `oz-service` and `oz-wasm` are placeholders.
+- `oz-ml` and `oz-service` are placeholders. They are not published.
+
+[Unreleased]: https://github.com/oz-stemmer/oz/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/oz-stemmer/oz/releases/tag/v0.1.0

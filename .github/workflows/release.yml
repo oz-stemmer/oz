@@ -246,11 +246,11 @@ jobs:
           got=$(printf 'evliler\n' | "$exe" --aggressive | tr -d '\r')
           [ "$got" = "ev" ] || { echo "::error::expected 'ev' with --aggressive, got '$got'"; exit 1; }
 
-      - name: Accuracy gate on the test set (91% or more)
+      - name: Accuracy gate on the test set (90% or more, as in CI)
         if: matrix.target == 'x86_64-unknown-linux-musl'
         run: |
           python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-            --stemmer target/x86_64-unknown-linux-musl/release/oz --threshold 0.91
+            --stemmer target/x86_64-unknown-linux-musl/release/oz --threshold 0.90
 
       - name: Pack the archive
         env:

@@ -71,7 +71,7 @@ mod imp {
         Some(match label {
             "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Poss1pl" | "Poss2pl" | "Acc"
             | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg"
-            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" => Needs::Nominal,
+            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" => Needs::Nominal,
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
@@ -83,8 +83,9 @@ mod imp {
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).
             "P1sg" | "P2sg" | "CopKen" => Needs::Any,
             // Long units that would otherwise cut a root ending in the same letters: a plain case
-            // ending that fits the root wins over them (oyun+da, not oy+unda).
-            "Poss3Case" | "Equ" => Needs::RankedBelow,
+            // ending that fits the root wins over them (oyun+da, not oy+unda). The agent noun -CI
+            // too: genc+i is genç, not gen+ci.
+            "Poss3Case" | "Equ" | "Agent" => Needs::RankedBelow,
             _ => return None,
         })
     }
@@ -117,6 +118,29 @@ mod imp {
         ("Pass", kind::VERB, kind::VERB),
         // Not "Recip": çalış- and görüş- are verbs of their own, not çal- and gör-.
     ];
+
+    /// Words in the list that end like a possessive or genitive `-In` of a shorter noun, and
+    /// that are much rarer than that reading when another suffix follows: `içinde` is iç+i+n+de,
+    /// not için+de; `altında` is alt+ı+n+da, not altın+da; `evine` is ev+i+n+e. With a suffix on
+    /// them they rank like a suffix that does not fit the root, so the other reading wins when
+    /// there is one. On their own they stay whole (`için`, `altın`), except the ones in
+    /// `GENITIVE_FIRST`. Picked from the BOUN, Kenet and Penn train and dev files.
+    const DEMOTED: &[&str] = &[
+        "altın", "aşkın", "ayın", "belin", "evin", "için", "peşin", "üstün",
+    ];
+
+    /// Words in the list that, even on their own, are nearly always a shorter noun with the
+    /// genitive or possessive `-In` in running text: `evin` is ev+in far more often than the old
+    /// word evin ("core"), `yerin` is yer+in more often than the verb yerin- ("to regret"). They go
+    /// through the search like a word that is not in the list. Picked from the same files, where
+    /// these words on their own have the shorter noun as their lemma 108 times out of 109.
+    const GENITIVE_FIRST: &[&str] = &["ayın", "evin", "taşın", "yerin", "yükün"];
+
+    /// Voice suffixes: causative, passive, reflexive, reciprocal.
+    const VOICE: &[&str] = &["Caus", "Pass", "Refl", "Recip"];
+
+    /// Derivations that make a noun from a noun: kept on a -CI noun that is not in the list.
+    const NOUN_DERIVATION: &[&str] = &["Agent", "Ness", "With", "Without", "Dim"];
 
     /// One stem shape to look up, with its rank (lower is preferred).
     struct Shape<'a> {
@@ -178,6 +202,26 @@ mod imp {
                     'a'
                 };
                 push(out, Cow::Owned(format!("{stem}{ae}")), 2);
+            }
+        }
+
+        // Passive or reflexive -n after a vowel-final verb root: yıka+n+an, ata+n+dı, incele+n+di.
+        // The table has no -n entry (a bare n would cut too many words), so a verb stem that ends in
+        // a vowel and n, and is not a word of its own (sorun, kazan), is also tried without the n
+        // when what is left is a verb. It comes after the shapes above, so that dene+r and
+        // dene+yor win over de+n+er and de+n+iyor. A voice suffix before it is left out: sol+un+un
+        // is not solu+n+un. So is the person ending -lAr, which is also the plural: atanlar is
+        // at+an+lar (those who throw), not ata+n+lar.
+        if needs(s.label) == Some(Needs::Verb)
+            && !VOICE.contains(&s.label)
+            && s.label != "P3pl"
+            && last == Some('n')
+            && before_last.is_some_and(is_vowel)
+            && dict.kinds(stem) == 0
+        {
+            let root = &stem[..stem.len() - 1];
+            if dict.kinds(root) & kind::VERB != 0 {
+                push(out, Cow::Borrowed(root), 2);
             }
         }
     }
@@ -282,7 +326,12 @@ mod imp {
                 if kinds == 0 || (front && kinds & kind::FRONT_HARMONY == 0) || !allow(s, kinds) {
                     continue;
                 }
-                let score = (fit(s.label, kinds), shape.rank, len_key);
+                let class_fit = if DEMOTED.contains(&shape.text.as_ref()) {
+                    2
+                } else {
+                    fit(s.label, kinds)
+                };
+                let score = (class_fit, shape.rank, len_key);
                 if best.as_ref().is_none_or(|b| score < b.score) {
                     best = Some(Step {
                         root: shape.text.into_owned(),
@@ -302,8 +351,25 @@ mod imp {
 
         let (mut stem, mut kinds, mut suffixes) = match dict.kinds(word) {
             0 => search(dict, word, max_layers)?,
+            k if GENITIVE_FIRST.contains(&word) => {
+                search(dict, word, max_layers).unwrap_or_else(|| (word.to_owned(), k, vec![]))
+            }
             k => (word.to_owned(), k, vec![]),
         };
+
+        // A -CI noun that is not in the list (futbolcu): the search went past it to its root
+        // (futbol). Keep the -CI noun, as for a derived word the list has (oyuncu), with what is
+        // inside it (planla+ma+cı) and the noun derivations on it (deniz+ci+lik).
+        if let Some(agent) = suffixes.iter().position(|s| s.label == "Agent") {
+            let mut keep = agent;
+            while keep > 0 && NOUN_DERIVATION.contains(&suffixes[keep - 1].label.as_str()) {
+                keep -= 1;
+            }
+            suffixes.truncate(keep);
+            let outer: usize = suffixes.iter().map(|s| s.surface.len()).sum();
+            stem = word[..word.len() - outer].to_owned();
+            kinds = kind::NOMINAL;
+        }
 
         // Aggressive mode only: remove derivational suffixes while the rest is a known root of
         // the right class. The default mode keeps the first known word (`kitaplık`, `evli`).

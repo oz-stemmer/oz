@@ -22,17 +22,24 @@ The first release. It is published as:
 
 ### How well it works
 
-These numbers were measured on this version. The README explains each test and how to run it
-again.
+The README explains each test and how to run it again.
 
-- **The project's own test set** (218 words): the default mode gets 199 stems right (91.3%),
-  `--aggressive` 202 (92.7%). Snowball Turkish gets 117 (53.7%). The rules were written with
+- **The fresh test set** (the headline numbers): 5,800 different words from UD_Turkish-ULU, a
+  Universal Dependencies treebank that no earlier work on Öz had used. The default mode matches
+  the treebank lemma for 4,797 of them (82.7%, 95% interval 81.3% to 84.0%), `--aggressive` for
+  4,752 (81.9%), and Snowball Turkish for 2,663 (45.9%). A hand check of 100 words from this
+  treebank found 3 wrong lemmas, so no stemmer can reach 100%.
+- **The project's own test set** (218 words): the default mode gets 200 stems right (91.7%),
+  `--aggressive` 203 (93.1%). Snowball Turkish gets 117 (53.7%). The rules were written with
   this set in view, so expect lower accuracy on other text.
-- **A held-out test** (17,895 different words from eight Universal Dependencies Turkish
-  treebanks, release 2.19): the default mode matches the treebank lemma for 85.8% of the words
-  (95% interval 84.9% to 86.7%), Snowball Turkish for 50.7%. The later suffix additions were
-  chosen by a study that had also read the errors on this set, so this number may flatter Öz a
-  little.
+- **The older held-out test** (17,895 different words from eight Universal Dependencies Turkish
+  treebanks, release 2.19): the default mode matches the treebank lemma for 86.4% of the words
+  (95% interval 85.5% to 87.2%), Snowball Turkish for 50.7%. Its errors were read while some of
+  the suffixes were chosen, so this number may flatter Öz a little. That is why the fresh set
+  gives the headline numbers.
+
+The search, speed and size numbers below were measured before the second round of fixes.
+
 - **Search** (the Turkish part of WebFAQ: 10,000 questions and 144,846 answers, searched with
   BM25, the standard keyword scoring). nDCG@10 is a score for how high the right answer comes in
   the first 10 results (1 is best). It is 0.552 with the default mode and 0.558 with the
@@ -44,7 +51,7 @@ again.
 
 ### Added
 
-- `oz-core`: a rule-based Turkish stemmer. Its suffix table has 64 entries: plural,
+- `oz-core`: a rule-based Turkish stemmer. Its suffix table has 60 entries in use: plural,
   possessives, noun cases, verb tenses, person endings, participles, the copula and common
   derivations. It checks vowel harmony before it removes a suffix, and it restores the final
   consonant afterwards (`kitab` becomes `kitap`).
@@ -64,15 +71,28 @@ again.
 - `oz-dict`: roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
   carry the mark `F`: 546 in the default list and 538 in the Zemberek list. `kinds()` can return
   this bit, so test kinds with `&`, not `==`.
-- `oz-core`: a table of 201 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
-  `o`, `bu`, `şu`, `kendi`, the question particle `mi`, and the forms of `demek` and `yemek` in
-  which e becomes i (`bana` gives `ben`, `diyor` gives `de`). It is
+- `oz-core`: a table of 229 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
+  `o`, `bu`, `şu`, `kendi`, `birbiri`, the question particle `mi`, and the forms of `demek` and
+  `yemek` in which e becomes i (`bana` gives `ben`, `diyor` gives `de`). It is
   `crates/oz-core/suffix-tables/irregular-forms.toml`.
 - `oz-tantivy`: a Turkish lowercaser and an Öz stemming filter for Tantivy, and a ready analyzer.
 - The Python package `oz-stemmer`, the Node.js module `oz-stemmer` and the WebAssembly package
   `oz-stemmer-wasm`. Their tests check that they give the same stems as the `oz` command.
 - A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
-  that accuracy on it stays at or above 91%.
+  that accuracy on it stays at or above 90% (197 of 218).
+- A fresh test set for the headline numbers: 5,800 words from the test file of UD_Turkish-ULU,
+  a treebank that no earlier work on Öz had used (`scripts/fetch_fresh.py`,
+  `scripts/eval_fresh.py`). It is sealed: it is scored once per round of changes, nothing is
+  tuned on it, and CI does not run it. `docs/EVALUATION.md` says which test set is for what.
+- The older held-out set is now a CI regression check: the default mode must match at least
+  85.9% of its words.
+- `oz-core`: a second round of fixes, chosen on the train and dev files of the BOUN, Kenet and
+  Penn treebanks (see `docs/ERRORS.md`). A noun in `-CI` that the list does not have stays whole
+  (`futbolcunun` gives `futbolcu`). A passive `-n` after a verb that ends in a vowel comes off
+  (`yıkanan` gives `yıka`). The forms of `birbiri` are handled. A few words in the list that look
+  like a shorter noun with `-In` give way to it (`içinde` gives `iç`, `evin` gives `ev`).
+  `oz_core::suffix::strips` can return the agent noun `-CI`; `strip_one` and the rules without
+  the list never remove it.
 - Property tests and a fuzz target. They check that the stemmer never panics, always finishes,
   never returns a stem longer than the input, and gives the same answer every time.
 - A release workflow that builds and checks every package before it uploads any, a security

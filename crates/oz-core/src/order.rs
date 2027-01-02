@@ -58,7 +58,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "Poss1sg" | "Poss2sg" | "Poss3sg" | "Poss1pl" | "Poss2pl" => &[Poss],
         "Plural" | "P3pl" => &[Plural],
         "NomVerb1sg" | "NomVerb2sg" | "NomVerb1pl" | "P1sg" | "P2sg" | "P1pl" | "P2pl" => &[Person],
-        "Dim" | "With" | "Without" | "Ness" => &[NounDerivation],
+        "Dim" | "With" | "Without" | "Ness" | "Agent" => &[NounDerivation],
         "PastDef" | "PastEv" | "Cond" => &[Copula],
         "Caus" => &[Voice, Copula],
         "Pass" | "Refl" | "Recip" => &[Voice],

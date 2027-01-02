@@ -179,7 +179,9 @@ nouns, 9 missing-suffix errors, `istiyorum` (gives `ist`), `okut`, and two order
 The derivational suffixes `-CI`, `-CA` and the ordinal `-IncI` were not added on purpose. The
 218-pair set removes them (`demirci` → `demir`), but the treebank lemmas keep them
 (`gazeteci`, `yolcu`, `okuyucu`, `kitaplık` stay whole). Without a dictionary `-CI` would also
-break common nouns that end in ç (`ağacı`, `ilacı`, `sonucu`, `amacı`). See the next section.
+break common nouns that end in ç (`ağacı`, `ilacı`, `sonucu`, `amacı`). See the next section. The
+[second round](#second-round-error-groups-from-the-tuning-files) uses `-CI` inside the root-list
+search only, where the list checks what is left.
 
 ## Gold labels to check
 
@@ -401,16 +403,133 @@ list `istemiyor` gives `ist`: the longer `-(y)AmIyor` wins over `-mIyor`.
     `ata`; `yaramadı` gives `yar`).
   - 9 others. Among them, words in `-CI` with the genitive that are not in the root list
     (`yatırımcının` gives `yatırımç`, `pastacının` gives `pastaç`). They are left for the next
-    round.
+    round, and the second round below fixes them.
 - **Not changed here and wrong on `main` too:** `seninki` gives `se` and `beninki` gives `be`
-  (the genitive `-nin` after the short root `se` wins over `-in` after `sen`).
+  (the genitive `-nin` after the short root `se` wins over `-in` after `sen`). With today's default
+  list `seninki` stays whole and `beninki` gives `benin`.
+
+## Second round: error groups from the tuning files
+
+This round took the error groups left after the suffix additions and fixed the ones that pass the
+same rule as above. The rule is checked on the BOUN train and dev files, in the default mode:
+fixed − broken must be more than 2·√(fixed + broken). When fewer than 10 words change, a sign
+test is used instead: it asks how likely the split of fixed and broken words is by chance. The
+train and dev files of Kenet and Penn are a cross-check. Every rule was chosen on these files.
+Two candidates were also dropped because they broke a pair of the project's own 218-pair set,
+and one known error of that set (`evin`) is fixed by step 5. The held-out set and the fresh set
+of pull request #23 were scored at the end, before and after the review fixes; no rule was
+changed because of them.
+
+Each step is measured against the one before it, with the default list. The numbers in
+parentheses are fixed / broken; "needs" is 2·√(fixed + broken).
+
+| # | Change | BOUN, default | BOUN, aggressive | Kenet | Penn | 218 pairs, default / aggressive |
+|---|---|---|---|---|---|---|
+| 1 | A `-CI` noun that the list does not have stays whole (`futbolcunun` gives `futbolcu`, not `futbolç`) | +107 (107 / 0), needs 20.7 | +109 (109 / 0) | +269 (274 / 5) | +188 (189 / 1) | 199 / 202 |
+| 2 | A passive or reflexive `-n` after a verb that ends in a vowel (`yıkanan` gives `yıka`, not `yık`) | +50 (50 / 0), needs 14.1 | +46 (46 / 0) | +17 (19 / 2) | +20 (20 / 0) | 199 / 202 |
+| 3 | The forms of `birbiri` as irregular forms (`birbirine` gives `birbiri`, not `birbir`) | +12 (12 / 0), needs 6.9 | +12 (12 / 0) | +7 (7 / 0) | +3 (3 / 0) | 199 / 202 |
+| 4 | Eight words in the list that look like a shorter noun with `-In` give way to it when a suffix follows (`içinde` gives `iç`, `altında` gives `alt`, `evine` gives `ev`) | +38 (38 / 0), needs 12.3 | +38 (38 / 0) | +35 (35 / 0) | +30 (30 / 0) | 199 / 202 |
+| 5 | Five of these words give way even on their own (`evin` gives `ev`, `yerin` gives `yer`) | +5 (5 / 0), sign test p = 0.03 | +5 (5 / 0) | +4 (4 / 0) | +4 (4 / 0) | 200 / 203 |
+| 6 | Review fix of step 2: the `-n` is not tried after the plural-like ending `-lAr` (`atanlar` gives `at` again) | no change | no change | +1 (1 / 0) | no change | 200 / 203 |
+
+How each works:
+
+1. **`-CI`.** The suffix table already had the agent noun `-CI`, but it was switched off. It is
+   now used only inside the root-list search, and it counts as the weaker reading next to a
+   suffix that fits the root, so `genci` is still `genç` and `ağacı` is still `ağaç`. When the
+   search reaches a root through `-CI`, the stem is the `-CI` noun with the noun suffixes built
+   on it (`denizcilik` stays whole), as for a derived word that the list has (`oyuncu`). The
+   rules without the list never remove it. The cost: a `-CI` noun with `-lIk` now keeps the
+   `-lIk` (`ırkçılık` stays whole; Kenet's lemma is `ırkçı`; 5 words on Kenet), and `yükseltici`
+   is read as `yükselti` + `-ci` (Penn's lemma is `yükselt`).
+2. **Passive `-n`.** The table has no bare `-n`: it would cut too many words. Instead, a verb stem
+   that ends in a vowel and `n`, and is not a word of its own, is also tried without the `n` when
+   what is left is a verb. This comes after the aorist and progressive forms, so `dener` is still
+   `dene`, not `de`. It is not tried after another voice suffix, so `solunun` is still `sol`, and
+   (step 6) not after `-lAr`, so `atanlar` and `bilenler` are read as a participle with the
+   plural (`at`, `bil`). The cost left on Kenet: `okunmuş` now gives `oku`.
+3. **`birbiri`.** Like `kendi`, it takes an extra `n` before a case ending (`birbiri` + `n` +
+   `e`). Kenet and Penn give `birbirleri` as the lemma of the plural forms; BOUN gives `birbiri`.
+   All 28 forms go to `birbiri`, and the table of irregular forms now has 229.
+4. **Look-alike words.** When another suffix follows `altın`, `aşkın`, `ayın`, `belin`, `evin`,
+   `için`, `peşin` or `üstün`, they count as the weaker reading, so the shorter noun wins when
+   it is possible. They were picked from the tuning files, where the shorter noun is the usual
+   lemma of these forms. On their own they stay whole (`için`, `altın`), and so do forms that
+   have no other reading (`altınlar`).
+5. **Words that give way on their own.** `ayın`, `evin`, `taşın`, `yerin` and `yükün` go through
+   the search like words that are not in the list. In the three tuning files these words on their
+   own have the shorter noun as their lemma 108 times out of 109 (once `taşın`).
+
+**Tried and not kept.** The numbers are on BOUN train and dev, default mode, unless marked.
+
+- **`-CA` adverbs kept whole** (`iyice`, `kolayca`): +28 (32 / 4), Kenet +52, Penn +18. But the
+  218-pair set takes `arabaca` back to `araba`, and this broke it. The list marks nouns and
+  adjectives the same way, so it cannot tell `iyice` (a word of its own) from `organizasyonca`
+  (BOUN gives the noun). This needs an adjective mark in the list.
+- **`-(y)IcI` nouns kept whole** in the default mode (`seçici`, `koruyucu`): +53 (66 / 13), Kenet
+  +19 (50 / 31, needs 18.0), Penn +84. But the 218-pair set wants `okuyucu` to give `oku`, and
+  the treebanks disagree on these words.
+- **The `-a`/`-e` verb preferred when both readings are verbs.** Before the progressive it fails:
+  −17 (7 / 24). It fixes `yarıyor` (`yara`) but breaks `biliyor` (`bile`), `atıyor` (`ata`) and
+  `buluyor` (`bula`). Before the aorist it also fails: +4 (8 / 4, needs 6.9). Both readings are
+  real Turkish verbs, so the choice needs word frequencies.
+- **A list of fixed-form adverbs** from the Zemberek lexicon (Apache 2.0: 1,300 one-word
+  adverbs, 245 of them not in the default list, such as `hakkında`, `nedeniyle`, `sayesinde`). It
+  was not built. It was estimated by counting which of these words would become right or wrong
+  if kept whole: −53 (7 / 60), Kenet +60 (77 / 17), Penn +22 (36 / 14). BOUN splits these forms
+  (`hakkında` gives `hak`, `nedeniyle` gives `neden`), so it fails the rule.
+- **A review suggestion: no `-CI` after a verb ending.** It changed nothing on BOUN and broke 5
+  words on Kenet and Penn (`planlamacılara`), because the `-mA` in `planlama` is read as the
+  negative, a verb ending. Not kept.
+
+**Already right with the default list:** `gelen` gives `gel`, `yıllarca` gives `yıl`, `seninki`
+stays whole (Kenet's lemma; BOUN gives `sen`) and `oyuncunun` gives `oyuncu` (it is in the list).
+`beninki` still gives `benin`.
+
+### Result of the second round
+
+| | `main` | This branch |
+|---|---|---|
+| BOUN train+dev, default | 23,873 of 27,672 (86.3%) | 24,085 (87.0%) |
+| BOUN train+dev, aggressive | 23,532 (85.0%) | 23,742 (85.8%) |
+| Kenet train+dev, default | 34,077 of 40,688 (83.8%) | 34,410 (84.6%) |
+| Penn train+dev, default | 20,499 of 24,496 (83.7%) | 20,744 (84.7%) |
+| 218-pair set, default / aggressive | 199 / 202 | 200 / 203 |
+| 218-pair set with the Zemberek list, default / aggressive | 198 / 202 | 199 / 203 |
+| Held-out, default | 15,356 of 17,895 (85.8%), 84.9% to 86.7% | 15,463 (86.4%), 85.5% to 87.2% |
+| Held-out, aggressive | 15,116 (84.5%), 83.4% to 85.4% | 15,212 (85.0%), 84.0% to 85.9% |
+| Held-out running words, default / aggressive | 92.8% / 91.8% | 93.5% / 92.4% |
+| Held-out with the Zemberek list, default | 15,141 (84.6%), 83.7% to 85.5% | 15,261 (85.3%), 84.4% to 86.1% |
+| Held-out with the Zemberek list, aggressive | 15,004 (83.8%), 82.9% to 84.7% | 15,108 (84.4%), 83.4% to 85.3% |
+| Fresh set, default | 4,755 of 5,800 (82.0%), 80.5% to 83.4% | 4,797 (82.7%), 81.3% to 84.0% |
+| Fresh set, aggressive | 4,717 (81.3%), 79.9% to 82.7% | 4,752 (81.9%), 80.5% to 83.3% |
+| Fresh set running words, default / aggressive | 88.5% / 88.3% | 89.3% / 89.0% |
+
+- **Tuning files.** BOUN: 212 fixed, 0 broken (aggressive 210 / 0). Kenet: 339 / 6. Penn: 246 / 1.
+- **Held-out set.** +0.6 points in the default mode (95% interval +0.4 to +0.8; 117 fixed, 10
+  broken) and +0.5 with `--aggressive` (+0.3 to +0.8). With the Zemberek list: +0.7 (+0.5 to
+  +0.9; 124 fixed, 4 broken) and +0.6 (+0.4 to +0.8). Of the 10 broken words, 6 are forms of
+  `birbiri` whose treebank lemma is `birbir` or `birbirleri`, and 2 are forms of `ev` whose
+  lemma is `evin`. The intervals allow for the fact that forms of one lemma go together.
+- **Fresh set** (totals only): +0.7 points in the default mode (95% interval +0.4 to +1.1; 44
+  fixed, 2 broken) and +0.6 with `--aggressive` (+0.3 to +1.0; 37 fixed, 2 broken). Before the
+  review fixes it gave 4,796 and 4,751.
+- **Speed.** Stemming one million words takes 0.9% more processor cycles in the default mode
+  and 1.2% more with `--aggressive`. The number of instructions grows by 0.3% and 0.8%. Each
+  figure is the median of 7 runs, branch and `main` in turns. Cycles were counted instead of
+  seconds because the machine was busy: in 11 earlier turns, before the review fixes, single
+  runs took 3.3 to 6.8 seconds in the default mode. In 11 more turns the median processor time
+  was the same for both in the default mode (3.33 seconds). With `--aggressive` it was 5.59
+  seconds against 4.98, while the fastest runs were 4.40 against 4.43.
+- **Size.** The release `oz` command is 683,120 bytes on both, and 633,584 with the Zemberek
+  list. The WebAssembly file grew from 355,903 to 359,416 bytes (219,087 to 220,690 after gzip).
 
 ## How to reproduce
 
 ```bash
 cargo build --release -p oz-cli
 python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
-  --stemmer target/release/oz --threshold 0.91
+  --stemmer target/release/oz --threshold 0.90
 ```
 
 `eval_accuracy.py` runs default mode only. The aggressive numbers come from running
@@ -418,3 +537,6 @@ python3 scripts/eval_accuracy.py --corpus data/test-corpus/ground-truth.tsv \
 
 The held-out numbers use `scripts/fetch_heldout.py` and `scripts/eval_heldout.py` from pull
 request #10 (UD 2.19 test splits, not stored in this repository).
+
+The next round is scored on the fresh set, which no earlier work has used; see
+[`EVALUATION.md`](EVALUATION.md).

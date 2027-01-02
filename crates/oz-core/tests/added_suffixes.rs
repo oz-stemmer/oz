@@ -2,8 +2,9 @@
 //! `suffix-tables/irregular-forms.toml`, in default mode with the built-in root list.
 //!
 //! None of these words is in the held-out test set (`data/heldout/`), except `kendini` and
-//! `kendisine`, which come straight from the grammar. Each test also has guard words: words that
-//! only end like the new suffix and must stay whole.
+//! `kendisine`, which come straight from the grammar, and some short, common words of the second
+//! round: `evin`, `altında`, and the guard words `genci`, `ağacı`, `amacı`, `için` and `altın`.
+//! Each test also has guard words: words that only end like the new suffix and must stay whole.
 #![cfg(feature = "dict")]
 
 use oz_core::Stemmer;
@@ -370,4 +371,70 @@ fn ben_and_sen() {
     // bana and sana, the forms with a changed vowel, are in the held-out set, so they are not
     // used here.
     check(&[("sende", "sen"), ("sence", "sen")]);
+}
+
+#[test]
+fn agent_noun_ci_stays_on_the_noun() {
+    check(&[
+        ("futbolcunun", "futbolcu"),
+        ("devrimci", "devrimci"),
+        ("gerçekçi", "gerçekçi"),
+        ("denizcilik", "denizcilik"),
+        // a root that ends in ç, with a vowel after it: not -CI
+        ("genci", "genç"),
+        ("ağacı", "ağaç"),
+        ("ilacı", "ilaç"),
+        ("amacı", "amaç"),
+    ]);
+    let aggressive = Stemmer::new(oz_core::StemmerConfig {
+        aggressive: true,
+        ..Default::default()
+    });
+    assert_eq!(aggressive.stem("futbolcunun"), "futbolcu", "in both modes");
+}
+
+#[test]
+fn passive_n_after_a_vowel() {
+    check(&[
+        ("adanmış", "ada"),
+        ("okunacak", "oku"),
+        ("incelendi", "incele"),
+        ("atanmış", "ata"),
+        ("sınanacak", "sına"),
+        // dene+r and dene+yor, not de+n+er; sol+un+un; kazan is a verb of its own
+        ("dener", "dene"),
+        ("deniyorum", "dene"),
+        ("solunun", "sol"),
+        ("kazanacak", "kazan"),
+        // the plural after the participle -(y)An, not the person ending: at+an+lar
+        ("atanlar", "at"),
+    ]);
+}
+
+#[test]
+fn birbiri_keeps_its_pronominal_n() {
+    check(&[
+        ("birbirinizi", "birbiri"),
+        ("birbirimizden", "birbiri"),
+        ("birbiriyle", "birbiri"),
+    ]);
+}
+
+#[test]
+fn look_alike_nouns_give_way_to_the_shorter_noun() {
+    check(&[
+        ("peşindeydi", "peş"),
+        ("üstündeki", "üst"),
+        ("belindeki", "bel"),
+        ("altında", "alt"),
+        ("evin", "ev"),
+        ("taşın", "taş"),
+        ("yerin", "yer"),
+        ("yükün", "yük"),
+        // on their own, or with a suffix that only they can take, they stay whole
+        ("için", "için"),
+        ("altın", "altın"),
+        ("altınlar", "altın"),
+        ("altıncı", "altıncı"),
+    ]);
 }

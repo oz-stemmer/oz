@@ -53,3 +53,30 @@ forms = [
     "yiyen", "yiyenler", "yiyerek", "yiyeceğim", "yiyeceğiz", "yiyeceğini", "yiyebilir",
     "yiyebilirim", "yiyebiliriz", "yiyelim", "yiyeyim", "yiyince",
 ]
+
+# o, bu and şu take the pronominal n before a case ending and the plural
+# (o+n+u, bu+n+lar, şu+n+da). Known cost: on is also the number ten, so
+# "saat onda" and "ondan fazla" give o as well.
+[[exception]]
+lemma = "o"
+note  = "pronominal n"
+forms = [
+    "onu", "ona", "onun", "onda", "ondan", "onla", "onunla", "onlar", "onları", "onlara",
+    "onların", "onlarda", "onlardan", "onlarla", "ondaki", "onlardaki",
+]
+
+[[exception]]
+lemma = "bu"
+note  = "pronominal n"
+forms = [
+    "bunu", "buna", "bunun", "bunda", "bundan", "bunla", "bununla", "bunlar", "bunları",
+    "bunlara", "bunların", "bunlarda", "bunlardan", "bunlarla", "bundaki", "bunlardaki",
+]
+
+[[exception]]
+lemma = "şu"
+note  = "pronominal n"
+forms = [
+    "şunu", "şuna", "şunun", "şunda", "şundan", "şunla", "şununla", "şunlar", "şunları",
+    "şunlara", "şunların", "şunlarda", "şunlardan", "şunlarla", "şundaki", "şunlardaki",
+]

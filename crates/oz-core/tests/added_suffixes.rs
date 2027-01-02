@@ -279,3 +279,19 @@ fn copula_conditional_ysa_after_a_vowel() {
         ("saraysa", "saray"),
     ]);
 }
+
+#[test]
+fn o_bu_su_with_pronominal_n() {
+    check(&[
+        ("bunlara", "bu"),
+        ("bunlarda", "bu"),
+        ("şunu", "şu"),
+        ("onlardaki", "o"),
+    ]);
+    let rules = Stemmer::new(oz_core::StemmerConfig {
+        aggressive: true,
+        dict_validation: false,
+        ..Default::default()
+    });
+    assert_eq!(rules.stem("bunlara"), "bu", "in every mode");
+}

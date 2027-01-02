@@ -35,4 +35,6 @@ eight. Without the list the rules cut more nouns that only end like a suffix (`z
 
 The `oz` command-line tool is in the [`oz-cli`](https://crates.io/crates/oz-cli) crate.
 
-License: Apache 2.0.
+License: Apache 2.0. The default `dict` feature builds in the word list from `oz-dict`, which
+includes data derived from TRmorph (MIT). If you ship a program built with it, include the
+`NOTICE` and `data-open/LICENSE-TRmorph` files of the `oz-dict` crate.

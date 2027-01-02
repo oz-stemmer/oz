@@ -9,8 +9,9 @@ It finds the stem of a Turkish word by removing its suffixes: `evler` gives `ev`
 pip install oz-stemmer
 ```
 
-It needs Python 3.9 or newer. There are ready-built packages for Linux (x86_64, aarch64), macOS
-(arm64, x86_64) and Windows (x86_64); elsewhere pip builds it from source, which needs Rust.
+It needs Python 3.9 or newer. There are ready-built packages for Linux (x86_64 and aarch64, with
+glibc: most distributions, not Alpine), macOS (arm64, x86_64) and Windows (x86_64). Elsewhere pip
+builds it from source, which needs Rust.
 
 ## Use
 
@@ -63,5 +64,6 @@ The test that compares the package with the `oz` command-line tool looks for the
 
 ## License
 
-Apache 2.0. The built-in word list keeps the licences of its sources; see the `NOTICE` and
-`LICENSE-TRmorph` files that come with the package.
+Apache 2.0 for the code. The built-in word list includes data derived from TRmorph (MIT), so the
+package's licence is `Apache-2.0 AND MIT`. The `NOTICE`, `LICENSE-TRmorph` and
+`THIRD-PARTY-NOTICES.txt` files that come with the package give the details.

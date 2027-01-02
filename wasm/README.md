@@ -1,6 +1,6 @@
-# oz-wasm: the Öz stemmer as WebAssembly
+# oz-stemmer-wasm: the Öz stemmer as WebAssembly
 
-This crate builds the Öz Turkish stemmer as a WebAssembly file, so it runs in a web page or in
+This package is the Öz Turkish stemmer as a WebAssembly file, so it runs in a web page or in
 Node.js without a server. It gives the same stems as the `oz` command: the tests check every word
 of the test corpus in both modes.
 
@@ -71,7 +71,8 @@ choice and not an accident.
 
 ## Use
 
-Three functions. `aggressive` may be left out; it then means `false`.
+Three functions, once `init()` or `initSync()` has loaded the file. `aggressive` may be left out;
+it then means `false`.
 
 | Function | Returns |
 |---|---|
@@ -129,9 +130,9 @@ its own runs only the small native tests in `src/lib.rs`.
 
 ## Demo page
 
-[`docs/demo/index.html`](../docs/demo/index.html) is a single page with the stemmer inside it.
-Open it in a browser, type Turkish words or paste a text, and see each word's stem. It loads
-nothing from the network, so it also works offline.
+[`docs/demo/index.html`](https://github.com/oz-stemmer/oz/blob/main/docs/demo/index.html) is a
+single page with the stemmer inside it. Open it in a browser, type Turkish words or paste a text,
+and see each word's stem. It loads nothing from the network, so it also works offline.
 
 The page holds a copy of the built stemmer. After a change to the stemmer, rebuild the page:
 
@@ -145,3 +146,10 @@ Check it in headless Chromium:
 ```bash
 uv run --with playwright python scripts/test_demo.py --answers target/cli-answers.tsv
 ```
+
+## License
+
+Apache 2.0 for the code. The built-in word list includes data derived from TRmorph (MIT), so
+the package's licence is `Apache-2.0 AND MIT`. The `NOTICE`, `LICENSE-TRmorph` and
+`THIRD-PARTY-NOTICES.txt` files in the package give the details. If you ship the `.wasm` file,
+ship these files with it.

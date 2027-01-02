@@ -195,8 +195,8 @@ The Python package is in [`bindings/python`](bindings/python). It needs Python 3
 pip install oz-stemmer
 ```
 
-There are ready-built packages for Linux, macOS and Windows. On other systems pip builds it from
-source, which needs Rust (<https://rustup.rs>). To install the version in this repository:
+There are ready-built packages for Linux (with glibc, so not Alpine), macOS and Windows. On other
+systems pip builds it from source, which needs Rust (<https://rustup.rs>). To install the version in this repository:
 `pip install ./bindings/python`.
 
 ```python
@@ -232,7 +232,8 @@ with other work. It does let other Python threads run while it works. Reproduce 
 
 The Node.js module in [`bindings/node`](bindings/node) is built with napi-rs. It gives the same
 stems as the `oz` command: its tests check all 218 test words in both modes. It needs Node.js 22
-or newer, and comes ready-built for Linux, macOS and Windows (x64 and arm64).
+or newer, and comes ready-built for Linux (with glibc, so not Alpine), macOS and Windows (x64 and
+arm64).
 
 ```bash
 npm install oz-stemmer
@@ -297,4 +298,8 @@ processors from run to run, so take these numbers as a rough guide.
 
 ## License
 
-Apache 2.0, see [LICENSE](LICENSE).
+Apache 2.0, see [LICENSE](LICENSE). The built-in word list is made from Google
+turkish-morphology (Apache 2.0), TRmorph (MIT) and Wikidata (CC0). [NOTICE](NOTICE) gives the
+details. Every ready-built package carries `NOTICE`, `LICENSE-TRmorph` and
+[`THIRD-PARTY-NOTICES.txt`](docs/THIRD-PARTY-NOTICES.txt), which lists the code from other
+projects inside it.

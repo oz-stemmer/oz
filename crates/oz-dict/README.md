@@ -17,8 +17,10 @@ use oz_dict::{kind, RootDict};
 
 let dict = RootDict::embedded();
 assert!(dict.contains("kitap"));
-assert_eq!(dict.kinds("gel"), kind::VERB);      // verbs are stored without -mek/-mak
+assert_ne!(dict.kinds("gel") & kind::VERB, 0);  // verbs are stored without -mek/-mak
 assert_eq!(dict.alternation("şehr"), Some("şehir")); // a stem shape and its root
 ```
 
-License: Apache 2.0. The word lists keep the licences of their sources; see the `NOTICE` file.
+License: Apache 2.0 for the code. The default word list includes data derived from TRmorph (MIT),
+so the crate's licence is `Apache-2.0 AND MIT`. If you ship a program with this crate in it,
+include the `NOTICE` and `data-open/LICENSE-TRmorph` files.

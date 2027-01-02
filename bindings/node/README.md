@@ -7,8 +7,9 @@ A native Node.js module for the Öz Turkish stemmer, built with
 npm install oz-stemmer
 ```
 
-It needs Node.js 22 or newer. npm picks the ready-built module for Linux, macOS or Windows (x64
-or arm64) by itself. On other systems, build it from source as shown below.
+It needs Node.js 22 or newer. npm picks the ready-built module for Linux (with glibc, so not
+Alpine), macOS or Windows (x64 or arm64) by itself. On other systems, build it from source as
+shown below.
 
 ## Use it
 
@@ -64,5 +65,6 @@ This folder is its own Cargo workspace, so the napi-rs crates do not enter the m
 
 ## License
 
-Apache 2.0. The built-in word list keeps the licences of its sources; see the `NOTICE` and
-`LICENSE-TRmorph` files that come with the package.
+Apache 2.0 for the code. The built-in word list includes data derived from TRmorph (MIT), so the
+package's licence is `Apache-2.0 AND MIT`. The `NOTICE`, `LICENSE-TRmorph` and
+`THIRD-PARTY-NOTICES.txt` files that come with the package give the details.

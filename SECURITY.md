@@ -21,7 +21,8 @@ A wrong stem is not a security problem. Please report it as a normal issue.
 
 Please do not report a security problem in a public issue.
 
-Open the **Security** tab of this repository and choose **Report a vulnerability**. This sends a
+Open the **Security** tab of this repository (newer pages call it **Security and quality**) and
+choose **Report a vulnerability**. This sends a
 private report to the maintainers. If you do not see that button, open an issue that only asks for
 a private way to reach the maintainers, without any detail of the problem. Include in the report:
 

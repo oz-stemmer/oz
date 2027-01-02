@@ -12,9 +12,10 @@ The first release. It is published as:
 
 - on crates.io: `oz-core` (the library), `oz-dict` (the built-in word list), `oz-cli` (the `oz`
   command) and `oz-tantivy` (Turkish filters for the Tantivy search engine);
-- on PyPI: `oz-stemmer` (`import oz_stemmer`), with ready-built wheels for Linux (x86_64 and
-  aarch64), macOS (arm64 and x86_64) and Windows (x86_64), for CPython 3.9 and newer;
-- on npm: `oz-stemmer`, a native Node.js module with ready-built binaries for Linux, macOS and
+- on PyPI: `oz-stemmer` (`import oz_stemmer`), with ready-built packages for Linux (x86_64 and
+  aarch64, with glibc: most distributions, not Alpine), macOS (arm64 and x86_64) and Windows
+  (x86_64), for CPython 3.9 and newer;
+- on npm: `oz-stemmer`, a native Node.js module ready-built for Linux (with glibc), macOS and
   Windows (x64 and arm64), and `oz-stemmer-wasm`, the WebAssembly build for web pages and
   Node.js;
 - on the GitHub release page: the `oz` command for Linux, macOS and Windows (x86_64 and arm64).
@@ -32,9 +33,10 @@ again.
   (95% interval 84.9% to 86.7%), Snowball Turkish for 50.7%. The later suffix additions were
   chosen by a study that had also read the errors on this set, so this number may flatter Öz a
   little.
-- **Search** (the Turkish part of WebFAQ: 10,000 questions, 144,846 answers, BM25): nDCG@10 is
-  0.552 with the default mode and 0.558 with the aggressive mode, against 0.535 with Snowball
-  Turkish and 0.475 with no stemming.
+- **Search** (the Turkish part of WebFAQ: 10,000 questions and 144,846 answers, searched with
+  BM25, the standard keyword scoring). nDCG@10 is a score for how high the right answer comes in
+  the first 10 results (1 is best). It is 0.552 with the default mode and 0.558 with the
+  aggressive mode, against 0.535 with Snowball Turkish and 0.475 with no stemming.
 - **Speed:** the `oz` command stems about 494,000 words per second on one core of an Apple M1 in
   the default mode, and about 323,000 with `--aggressive`.
 - **Size** (Apple M1): the `oz` program is 683,120 bytes and the WebAssembly file 355,903 bytes,
@@ -53,18 +55,19 @@ again.
 - `Stemmer::analyze` returns the stem, the removed suffixes and a simple confidence score.
 - `oz-cli`: the `oz` command. It reads one word per line and prints the stem, with
   `--aggressive` and `--json` options.
-- `oz-dict`: the built-in word list, compiled into a finite-state transducer (FST) when Öz is
-  built. The default list has 82,557 roots made from Google turkish-morphology (Apache 2.0) and
-  TRmorph (MIT), most of them verbs built by rule, and about 650 well-known names from Wikidata
-  (CC0). Building with `OZ_DICT=zemberek` uses instead a list of 32,758 roots converted from the
-  Zemberek-NLP lexicon (Apache 2.0). The stemmer stops at a known root, so `trafik` and `ankara`
-  stay whole and `şehre` gives `şehir`.
+- `oz-dict`: the built-in word list, compiled into a compact lookup table (an FST) when Öz is
+  built. The default list has 82,557 roots: words from Google turkish-morphology (Apache 2.0)
+  and TRmorph (MIT), most of them verbs built by rule, and about 650 well-known names from
+  Wikidata (CC0). Building with `OZ_DICT=zemberek` uses instead a list of 32,758 roots
+  converted from the Zemberek-NLP lexicon (Apache 2.0). The stemmer stops at a known root, so
+  `trafik` and `ankara` stay whole and `şehre` gives `şehir`.
 - `oz-dict`: roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
   carry the mark `F`: 546 in the default list and 538 in the Zemberek list. `kinds()` can return
   this bit, so test kinds with `&`, not `==`.
 - `oz-core`: a table of 201 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
-  `o`, `bu`, `şu`, `kendi`, the question particle `mi`, and `demek`, `yemek` with i (`bana` gives
-  `ben`, `diyor` gives `de`). It is `crates/oz-core/suffix-tables/irregular-forms.toml`.
+  `o`, `bu`, `şu`, `kendi`, the question particle `mi`, and the forms of `demek` and `yemek` in
+  which e becomes i (`bana` gives `ben`, `diyor` gives `de`). It is
+  `crates/oz-core/suffix-tables/irregular-forms.toml`.
 - `oz-tantivy`: a Turkish lowercaser and an Öz stemming filter for Tantivy, and a ready analyzer.
 - The Python package `oz-stemmer`, the Node.js module `oz-stemmer` and the WebAssembly package
   `oz-stemmer-wasm`. Their tests check that they give the same stems as the `oz` command.
@@ -74,6 +77,9 @@ again.
   never returns a stem longer than the input, and gives the same answer every time.
 - A release workflow that builds and checks every package before it uploads any, a security
   policy and this changelog.
+- Every ready-built package carries `LICENSE`, `NOTICE`, `LICENSE-TRmorph` and
+  `THIRD-PARTY-NOTICES.txt`. The licence of `oz-dict`, the Python package and the npm packages
+  is `Apache-2.0 AND MIT`, because the word list includes data derived from TRmorph (MIT).
 
 ### Known limits
 

@@ -219,3 +219,18 @@ fn equative_ca() {
         ("kaplıca", "kaplıca"),
     ]);
 }
+
+#[test]
+fn plural_possessives_imiz_iniz() {
+    // On `main` before the other additions; kept here as a guard.
+    check(&[
+        ("içinizde", "iç"),
+        ("elimize", "el"),
+        ("elimizde", "el"),
+        ("karşınızda", "karşı"),
+        ("şeyimiz", "şey"),
+        ("sesiniz", "ses"),
+        ("omuz", "omuz"),
+        ("kımız", "kımız"),
+    ]);
+}

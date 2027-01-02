@@ -80,3 +80,19 @@ forms = [
     "şunu", "şuna", "şunun", "şunda", "şundan", "şunla", "şununla", "şunlar", "şunları",
     "şunlara", "şunların", "şunlarda", "şunlardan", "şunlarla", "şundaki", "şunlardaki",
 ]
+
+# The question particle mi, written apart from the word before it, follows
+# that word's vowel (mı, mu, mü) and takes person and copula endings
+# (misin, muydu, müymüş). Its lemma is mi in every form. Left out: müdür,
+# also the noun "director".
+[[exception]]
+lemma = "mi"
+note  = "question particle"
+forms = [
+    "mı", "mıyım", "mısın", "mıyız", "mısınız", "mıydı", "mıymış", "mıdır", "mıydım", "mıydın",
+    "mıydık", "mıymışım", "mi", "miyim", "misin", "miyiz", "misiniz", "miydi", "miymiş",
+    "midir", "miydim", "miydin", "miydik", "miymişim", "mu", "muyum", "musun", "muyuz",
+    "musunuz", "muydu", "muymuş", "mudur", "muydum", "muydun", "muyduk", "muymuşum", "mü",
+    "müyüm", "müsün", "müyüz", "müsünüz", "müydü", "müymüş", "müydüm", "müydün", "müydük",
+    "müymüşüm",
+]

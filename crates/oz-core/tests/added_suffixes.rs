@@ -323,3 +323,13 @@ fn negative_progressive_miyor() {
         ("emiyor", "em"),
     ]);
 }
+
+#[test]
+fn question_particle_mi() {
+    check(&[
+        ("mıyız", "mi"),
+        ("müydü", "mi"),
+        ("mudur", "mi"),
+        ("mide", "mide"),
+    ]);
+}

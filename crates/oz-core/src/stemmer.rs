@@ -234,13 +234,14 @@ fn irregular(input: String, lemma: &str) -> MorphAnalysis {
             label: "Irregular".to_owned(),
         }]
     };
+    let confidence = compute_confidence(lemma, &suffixes);
     MorphAnalysis {
         stem: lemma.to_owned(),
         input,
         suffixes,
         vowel_harmony_ok: true,
         dict_validated: false,
-        confidence: 1.0,
+        confidence,
     }
 }
 

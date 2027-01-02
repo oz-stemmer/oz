@@ -448,6 +448,12 @@ pub fn parse_exceptions(file: &str, src: &str) -> Result<Vec<Exception>, String>
         let lemma = lemma.ok_or_else(|| missing("lemma"))?;
         let (forms, line) = forms.ok_or_else(|| missing("forms"))?;
         for form in forms {
+            // A word with no vowel is returned as it is before the table is read.
+            if !form.chars().any(|c| "aeıioöuü".contains(c)) {
+                return Err(format!(
+                    "{file}:{line}: the form {form:?} has no vowel, so it would never be looked up"
+                ));
+            }
             // The stemmer promises a stem never longer than its word.
             if lemma.chars().count() > form.chars().count() {
                 return Err(format!(
@@ -816,6 +822,10 @@ forms = ["bana"]
                 "already listed",
             ),
             ("[[exception]]\nlemma = \"O\"\n", "must be lower-case"),
+            (
+                "[[exception]]\nlemma = \"ş\"\nforms = [\"şş\"]\n",
+                "has no vowel",
+            ),
             ("[[suffix]]\nlemma = \"o\"\n", "use `[[exception]]`"),
             (
                 "[[exception]]\nlemma = \"o\"\nlabel = \"x\"\n",

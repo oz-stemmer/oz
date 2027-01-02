@@ -34,7 +34,7 @@ buffer  = "None"
 min_stem_syllables = 1
 
 # The 3rd person possessive, the pronominal n and a case ending, as one unit:
-# yan+ı+n+da, masa+s+ı+n+a, ev+i+n+den. The table has no n-forms of the
+# alan+ı+n+da, masa+s+ı+n+a, okul+u+n+dan. The table has no n-forms of the
 # cases, and three layers would use up most of the four that the default mode
 # allows. The s-forms follow a vowel only, the others a consonant only.
 #
@@ -87,10 +87,11 @@ harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
 
-# The relative -ki: ev+de+ki, yan+ı+n+da+ki, sen+in+ki, yarın+ki, önce+ki.
-# It follows only a locative -DA, a stem ending in n (the genitive, and time
-# words such as yarın) or one of a short list of time and place words; that
-# check is in `src/allomorph.rs`. So etki, mesleki and türkü stay whole.
+# The relative -ki: ev+de+ki, alan+ı+n+da+ki, sen+in+ki, yarın+ki, önce+ki.
+# It follows only a locative -DA, a high vowel and n (the genitive -In, and
+# time words such as yarın) or one of a short list of time and place words;
+# that check is in `src/allomorph.rs`. So etki, mesleki, türkü and sanki stay
+# whole. benimki and bizimki, after the genitive -Im, are in the root list.
 # The form kü appears only after ü (dün+kü, bugün+kü). It needs a noun-like
 # root.
 [[suffix]]
@@ -139,7 +140,7 @@ harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
 
-# The equative -CA: kısa+ca, dost+ça, sakin+ce, siz+ce, yıl+lar+ca. Like the
+# The equative -CA: kolay+ca, dost+ça, sakin+ce, siz+ce. Like the
 # possessive unit it needs no class of root and so ranks below a case ending
 # that fits its root: ağaç+a stays ağaç, not ağa+ca. Lemmas that keep it
 # (iyice, kabaca, türkçe, bahçe) are in the root list and stay whole.

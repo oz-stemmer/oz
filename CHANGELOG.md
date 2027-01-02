@@ -30,12 +30,13 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
   (see `docs/ERRORS.md`): the participles `-DIk`, `-DIğ-`, `-(y)An`, the future `-(y)AcAğ-`,
   ability `-(y)Abil`, inability `-(y)AmA`, the converb `-(y)Ip`, the copula (`-(y)DI`,
   `-(y)mIş`, `-(y)sA` after a vowel, and `-(y)ken`), the relative `-ki`, the equative `-CA`, the
-  optative `-(y)AlIm`, `-mIyor`, and the possessive + n + case unit (`evinde`). They are in
+  optative `-(y)AlIm`, `-mIyor`, and the possessive + n + case unit (`alanında`). They are in
   `crates/oz-core/suffix-tables/late-entries.toml`.
-- `oz-core`: a table of 202 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
+- `oz-core`: a table of 201 irregular forms, looked up before any suffix is removed: `ben`, `sen`,
   `o`, `bu`, `şu`, `kendi`, the question particle `mi`, and `demek`, `yemek` with i (`bana` gives
   `ben`, `diyor` gives `de`). It is `crates/oz-core/suffix-tables/irregular-forms.toml`.
-- `oz-dict`: 538 loanwords that take front-vowel suffixes (`saatte`, `hali`) carry the mark `F`.
+- `oz-dict`: 538 roots that take front-vowel suffixes (`saatte`, `hali`), most of them loanwords,
+  carry the mark `F`. `kinds()` can now return this bit, so test kinds with `&`, not `==`.
 - Property tests and a fuzz target. They check that the stemmer never panics, always finishes,
   never returns a stem longer than the input, and gives the same answer every time.
 - Package details for crates.io, a security policy and this changelog.

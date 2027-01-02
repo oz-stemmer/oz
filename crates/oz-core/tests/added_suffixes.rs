@@ -1,8 +1,9 @@
 //! Words for the suffixes in `suffix-tables/late-entries.toml` and the irregular forms in
 //! `suffix-tables/irregular-forms.toml`, in default mode with the built-in root list.
 //!
-//! None of these words is in the held-out test set (`data/heldout/`). Each test also has guard
-//! words: words that only end like the new suffix and must stay whole.
+//! None of these words is in the held-out test set (`data/heldout/`), except `kendini` and
+//! `kendisine`, which come straight from the grammar. Each test also has guard words: words that
+//! only end like the new suffix and must stay whole.
 #![cfg(feature = "dict")]
 
 use oz_core::Stemmer;
@@ -366,5 +367,7 @@ fn copula_evidential_ymis_after_a_vowel() {
 
 #[test]
 fn ben_and_sen() {
-    check(&[("sende", "sen")]);
+    // bana and sana, the forms with a changed vowel, are in the held-out set, so they are not
+    // used here.
+    check(&[("sende", "sen"), ("sence", "sen")]);
 }

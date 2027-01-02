@@ -89,13 +89,14 @@ pub fn strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
 /// vowel, and that fits otherwise: `saat+te`, `hal+i`, `gol+ü`. A few loanwords take front-vowel
 /// suffixes in this way; the root list marks them (`oz_dict::kind::FRONT_HARMONY`), and the
 /// root-list search keeps these strips only when the stem is such a root.
-pub fn front_harmony_strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
+#[cfg(test)]
+pub(crate) fn front_harmony_strips(word: &str) -> impl Iterator<Item = Strip<'_>> + '_ {
     strips_and_front_harmony(word).filter_map(|(strip, front)| front.then_some(strip))
 }
 
 /// [`strips`] and [`front_harmony_strips`] in one pass over the table, in table order; the flag
 /// is `true` for a front-harmony strip.
-pub fn strips_and_front_harmony(word: &str) -> impl Iterator<Item = (Strip<'_>, bool)> + '_ {
+pub(crate) fn strips_and_front_harmony(word: &str) -> impl Iterator<Item = (Strip<'_>, bool)> + '_ {
     SUFFIX_TABLE.iter().flat_map(move |def| {
         def.forms
             .iter()

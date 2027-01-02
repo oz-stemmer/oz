@@ -38,6 +38,11 @@ jobs:
       - name: Tests
         run: cargo test --workspace
 
+      - name: Tests with the Zemberek word list
+        run: cargo test -p oz-dict -p oz-core
+        env:
+          OZ_DICT: zemberek
+
   accuracy:
     name: Accuracy gate (≥ 71%, today's level)
     runs-on: ubuntu-latest

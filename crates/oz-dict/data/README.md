@@ -56,6 +56,9 @@ in the list.
   examples or other dictionary text.
 - If a rights holder asks, we will remove or replace the list. Replacing it takes one command and
   a rebuild (see below); no code changes.
+- The default list, made only from sources that put an open licence on their word files (Google
+  turkish-morphology, TRmorph and Wikidata), is in `../data-open/`. This list is used only when
+  Öz is built with `OZ_DICT=zemberek`.
 
 ## Rebuild
 

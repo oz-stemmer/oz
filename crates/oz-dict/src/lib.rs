@@ -1,8 +1,11 @@
 //! Turkish root word list for the Öz stemmer.
 //!
-//! [`RootDict::embedded`] gives the built-in list: about 33,000 roots taken from the Zemberek-NLP
-//! lexicon (Apache-2.0; see `data/README.md`). The list is compiled into an FST by `build.rs`
-//! and embedded in the binary, so there is nothing to load at run time.
+//! [`RootDict::embedded`] gives the built-in list. By default it is the open-licence list: about
+//! 82,500 roots made from Google turkish-morphology (Apache-2.0) and TRmorph (MIT), with
+//! well-known names from Wikidata (CC0); see `data-open/README.md`. Building with
+//! `OZ_DICT=zemberek` uses instead about 33,000 roots taken from the Zemberek-NLP lexicon
+//! (Apache-2.0; see `data/README.md`). The list is compiled into an FST by `build.rs` and
+//! embedded in the binary, so there is nothing to load at run time.
 //!
 //! [`DictValidator`] is the older, general word-set type; it is kept for callers that bring their
 //! own list.
@@ -79,6 +82,12 @@ impl RootDict {
     pub fn fst_bytes(&self) -> usize {
         ROOTS_FST.len() + ALTERNATIONS_FST.len()
     }
+
+    /// Which list was built in: `"open"` (the default) or `"zemberek"` (built with
+    /// `OZ_DICT=zemberek`).
+    pub fn source(&self) -> &'static str {
+        SOURCE
+    }
 }
 
 #[derive(Debug, Error)]
@@ -148,10 +157,11 @@ mod tests {
     fn embedded_list_has_common_roots() {
         let d = RootDict::embedded();
         assert!(d.len() > 30_000, "only {} roots", d.len());
-        for w in [
-            "ev", "kitap", "trafik", "şehir", "ankara", "istanbul", "türkiye",
-        ] {
+        for w in ["ev", "kitap", "trafik", "şehir", "ankara", "istanbul"] {
             assert!(d.contains(w), "{w} missing");
+        }
+        for w in ["türkiye", "bursa", "atatürk", "anadolu", "karadeniz"] {
+            assert_ne!(d.kinds(w) & kind::PROPER, 0, "{w} is not a proper noun");
         }
         assert!(!d.contains("trafi"));
         assert!(!d.contains("ankar"));
@@ -172,6 +182,11 @@ mod tests {
             "verbs are stored as roots, not infinitives"
         );
         assert_eq!(d.kinds("xyz"), 0);
+    }
+
+    #[test]
+    fn source_names_the_list() {
+        assert!(["open", "zemberek"].contains(&RootDict::embedded().source()));
     }
 
     #[test]

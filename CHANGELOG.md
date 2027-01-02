@@ -21,9 +21,14 @@ The first release is planned as 0.1.0. Nothing is on crates.io yet.
 - `oz-cli`: the `oz` command. It reads one word per line and prints the stem, with
   `--aggressive` and `--json` options.
 - `oz-dict`: a list of 32,758 Turkish roots converted from the Zemberek-NLP lexicon (Apache 2.0),
-  compiled into a finite-state transducer (FST) at build time. The stemmer uses it by default
-  (`dict` feature), so `trafik` and `ankara` stay whole and `şehre` gives `şehir`.
+  compiled into a finite-state transducer (FST) at build time. The stemmer uses a root list by
+  default (`dict` feature), so `trafik` and `ankara` stay whole and `şehre` gives `şehir`.
   `scripts/build_dict.py --source` replaces it with another list.
+- `oz-dict`: a second root list, now the default, made from Google turkish-morphology
+  (Apache 2.0) and TRmorph (MIT), with about 650 well-known names from Wikidata (CC0). It has
+  about 82,500 roots, most of them verbs built by rule. On the held-out test it gets 78.0% of
+  words right, against 76.8% with the Zemberek list. Build with `OZ_DICT=zemberek` to use the
+  Zemberek list instead.
 - A test set of 218 word and stem pairs in `data/test-corpus/ground-truth.tsv`, and a CI check
   that accuracy on it stays at or above 71%.
 - Property tests and a fuzz target. They check that the stemmer never panics, always finishes,

@@ -139,3 +139,19 @@ fn relative_ki_after_a_case_or_a_time_word() {
         ("türkü", "türkü"),
     ]);
 }
+
+#[test]
+fn loanwords_with_front_harmony() {
+    check(&[
+        ("dikkate", "dikkat"),
+        ("ihtimalle", "ihtimal"),
+        ("golle", "gol"),
+        ("vokali", "vokal"),
+        ("saatin", "saat"),
+        ("moralini", "moral"),
+        ("kontrolümüz", "kontrol"),
+        // normal back harmony
+        ("salonu", "salon"),
+        ("kalıba", "kalıp"),
+    ]);
+}

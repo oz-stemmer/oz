@@ -20,6 +20,9 @@
 //! When several stems in one layer are known, the choice prefers a suffix that fits the root's
 //! word class (a noun suffix on a noun, a verb suffix on a verb), then the stem as written over a
 //! changed shape, then the longer suffix.
+//!
+//! Loanwords marked in the list as taking front-vowel suffixes (`saat`, `hal`, `gol`) also accept
+//! a front suffix vowel after their back last vowel: `saatte` gives `saat`, `haline` gives `hal`.
 
 use crate::types::Suffix;
 
@@ -45,7 +48,7 @@ mod imp {
 
     use super::Found;
     use crate::harmony::{is_vowel, vowel_features, VowelKind};
-    use crate::suffix::{strips, Strip};
+    use crate::suffix::{front_harmony_strips, strips, Strip};
     use crate::types::Suffix;
     use oz_dict::{kind, RootDict};
 
@@ -210,15 +213,30 @@ mod imp {
         score: Score,
     }
 
+    /// The strips of one stem: those that pass vowel harmony, then those that pass it only when
+    /// the stem is a root marked [`kind::FRONT_HARMONY`] (`saat+te`, `hal+i`).
+    struct NodeStrips<'a> {
+        plain: Vec<Strip<'a>>,
+        front: Vec<Strip<'a>>,
+    }
+
+    fn node_strips(word: &str) -> NodeStrips<'_> {
+        NodeStrips {
+            plain: strips(word).collect(),
+            front: front_harmony_strips(word).collect(),
+        }
+    }
+
     /// Best known root reachable from `node` with one strip, if any.
     fn best_step(
         dict: &RootDict,
-        node_strips: &[Strip],
+        node: &NodeStrips,
         allow: impl Fn(&Strip, u8) -> bool,
     ) -> Option<Step> {
         let mut best: Option<Step> = None;
         let mut buf = Vec::new();
-        for s in node_strips {
+        let all = node.plain.iter().map(|s| (s, false));
+        for (s, front) in all.chain(node.front.iter().map(|s| (s, true))) {
             shapes(dict, s, &mut buf);
             for shape in buf.drain(..) {
                 // Skip the lookup when even a perfect class fit could not beat the best so far.
@@ -230,7 +248,7 @@ mod imp {
                     continue;
                 }
                 let kinds = dict.kinds(&shape.text);
-                if kinds == 0 || !allow(s, kinds) {
+                if kinds == 0 || (front && kinds & kind::FRONT_HARMONY == 0) || !allow(s, kinds) {
                     continue;
                 }
                 let score = (fit(s.label, kinds), shape.rank, len_key);
@@ -260,7 +278,7 @@ mod imp {
         // the right class. The default mode keeps the first known word (`kitaplık`, `evli`).
         let reduce_layers = if aggressive { max_layers } else { 0 };
         for _ in 0..reduce_layers {
-            let here: Vec<Strip> = strips(&stem).collect();
+            let here = node_strips(&stem);
             let step = best_step(dict, &here, |s, rest| {
                 REDUCIBLE.iter().any(|&(label, word_kind, rest_kind)| {
                     s.label == label && kinds & word_kind != 0 && rest & rest_kind != 0
@@ -289,8 +307,7 @@ mod imp {
         let mut layer: Vec<(String, Vec<Suffix>)> = vec![(word.to_owned(), vec![])];
         let mut seen = 1;
         for _ in 0..max_layers {
-            let layer_strips: Vec<Vec<Strip>> =
-                layer.iter().map(|(n, _)| strips(n).collect()).collect();
+            let layer_strips: Vec<NodeStrips> = layer.iter().map(|(n, _)| node_strips(n)).collect();
 
             // Best step over the whole layer, with the path of the stem it was taken from.
             let mut best: Option<(Step, &Vec<Suffix>)> = None;
@@ -307,9 +324,10 @@ mod imp {
                 return Some((step.root, step.kinds, path));
             }
 
+            // A front-harmony strip always ends on a known root, so it never leads further.
             let mut next: Vec<(String, Vec<Suffix>)> = vec![];
-            for ((_, path), node_strips) in layer.iter().zip(&layer_strips) {
-                for s in node_strips {
+            for ((_, path), node) in layer.iter().zip(&layer_strips) {
+                for s in &node.plain {
                     if seen < MAX_NODES && !next.iter().any(|(n, _)| n == s.stem) {
                         let mut p = path.clone();
                         p.push(suffix(s));
@@ -372,6 +390,14 @@ mod tests {
         assert_eq!(stem("okuyacak").as_deref(), Some("oku"));
         assert_eq!(stem("söylüyor").as_deref(), Some("söyle"));
         assert_eq!(stem("gidiyor").as_deref(), Some("git"));
+    }
+
+    #[test]
+    fn front_harmony_loans_take_front_suffixes() {
+        assert_eq!(stem("saatte").as_deref(), Some("saat"));
+        assert_eq!(stem("golü").as_deref(), Some("gol"));
+        // only on marked roots: kitap takes back suffixes only
+        assert_ne!(stem("kitapte").as_deref(), Some("kitap"));
     }
 
     #[test]

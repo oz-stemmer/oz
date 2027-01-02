@@ -8,7 +8,8 @@ Reads Zemberek's text dictionaries (or a plain list given with --source) and wri
 
 Kinds: N = noun, adjective or adverb; V = verb root (infinitive minus -mak/-mek);
 C = closed class (conjunction, pronoun, number, postposition, interjection, ...);
-P = proper noun.
+P = proper noun. One more letter is a mark, not a word class: F = the root takes front-vowel
+suffixes although its last vowel is back (saat+te, hal+i, gol+ü), Zemberek's InverseHarmony.
 
 Alternations cover three Zemberek attributes: LastVowelDrop (şehir -> şehr-),
 Doubling (hak -> hakk-) and CompoundP3sg (hanımeli -> hanımel-).
@@ -21,7 +22,7 @@ DIR is Zemberek's morphology/src/main/resources/tr folder; see crates/oz-dict/da
 exact commit.
 
 --source replaces the Zemberek list with your own. FILE is UTF-8 text with one root per line,
-either `root` alone (a noun) or `root<TAB>kinds` with kinds made of N, V, C and P as above. Verbs
+either `root` alone (a noun) or `root<TAB>kinds` with kinds made of N, V, C, P and F as above. Verbs
 are given as roots (`gel`, not `gelmek`). Lines starting with # are skipped. --alternations adds
 stem shapes as `surface<TAB>root` lines; without it alternations.tsv is left empty. Rebuild Öz
 afterwards (cargo build); build.rs picks up the new files.
@@ -105,8 +106,8 @@ def read_custom(path, alt_path, add_root, add_alt, checksums) -> int:
                 add_alt(word, lower_tr(fields[1]))
                 continue
             kinds = fields[1] if len(fields) > 1 and fields[1] else "N"
-            if len(fields) > 2 or not set(kinds) <= set("NVCP"):
-                sys.exit(f"{name}:{n}: expected root or root<TAB>kinds (kinds from N, V, C, P)")
+            if len(fields) > 2 or not set(kinds) <= set("NVCPF") or not set(kinds) - {"F"}:
+                sys.exit(f"{name}:{n}: expected root or root<TAB>kinds (kinds from N, V, C, P, F)")
             if any(c not in LETTERS for c in word):
                 skipped += 1
                 continue
@@ -167,6 +168,8 @@ def main() -> None:
                 add_root(w, "C")
             else:
                 add_root(w, "N")
+            if "InverseHarmony" in attrs:
+                add_root(w, "F")
             if "LastVowelDrop" in attrs:
                 s = drop_last_vowel(w)
                 if s:
@@ -190,13 +193,13 @@ def main() -> None:
     with open(os.path.join(args.out, "roots.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
         for k, kinds in sorted(roots.items(), key=by_bytes):
-            f.write(f"{k}\t{''.join(sorted(kinds, key='NVCP'.index))}\n")
+            f.write(f"{k}\t{''.join(sorted(kinds, key='NVCPF'.index))}\n")
     with open(os.path.join(args.out, "alternations.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
         for s, r in sorted(alternations.items(), key=by_bytes):
             f.write(f"{s}\t{r}\n")
 
-    counts = {k: sum(1 for v in roots.values() if k in v) for k in "NVCP"}
+    counts = {k: sum(1 for v in roots.values() if k in v) for k in "NVCPF"}
     print(f"roots: {len(roots)} ({', '.join(f'{k}={v}' for k, v in counts.items())})")
     print(f"alternations: {len(alternations)}; skipped entries: {skipped}")
     for name, digest in checksums:

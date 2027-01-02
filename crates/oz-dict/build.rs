@@ -12,6 +12,7 @@ fn kind_bits(kinds: &str) -> u64 {
             'V' => 2,
             'C' => 4,
             'P' => 8,
+            'F' => 16,
             other => panic!("unknown kind {other:?} in data/roots.tsv"),
         }
     })

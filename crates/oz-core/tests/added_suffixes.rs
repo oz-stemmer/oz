@@ -346,3 +346,16 @@ fn optative_alim() {
         ("salım", "salım"),
     ]);
 }
+
+#[test]
+fn copula_evidential_ymis_after_a_vowel() {
+    check(&[
+        ("rüyaymış", "rüya"),
+        ("liraymış", "lira"),
+        ("manzaraymış", "manzara"),
+        ("yaşındaymış", "yaş"),
+        ("şuymuş", "şu"),
+        // the y belongs to the root
+        ("saraymış", "saray"),
+    ]);
+}

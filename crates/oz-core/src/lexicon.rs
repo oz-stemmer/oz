@@ -76,7 +76,7 @@ mod imp {
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
             | "VerbNoun" => Needs::Verb,
             // The entries of late-entries.toml.
-            "Rel" | "CopPast" | "CopCond" => Needs::Nominal,
+            "Rel" | "CopPast" | "CopCond" | "CopEv" => Needs::Nominal,
             "PartDIk" | "Abil" | "ConvIp" | "PartAn" | "Impot" | "NegProg" | "Opt1pl" => {
                 Needs::Verb
             }

@@ -214,3 +214,15 @@ forms   = ["yalım", "yelim", "alım", "elim"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The evidential copula -(y)mIş after a vowel: rüya+ymış, lira+ymış,
+# yaşında+ymış. After a consonant it has the form of PastEv (-mIş). It needs
+# a noun-like root; the y check of -(y)DI keeps a root-final y (kolaymış).
+[[suffix]]
+label   = "CopEv"
+class   = "NominalVerb"
+surface = "(y)mIş"
+forms   = ["ymış", "ymiş", "ymuş", "ymüş"]
+harmony = "MatchBackness"
+buffer  = "Y"
+min_stem_syllables = 1

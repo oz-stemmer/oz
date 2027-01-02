@@ -295,3 +295,17 @@ fn o_bu_su_with_pronominal_n() {
     });
     assert_eq!(rules.stem("bunlara"), "bu", "in every mode");
 }
+
+#[test]
+fn inability_ama() {
+    check(&[
+        ("edemediler", "et"),
+        ("bulamıyor", "bul"),
+        ("edemiyor", "et"),
+        ("yapamıyordum", "yap"),
+        ("gelemiyor", "gel"),
+        ("ulaşamamaları", "ulaş"),
+        ("kademe", "kademe"),
+        ("malzeme", "malzeme"),
+    ]);
+}

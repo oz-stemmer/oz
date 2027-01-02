@@ -10,8 +10,9 @@
 //     After `wasm-pack build`: renames the package to `oz-stemmer-wasm` and fills in its
 //     details.
 //
-// Both also copy LICENSE, NOTICE and LICENSE-TRmorph into every package and list them in
-// "files": the packages hold the built-in word list, so they must carry its notices.
+// Both also copy LICENSE, NOTICE, LICENSE-TRmorph and THIRD-PARTY-NOTICES.txt into every
+// package and list them in "files": the packages hold the built-in word list and code from
+// other projects, so they must carry those notices.
 
 import { copyFileSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -22,6 +23,7 @@ const LICENCE_FILES = {
   LICENSE: "LICENSE",
   NOTICE: "NOTICE",
   "LICENSE-TRmorph": "crates/oz-dict/data-open/LICENSE-TRmorph",
+  "THIRD-PARTY-NOTICES.txt": "docs/THIRD-PARTY-NOTICES.txt",
 };
 const REPOSITORY = "git+https://github.com/oz-stemmer/oz.git";
 

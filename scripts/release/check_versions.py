@@ -48,8 +48,15 @@ def main() -> int:
         if folder in CRATES and package.get("publish", True) is False:
             errors.append(f"{folder} must be publishable, but it has publish = false")
 
-    for path in ("bindings/node/package.json", "bindings/node/package-lock.json"):
-        found[path] = json.loads((ROOT / path).read_text(encoding="utf-8"))["version"]
+    package_json = json.loads((ROOT / "bindings/node/package.json").read_text(encoding="utf-8"))
+    found["bindings/node/package.json"] = package_json["version"]
+    lock = json.loads((ROOT / "bindings/node/package-lock.json").read_text(encoding="utf-8"))
+    found["bindings/node/package-lock.json"] = lock["version"]
+    found['bindings/node/package-lock.json packages[""]'] = lock["packages"][""]["version"]
+    # napi-rs writes the version into the loader; the npm package ships the committed file.
+    loader = (ROOT / "bindings/node/index.js").read_text(encoding="utf-8")
+    versions = set(re.findall(r"\(bindingPackageVersion\) !== '([^']+)'", loader))
+    found["bindings/node/index.js"] = versions.pop() if len(versions) == 1 else f"{sorted(versions)}"
 
     # The Python package takes its version from bindings/python/Cargo.toml.
     project = toml("bindings/python/pyproject.toml")["project"]

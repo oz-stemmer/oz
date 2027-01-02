@@ -173,3 +173,18 @@ fn copula_past_ydi_after_a_vowel() {
         ("uyduruk", "uyduruk"),
     ]);
 }
+
+#[test]
+fn participle_dik_before_a_consonant() {
+    check(&[
+        ("yaptıklarını", "yap"),
+        ("verdikten", "ver"),
+        ("olduklarına", "ol"),
+        ("ettiklerini", "et"),
+        ("yedikleri", "ye"),
+        ("sevdiklerine", "sev"),
+        ("fındık", "fındık"),
+        ("matematik", "matematik"),
+        ("lastik", "lastik"),
+    ]);
+}

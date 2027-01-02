@@ -128,6 +128,11 @@ impl Stemmer {
             current = stem;
             outer = labels;
 
+            // A time or place word before -ki is a word of its own: sonra+ki is sonra.
+            if outer.contains(&"Rel") && crate::allomorph::takes_ki_directly(&current) {
+                break;
+            }
+
             if before_iyor {
                 if self.config.aggressive && outer.contains(&"Prog") {
                     if let Some(stem) = negative_before_prog(&current) {
@@ -500,6 +505,27 @@ mod tests {
                 ("demiyor", "de"),
             ],
         );
+    }
+
+    #[test]
+    fn relative_ki_on_a_time_word_stops_there() {
+        let pairs = [
+            ("şimdiki", "şimdi"),
+            ("kışki", "kış"),
+            ("baharki", "bahar"),
+            ("sezonki", "sezon"),
+        ];
+        check(&rules_aggressive(), &pairs);
+    }
+
+    #[test]
+    fn copula_y_after_one_open_syllable_only_for_o_bu_su_ne_su() {
+        // koy+du, duy+du, say+dı: the y belongs to the root
+        check(
+            &rules(),
+            &[("soydu", "soy"), ("duydu", "duy"), ("saydı", "say")],
+        );
+        check(&rules(), &[("neydi", "ne"), ("suydu", "su")]);
     }
 
     #[test]

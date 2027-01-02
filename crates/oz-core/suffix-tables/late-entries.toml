@@ -126,3 +126,15 @@ forms   = ["dık", "dik", "duk", "dük", "tık", "tik", "tuk", "tük"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The participle -(y)An: ol+an, ed+en, oku+yan, ol+an+lar+ın. It needs a verb
+# root; nouns that end in the same letters (soğan, hayvan, nisan) are in the
+# root list.
+[[suffix]]
+label   = "PartAn"
+class   = "VerbInflection"
+surface = "(y)An"
+forms   = ["yan", "yen", "an", "en"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

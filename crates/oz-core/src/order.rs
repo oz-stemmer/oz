@@ -66,6 +66,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "Inf" | "Fut" | "PartDIk" => &[Participle],
         "ConvIp" => &[Tense],
         "CopPast" => &[Copula],
+        "PartAn" => &[Participle],
         // Prog, AorPos, AorNeg, Nec, GerDiv, GerWhen, GerWhile and any label added
         // later: treat as a verb-only ending.
         _ => &[Tense],

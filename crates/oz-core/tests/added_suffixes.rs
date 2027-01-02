@@ -188,3 +188,18 @@ fn participle_dik_before_a_consonant() {
         ("lastik", "lastik"),
     ]);
 }
+
+#[test]
+fn participle_an() {
+    check(&[
+        ("yöneten", "yönet"),
+        ("sayan", "say"),
+        ("kesen", "kes"),
+        ("şişen", "şiş"),
+        ("uzayan", "uza"),
+        ("olandır", "ol"),
+        ("soğan", "soğan"),
+        ("hayvan", "hayvan"),
+        ("nisan", "nisan"),
+    ]);
+}

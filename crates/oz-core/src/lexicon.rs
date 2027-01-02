@@ -70,8 +70,9 @@ mod imp {
         Some(match label {
             "Plural" | "Poss3sg" | "Poss1sg" | "Poss2sg" | "Poss1pl" | "Poss2pl" | "Acc"
             | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "NomVerb1sg" | "NomVerb2sg"
-            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Adv" | "Rel"
-            | "CopPast" => Needs::Nominal,
+            | "NomVerb1pl" | "Dim" | "With" | "Without" | "Ness" | "Agent" | "Rel" | "CopPast" => {
+                Needs::Nominal
+            }
             "Prog" | "PastDef" | "PastEv" | "AorPos" | "AorNeg" | "Fut" | "Cond" | "Nec"
             | "Inf" | "Neg" | "GerDiv" | "GerWhen" | "GerWhile" | "P1pl" | "P2pl" | "P3pl"
             | "Caus" | "Pass" | "Refl" | "Recip" | "VerbAgent" | "PartFut" | "PartPast"
@@ -80,7 +81,7 @@ mod imp {
             "P1sg" | "P2sg" => Needs::Any,
             // Long units that would otherwise cut a root ending in the same letters: a plain case
             // ending that fits the root wins over them (oyun+da, not oy+unda).
-            "Poss3Case" => Needs::RankedBelow,
+            "Poss3Case" | "Equ" => Needs::RankedBelow,
             _ => return None,
         })
     }

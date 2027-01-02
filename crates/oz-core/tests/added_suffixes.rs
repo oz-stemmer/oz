@@ -203,3 +203,19 @@ fn participle_an() {
         ("nisan", "nisan"),
     ]);
 }
+
+#[test]
+fn equative_ca() {
+    check(&[
+        ("kolayca", "kolay"),
+        ("sakince", "sakin"),
+        ("dostça", "dost"),
+        ("gizlice", "gizli"),
+        ("hızlıca", "hızlı"),
+        // listed words keep it
+        ("kabaca", "kabaca"),
+        ("türkçe", "türkçe"),
+        ("bahçe", "bahçe"),
+        ("kaplıca", "kaplıca"),
+    ]);
+}

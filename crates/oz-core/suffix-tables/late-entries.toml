@@ -138,3 +138,16 @@ forms   = ["yan", "yen", "an", "en"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The equative -CA: kısa+ca, dost+ça, sakin+ce, siz+ce, yıl+lar+ca. Like the
+# possessive unit it needs no class of root and so ranks below a case ending
+# that fits its root: ağaç+a stays ağaç, not ağa+ca. Lemmas that keep it
+# (iyice, kabaca, türkçe, bahçe) are in the root list and stay whole.
+[[suffix]]
+label   = "Equ"
+class   = "Derivational"
+surface = "CA"
+forms   = ["ca", "ce", "ça", "çe"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

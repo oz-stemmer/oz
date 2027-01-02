@@ -42,6 +42,9 @@ enum Slot {
     /// The relative `-ki`, after a locative or genitive (`ev+de+ki`, `sen+in+ki`). The word is a
     /// noun again after it (`ev+de+ki+ler`).
     Relative,
+    /// The equative `-CA`, after a noun, a plural, a possessive or the participle `-DIk`
+    /// (`kısa+ca`, `yıl+lar+ca`, `kendi+n+ce`, `aç+tık+ça`).
+    Equative,
 }
 
 /// The places a suffix can take in the word. Most labels have one; `Caus` has two,
@@ -63,6 +66,7 @@ fn slots(label: &str) -> &'static [Slot] {
         "Abil" => &[Ability],
         "VerbAgent" => &[VerbToNoun],
         "Rel" => &[Relative],
+        "Equ" => &[Equative],
         "Inf" | "Fut" | "PartDIk" => &[Participle],
         "ConvIp" => &[Tense],
         "CopPast" => &[Copula],
@@ -94,6 +98,10 @@ fn slot_may_precede(inner: Slot, outer: Slot, verbal: bool) -> bool {
         Negative => matches!(inner, Voice | Ability),
         Ability => matches!(inner, Voice | Negative),
         Relative => inner == Case,
+        Equative => matches!(
+            inner,
+            Plural | Poss | NounDerivation | VerbToNoun | Participle
+        ),
         Voice => inner == Voice,
     }
 }
@@ -191,6 +199,14 @@ mod tests {
         assert!(!may_precede("Plural", "Rel"));
         assert!(may_precede("Rel", "Plural")); // ev+de+ki+ler
         assert!(!may_precede("Rel", "Rel"));
+    }
+
+    #[test]
+    fn equative_follows_nouns_plurals_and_the_participle() {
+        assert!(may_precede("Plural", "Equ")); // yıl+lar+ca
+        assert!(may_precede("PartDIk", "Equ")); // aç+tık+ça
+        assert!(!may_precede("Loc", "Equ"));
+        assert!(!may_precede("Prog", "Equ"));
     }
 
     #[test]

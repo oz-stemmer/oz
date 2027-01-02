@@ -1,10 +1,11 @@
 //! Turkish root word list for the Öz stemmer.
 //!
-//! [`RootDict::embedded`] gives the built-in list. By default it holds about 33,000 roots taken
-//! from the Zemberek-NLP lexicon (Apache-2.0; see `data/README.md`). Building with
-//! `OZ_DICT=open` uses instead a list made from Google turkish-morphology (Apache-2.0) and TRmorph
-//! (MIT); see `data-open/README.md`. The list is compiled into an FST by `build.rs` and embedded
-//! in the binary, so there is nothing to load at run time.
+//! [`RootDict::embedded`] gives the built-in list. By default it is the open-licence list: about
+//! 82,500 roots made from Google turkish-morphology (Apache-2.0) and TRmorph (MIT), with
+//! well-known names from Wikidata (CC0); see `data-open/README.md`. Building with
+//! `OZ_DICT=zemberek` uses instead about 33,000 roots taken from the Zemberek-NLP lexicon
+//! (Apache-2.0; see `data/README.md`). The list is compiled into an FST by `build.rs` and
+//! embedded in the binary, so there is nothing to load at run time.
 //!
 //! [`DictValidator`] is the older, general word-set type; it is kept for callers that bring their
 //! own list.
@@ -82,8 +83,8 @@ impl RootDict {
         ROOTS_FST.len() + ALTERNATIONS_FST.len()
     }
 
-    /// Which list was built in: `"zemberek"` (the default) or `"open"` (built with
-    /// `OZ_DICT=open`).
+    /// Which list was built in: `"open"` (the default) or `"zemberek"` (built with
+    /// `OZ_DICT=zemberek`).
     pub fn source(&self) -> &'static str {
         SOURCE
     }
@@ -159,8 +160,9 @@ mod tests {
         for w in ["ev", "kitap", "trafik", "şehir", "ankara", "istanbul"] {
             assert!(d.contains(w), "{w} missing");
         }
-        // The open list leaves out `türkiye` (see data-open/README.md).
-        assert_eq!(d.contains("türkiye"), d.source() == "zemberek");
+        for w in ["türkiye", "bursa", "atatürk", "anadolu", "karadeniz"] {
+            assert_ne!(d.kinds(w) & kind::PROPER, 0, "{w} is not a proper noun");
+        }
         assert!(!d.contains("trafi"));
         assert!(!d.contains("ankar"));
     }
@@ -184,7 +186,7 @@ mod tests {
 
     #[test]
     fn source_names_the_list() {
-        assert!(["zemberek", "open"].contains(&RootDict::embedded().source()));
+        assert!(["open", "zemberek"].contains(&RootDict::embedded().source()));
     }
 
     #[test]

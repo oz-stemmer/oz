@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build Öz's open-licence root word list from Google turkish-morphology and TRmorph.
+"""Build Öz's default root word list from Google turkish-morphology, TRmorph and Wikidata names.
 
-This is the alternative to scripts/build_dict.py (Zemberek-NLP). It writes the same two files,
-in the same format, into crates/oz-dict/data-open/:
+Öz's other list, in crates/oz-dict/data/, is built by scripts/build_dict.py from Zemberek-NLP.
+This script writes the same two files, in the same format, into crates/oz-dict/data-open/:
 
   roots.tsv         root<TAB>kinds   (one line per root, sorted by UTF-8 bytes)
   alternations.tsv  surface<TAB>root (stem shapes that differ from the root)

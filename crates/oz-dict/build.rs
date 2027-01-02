@@ -2,8 +2,8 @@
 //! root) into FST maps in `OUT_DIR`, plus the list of those roots as Rust code. `src/lib.rs`
 //! embeds all three.
 //!
-//! The environment variable `OZ_DICT` chooses the list at build time: `zemberek` (the default)
-//! reads `data/`, `open` reads `data-open/`.
+//! The environment variable `OZ_DICT` chooses the list at build time: `open` (the default)
+//! reads `data-open/`, `zemberek` reads `data/`.
 
 use std::{env, fmt::Write as _, fs, path::PathBuf};
 
@@ -37,11 +37,11 @@ fn main() {
     let source = env::var("OZ_DICT")
         .ok()
         .filter(|s| !s.is_empty())
-        .unwrap_or_else(|| "zemberek".to_owned());
+        .unwrap_or_else(|| "open".to_owned());
     let folder = match source.as_str() {
         "zemberek" => "data",
         "open" => "data-open",
-        other => panic!("OZ_DICT must be `zemberek` or `open`, not {other:?}"),
+        other => panic!("OZ_DICT must be `open` or `zemberek`, not {other:?}"),
     };
     let manifest = PathBuf::from(env::var("CARGO_MANIFEST_DIR").unwrap());
     let data = manifest.join(folder);

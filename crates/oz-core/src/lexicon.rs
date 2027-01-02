@@ -329,7 +329,7 @@ mod tests {
         resolve(word, false).map(|f| f.stem)
     }
 
-    /// `true` for the default (Zemberek) list; a few words are only in that one.
+    /// `true` for the Zemberek list (`OZ_DICT=zemberek`); a few words are only in that one.
     fn zemberek_list() -> bool {
         oz_dict::RootDict::embedded().source() == "zemberek"
     }
@@ -348,13 +348,9 @@ mod tests {
     #[test]
     fn known_words_stay_whole() {
         for w in [
-            "trafik", "ankara", "istanbul", "sistem", "kalite", "kapı", "elma",
+            "trafik", "ankara", "istanbul", "türkiye", "sistem", "kalite", "kapı", "elma",
         ] {
             assert_eq!(stem(w).as_deref(), Some(w));
-        }
-        if zemberek_list() {
-            // Not in the open list (crates/oz-dict/data-open/README.md).
-            assert_eq!(stem("türkiye").as_deref(), Some("türkiye"));
         }
     }
 

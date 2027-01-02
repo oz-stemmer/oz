@@ -3,8 +3,8 @@
 Öz finds the stem of a Turkish word by removing its suffixes: `evler` gives `ev`. It checks vowel
 harmony and restores the final consonant (`kitabı` gives `kitap`, not `kitab`).
 
-**Status: early.** The rule engine, a built-in list of about 33,000 Turkish roots, the
-command-line tool, the Python package and the WebAssembly build work. The Node.js module builds from
+**Status: early.** The rule engine, a built-in list of about 82,500 Turkish roots from
+openly licensed sources, the command-line tool, the Python package and the WebAssembly build work. The Node.js module builds from
 source (see below). There is no package on PyPI, npm or crates.io.
 
 ## How well it works
@@ -15,8 +15,9 @@ Test set: the 218 word and stem pairs in
 | Stemmer | Correct stems |
 |---|---|
 | Snowball Turkish (`snowballstemmer` 3.2.1) | 117 of 218 (53.7%) |
-| **Öz, default mode** | **196 of 218 (89.9%)** |
-| Öz, `--aggressive` | 200 of 218 (91.7%) |
+| **Öz, default mode** | **198 of 218 (90.8%)** |
+| Öz, `--aggressive` | 201 of 218 (92.2%) |
+| Öz with the Zemberek list (`OZ_DICT=zemberek`, see [Word lists](#word-lists)), default / `--aggressive` | 196 / 200 of 218 |
 
 - **The test set is small and belongs to this project.** The rules, and the way the word list is
   used, were written with it in view, so expect lower accuracy on other text.
@@ -27,8 +28,9 @@ Test set: the 218 word and stem pairs in
   ordinals like `birinci`) and words with two readings: `sudan` is read as the country and `evin`
   as a rare word in the list, not as `su` and `ev` with a suffix.
 - **Speed:** on one core of an Apple M1 (one million words of Turkish text, output written to a
-  file, median of 5 runs on a shared machine) the command-line tool stems about 560,000 words per
-  second in the default mode and 370,000 with `--aggressive`. `cargo bench -p oz-core` measures
+  file, median of 5 runs on a shared machine) the command-line tool stems about 555,000 words per
+  second in the default mode and 371,000 with `--aggressive`. The Zemberek list gives about the
+  same speed (557,000 and 373,000). `cargo bench -p oz-core` measures
   the library; see [`crates/oz-core/benches/stem.rs`](crates/oz-core/benches/stem.rs).
 
 Reproduce:
@@ -45,41 +47,50 @@ Test set: 17,895 different words from real sentences, taken from the test part o
 Universal Dependencies Turkish treebanks (release 2.19). The lemma (dictionary form) of every
 word was marked by hand; in some treebanks it was converted from an older hand marking. The rules
 and the word list were not tuned on these sentences. Only 153 of the words (0.9%) also appear in
-the project's own set; without them Öz gets 76.7%.
+the project's own set; without them Öz gets 77.8%.
 [`data/heldout/README.md`](data/heldout/README.md) gives the sources, the rules and the licence.
 
 | Stemmer | Matches the treebank lemma | 95% interval | Running words | Search view: precision | Search view: recall |
 |---|---|---|---|---|---|
 | Word returned unchanged | 4,044 of 17,895 (22.6%) | 21.4% to 24.0% | 49.6% | none joined | 0.0% |
 | Snowball Turkish (`snowballstemmer` 3.2.1) | 9,080 of 17,895 (50.7%) | 48.5% to 53.3% | 60.2% | 79.2% | 15.2% |
-| **Öz, default mode** | **13,751 of 17,895 (76.8%)** | 75.6% to 78.1% | 86.6% | 87.1% | 44.9% |
-| Öz, `--aggressive` | 13,713 of 17,895 (76.6%) | 75.4% to 77.9% | 86.1% | 83.5% | 47.6% |
+| **Öz, default mode** | **13,957 of 17,895 (78.0%)** | 76.7% to 79.2% | 87.1% | 87.4% | 48.0% |
+| Öz, `--aggressive` | 13,826 of 17,895 (77.3%) | 76.1% to 78.4% | 86.4% | 83.7% | 50.8% |
+| Öz with the Zemberek list, default mode | 13,751 of 17,895 (76.8%) | 75.6% to 78.1% | 86.6% | 87.1% | 44.9% |
+| Öz with the Zemberek list, `--aggressive` | 13,713 of 17,895 (76.6%) | 75.4% to 77.9% | 86.1% | 83.5% | 47.6% |
 
 - **How to read it.** "Matches the treebank lemma" counts each different word once. "Running
   words" counts every word of the text, so common words weigh more. The 95% intervals allow for
   the fact that forms of the same lemma go together: they resample whole lemma groups.
-- **On new text Öz is well ahead of Snowball.** It gets 76.8% against Snowball's 50.7%, which is
-  26.1 points higher (95% interval 24.2 to 27.9). It is ahead in all eight treebanks, by 24.0 to
-  29.2 points. Before the word list it got 33.9%.
-- **On running text** Öz gets 86.6% of words right; returning every word unchanged gets 49.6%.
-- **Words that need no change are mostly left alone now.** 614 words that are already a lemma
-  still lose letters (698 with `--aggressive`), against 2,538 before the word list.
+- **On new text Öz is well ahead of Snowball.** It gets 78.0% against Snowball's 50.7%, which is
+  27.3 points higher (95% interval 25.3 to 29.2). It is ahead in all eight treebanks, by 24.1 to
+  32.4 points. Before the word list it got 33.9%.
+- **On running text** Öz gets 87.1% of words right; returning every word unchanged gets 49.6%.
+- **The two word lists are close.** The default list is 1.15 points ahead of the Zemberek list
+  on different words (95% interval 0.70 to 1.65) and 0.63 points with `--aggressive` (0.19 to
+  1.08). On running words it is 0.47 and 0.23 points ahead, but those intervals include 0 (−0.12
+  to 1.05 and −0.35 to 0.79). It is behind on adverbs (71.2% against 78.0%), because the Zemberek list has
+  fixed forms such as `hakkında` and `içinde` as words of their own.
+- **Words that need no change are mostly left alone now.** 609 words that are already a lemma
+  still lose letters (722 with `--aggressive`), against 2,538 before the word list.
 - **Most errors left are endings the suffix table does not know.** The stem is longer than the
-  lemma for 2,717 words: `iyiydi`, `olduğu`, `olduğunu`, and pronoun forms such as `bana` and
+  lemma for 2,485 words: `iyiydi`, `olduğu`, `olduğunu`, and pronoun forms such as `bana` and
   `senin`.
-- **`--aggressive` now stops at a known root.** Its stem is shorter than the lemma for 820 words
+- **`--aggressive` now stops at a known root.** Its stem is shorter than the lemma for 855 words
   (6,167 before). It does not beat the default mode here, because the treebanks keep many derived
   words whole (`satıcı`).
-- **Verbs:** Öz gets 65.7% of verbs right (67.0% with `--aggressive`), Snowball 14.5%.
+- **Verbs:** Öz gets 67.6% of verbs right (68.6% with `--aggressive`), Snowball 14.5%.
 - **Search view.** This asks whether forms of the same word get the same stem (recall) and
   whether words that get the same stem really belong together (precision), over every pair of
-  words. Öz's default mode joins 44.9% of the pairs that belong together, and 87.1% of the pairs
-  it joins are right. `--aggressive` gives 47.6% and 83.5%, Snowball 15.2% and 79.2%.
+  words. Öz's default mode joins 48.0% of the pairs that belong together, and 87.4% of the pairs
+  it joins are right. `--aggressive` gives 50.8% and 83.7%, Snowball 15.2% and 79.2%.
 - **The treebanks are not perfect.** A hand check of 100 words found 6 wrong lemmas, so no
   stemmer can reach 100%. Treebanks also differ on derived words: BOUN keeps `güçlü` whole, Penn
   often gives `güç`.
-- **The word list may flatter these numbers.** We did not check whether the treebank lemmas were
-  made with help from Zemberek, the source of the word list.
+- **The word lists may flatter these numbers.** We did not check whether the treebank lemmas were
+  made with help from the tools the word lists come from (TRmorph, Google turkish-morphology,
+  Zemberek). The choices for the default list were made on the training part of six of these
+  treebanks, never on their test part.
 - CI runs this test on every pull request and shows the numbers in the job summary. It does not
   block a merge.
 
@@ -104,12 +115,13 @@ questions whose right answer is in the first 100.
 |---|---|---|
 | No stemming (Tantivy's default) | 0.475 | 0.820 |
 | Snowball Turkish | 0.535 | 0.880 |
-| Öz, default mode | 0.550 | 0.887 |
-| Öz, aggressive mode | 0.556 | 0.896 |
+| Öz, default mode | 0.552 | 0.890 |
+| Öz, aggressive mode | 0.558 | 0.902 |
 
-Both Öz modes now score a little above Snowball. Aggressive Öz minus Snowball is +0.021 nDCG@10
-(95% interval +0.017 to +0.025); for the default mode it is +0.015 (+0.011 to +0.020). The
-crate's README has the method, the intervals and a second, small test set.
+Both Öz modes score a little above Snowball. Aggressive Öz minus Snowball is +0.023 nDCG@10
+(95% interval +0.018 to +0.027); for the default mode it is +0.016 (+0.012 to +0.021). With the
+Zemberek list the two Öz rows were 0.550 and 0.556. The crate's README has the method, the
+intervals and a second, small test set.
 
 ## Use it
 
@@ -141,6 +153,23 @@ let stemmer = Stemmer::default();
 assert_eq!(stemmer.stem("evler"), "ev");
 ```
 
+## Word lists
+
+The built-in list is chosen when Öz is built. Both lists have the same format and work with the
+same code.
+
+- **Default:** about 82,500 roots made from two analyzers whose word files carry an open licence,
+  Google turkish-morphology (Apache 2.0) and TRmorph (MIT), and about 650 well-known names from
+  Wikidata (CC0), such as `türkiye`, `bursa` and `atatürk`. Most of the roots are verbs built by
+  rule (`güzelleş` from `güzel`). See
+  [`crates/oz-dict/data-open/README.md`](crates/oz-dict/data-open/README.md).
+- **Zemberek:** about 33,000 roots from the Zemberek-NLP lexicon (Apache 2.0). Build with
+  `OZ_DICT=zemberek cargo build --release -p oz-cli`. See
+  [`crates/oz-dict/data/README.md`](crates/oz-dict/data/README.md).
+
+The default list makes the `oz` binary 666,528 bytes, against 600,480 with the Zemberek list
+(Apple M1), and the WebAssembly file 344,725 bytes, against 296,490.
+
 ## Python
 
 The Python package is in [`bindings/python`](bindings/python). It is not on PyPI yet, so install it
@@ -167,7 +196,7 @@ The package gives exactly the same stems as the command-line tool. The tests che
 set, in both modes.
 
 **Speed** on one million words (the test-set words, repeated), Apple M1, one core, Python 3.13,
-median of five runs:
+median of five runs, measured with the Zemberek list:
 
 | Call | Words per second |
 |---|---|
@@ -209,7 +238,7 @@ functions.
 
 Speed in million words per second: one million words (the 218 test words repeated), Node.js 24,
 median of 5 runs of `npm run bench`. Every stem is kept in an array. The GitHub CI rows were
-measured before the built-in word list was added; the last row includes it.
+measured before the built-in word list was added; the last row includes it (the Zemberek list).
 
 | Machine | `stem()` in a loop | `stemMany()` | `stem()`, aggressive | `stemMany()`, aggressive |
 |---|---|---|---|---|
@@ -233,8 +262,8 @@ processors from run to run, so take these numbers as a rough guide.
 | `bindings/node` | The Node.js module (napi-rs); its own Cargo workspace |
 | `bindings/python` | The Python package `oz-stemmer` (import `oz_stemmer`) |
 | `crates/oz-dict` | The root word list, compiled into the binary; used by default |
-| `crates/oz-dict/data` | The word list as text, with its source (Zemberek-NLP, Apache 2.0), how to rebuild it and how to use another list |
-| `crates/oz-dict/data-open` | A second list made from Google turkish-morphology (Apache 2.0) and TRmorph (MIT). Build with `OZ_DICT=open cargo build --release -p oz-cli` to use it |
+| `crates/oz-dict/data-open` | The default word list as text, made from Google turkish-morphology (Apache 2.0), TRmorph (MIT) and Wikidata (CC0), with how to rebuild it |
+| `crates/oz-dict/data` | A second list taken from Zemberek-NLP (Apache 2.0). Build with `OZ_DICT=zemberek cargo build --release -p oz-cli` to use it |
 | `wasm` | The stemmer as WebAssembly, for web pages and Node.js; see [`wasm/README.md`](wasm/README.md) |
 | `docs/demo` | A one-page demo: type Turkish words and see their stems in the browser |
 | `crates/oz-ml`, `crates/oz-service` | Placeholders |

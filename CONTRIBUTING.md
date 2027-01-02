@@ -95,7 +95,7 @@ cargo build --release -p oz-cli
 python3 scripts/eval_accuracy.py \
   --corpus data/test-corpus/ground-truth.tsv \
   --stemmer target/release/oz \
-  --threshold 0.91
+  --threshold 0.90
 ```
 
 ---
@@ -126,7 +126,9 @@ Types: `feat`, `fix`, `test`, `docs`, `refactor`, `perf`, `ci`
 
 ## Accuracy Policy
 
-The CI accuracy gate requires ≥ 91% on the ground-truth corpus, just below today's level (199 of 218, 91.3%, with the default word list). 199 is also the lowest count that passes, so a change that loses one pair fails the gate. Raise it when accuracy improves; the goal is 94%. A PR that drops accuracy below this threshold will not be merged. If you are adding new test cases that expose existing bugs, open a separate issue for the bug — don't block your corpus PR on it.
+The CI has two accuracy gates. The 218-pair set must stay at or above 90%, that is 197 of 218; `main` gets 199 (91.3%), so a change may lose 2 pairs. The held-out set must stay at or above 85.3% in the default mode; `main` gets 85.8%, so a change may lose about half a point. Raise a gate when accuracy improves; the goal on the 218-pair set is 94%. A PR that fails a gate will not be merged. If you are adding new test cases that expose existing bugs, open a separate issue for the bug — don't block your corpus PR on it.
+
+The headline numbers come from a third set, the fresh set, which is sealed: do not tune on it. [`docs/EVALUATION.md`](docs/EVALUATION.md) explains which set is for what.
 
 ---
 

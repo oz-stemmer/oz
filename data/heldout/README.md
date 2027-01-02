@@ -12,6 +12,11 @@ The data is not stored in this repository. `scripts/fetch_heldout.py` downloads 
 **Do not tune the rules on this set.** It is useful only while nobody does. If you need
 real text to work on, use the `train` and `dev` files of the same treebanks, never `test`.
 
+**This set has since been read.** The study behind the suffixes added in `docs/ERRORS.md` sorted
+its errors. It is now a regression check (CI fails when Öz's default mode drops below 85.3%),
+and the headline numbers come from the fresh set in [`../fresh/README.md`](../fresh/README.md).
+[`docs/EVALUATION.md`](../../docs/EVALUATION.md) says which set is for what.
+
 ## Sources
 
 Only the **test** file of each treebank is used, from UD release 2.19 (November 2026). Each file

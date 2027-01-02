@@ -29,6 +29,24 @@ forms = [
     "kendinin", "kendimin", "kendimizin", "kendinizin", "kendilerinin", "kendisinin",
 ]
 
+# birbiri ("each other") is a possessive form itself (bir+bir+i) and, like kendi,
+# takes the pronominal n before a case ending (birbiri+n+e). The rules read
+# birbirine as birbir+ine. The plural forms (birbirleri) are the same word with
+# a plural possessor, so their lemma is birbiri too.
+[[exception]]
+lemma = "birbiri"
+note  = "pronominal n before a case ending"
+forms = [
+    "birbiri", "birbirini", "birbirine", "birbirinde", "birbirinden", "birbirinin",
+    "birbiriyle",
+    "birbirimiz", "birbirimizi", "birbirimize", "birbirimizde", "birbirimizden",
+    "birbirimizin", "birbirimizle",
+    "birbiriniz", "birbirinizi", "birbirinize", "birbirinizde", "birbirinizden",
+    "birbirinizin", "birbirinizle",
+    "birbirleri", "birbirlerini", "birbirlerine", "birbirlerinde", "birbirlerinden",
+    "birbirlerinin", "birbirleriyle",
+]
+
 # demek and yemek: before the buffer y the e of the root becomes i (de+y+en is
 # diyen, ye+y+ecek is yiyecek). Before -Iyor the e narrows, as in every verb
 # that ends in a vowel (ara+ıyor is arıyor, de+iyor is diyor). The standard

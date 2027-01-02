@@ -64,6 +64,11 @@ fn ends_with_matches_std() {
 /// of the same length, the entry that comes first in the table wins.
 pub static SUFFIX_TABLE: &[SuffixDef] = include!(concat!(env!("OUT_DIR"), "/suffix_table.rs"));
 
+/// Labels that only the root-list search removes, never the rules alone. `Agent` (`-CI`) ends
+/// too many words that are not agent nouns (`ilacı`, `genci`); with the list, the search checks
+/// that what is left is a known root.
+pub(crate) const SEARCH_ONLY: &[&str] = &["Agent"];
+
 /// One way to remove a suffix from the end of a word.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Strip<'a> {
@@ -190,7 +195,7 @@ pub fn strip_one_where(
     let mut labels: Vec<&'static str> = vec![];
 
     for def in SUFFIX_TABLE {
-        if !allowed(def.label) {
+        if !allowed(def.label) || SEARCH_ONLY.contains(&def.label) {
             continue;
         }
         for &form in def.forms {
@@ -234,6 +239,18 @@ mod tests {
         // rounding and the sound rules still apply: gol+ü, never gol+i
         assert!(front_harmony_strips("golü").any(|s| s.stem == "gol"));
         assert!(!front_harmony_strips("goli").any(|s| s.stem == "gol"));
+    }
+
+    #[test]
+    fn rules_alone_never_remove_agent_ci() {
+        // -CI is only for the root-list search (SEARCH_ONLY): ilac+ı is ilaç, not ila+cı.
+        for word in ["futbolcu", "ilacı", "genci", "kitapçı"] {
+            if let Some((_, labels)) = strip_one_where(word, |_| true) {
+                assert!(!labels.contains(&"Agent"), "{word}: {labels:?}");
+            }
+        }
+        // the search does see it
+        assert!(strips("futbolcu").any(|s| s.label == "Agent" && s.stem == "futbol"));
     }
 
     #[test]

@@ -37,9 +37,11 @@ harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
 
-# ── Written but not used yet ─────────────────────────────────────────────────
-# Turning these on changes the stems, so measure the test corpus first.
-
+# The agent noun -CI (futbol+cu, kitap+çı). Only the root-list search uses it
+# (SEARCH_ONLY in src/suffix.rs): when a -CI noun is not in the list, the search
+# finds its root (futbolcunun: futbol + cu + nun) and keeps the -CI noun as the
+# stem (futbolcu), the way a known derived word is kept. The rules alone never
+# remove it, because many words end in these letters (ilacı, genci, borcu).
 [[suffix]]
 label   = "Agent"
 class   = "Derivational"
@@ -48,6 +50,5 @@ forms   = ["cı", "ci", "cu", "cü", "çı", "çi", "çu", "çü"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
-enabled = false
 
 # -CA is the Equ entry in late-entries.toml.

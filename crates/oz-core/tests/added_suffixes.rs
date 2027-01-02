@@ -92,3 +92,17 @@ fn kendi_keeps_its_pronominal_n() {
     assert_eq!(a.suffixes[0].label, "Irregular");
     assert_eq!(a.suffixes[0].surface, "sine");
 }
+
+#[test]
+fn converb_ip() {
+    check(&[
+        ("okuyup", "oku"),
+        ("inip", "in"),
+        ("öğrenip", "öğren"),
+        ("ölüp", "öl"),
+        ("çağırıp", "çağır"),
+        ("soyunup", "soyun"),
+        ("tasvip", "tasvip"),
+        ("küp", "küp"),
+    ]);
+}

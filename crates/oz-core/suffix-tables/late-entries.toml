@@ -60,3 +60,15 @@ forms   = [
 harmony = "MatchBackness"
 buffer  = "S"
 min_stem_syllables = 1
+
+# The converb -(y)Ip: gel+ip, oku+yup, yap+ma+yıp. Nothing follows it. It
+# needs a verb root; nouns that end in the same letters (tasvip, küp) are in
+# the root list.
+[[suffix]]
+label   = "ConvIp"
+class   = "VerbInflection"
+surface = "(y)Ip"
+forms   = ["yıp", "yip", "yup", "yüp", "ıp", "ip", "up", "üp"]
+harmony = "MatchBackness"
+buffer  = "None"
+min_stem_syllables = 1

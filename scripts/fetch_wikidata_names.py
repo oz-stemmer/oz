@@ -34,6 +34,7 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import http.client
 import json
 import os
 import re
@@ -125,7 +126,7 @@ def run(query: str) -> list[tuple[str, str]]:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 rows = json.load(resp)["results"]["bindings"]
             return [(r["item"]["value"].rsplit("/", 1)[-1], r["label"]["value"]) for r in rows]
-        except OSError as e:
+        except (OSError, ValueError, http.client.HTTPException) as e:
             if attempt == 4:
                 raise
             # The service may allow only one query a minute (HTTP 429); wait and try again.

@@ -25,10 +25,13 @@ Sources (see crates/oz-dict/data-open/README.md for commits and licences):
 
 Proper nouns (--names). Both sources list thousands of person names that are also ordinary
 words or inflected forms (Döndü, Güler, Yıldır), and the stemmer stops at any word in the list.
+The inflection test builds the forms Turkish grammar allows (see Forms): vowel harmony, buffer
+letters, d/t after voiceless letters, each verb's aorist and passive class and real voicing.
 
   agree-guard  (default) names in Google's NNP list and in TRmorph's proper_noun or
                location_names list, not in TRmorph's person_names list, and not readable as a
-               common root plus a common inflection (see reads_inflected)
+               common root plus a common inflection (Forms.reads_inflected, NAME_NOMINAL and
+               NAME_VERBAL); a name that is only a verb root is left out too
   agree        the same without the last test
   guard        every name in Google's NNP list or TRmorph's proper_noun list that passes the
                last test
@@ -40,7 +43,8 @@ Derived verbs (--derive), built with the derivation rules of Google's morphotact
 
   las-lan  (default) noun + -lAş (güzelleş); noun + -lAn (kaynaklan), except when noun + -lA
            or noun + -l is a listed verb, because then noun + -lAn is that verb's passive
-           (açıkla -> açıklan) or participle (katıl -> katılan)
+           (açıkla -> açıklan) or participle (katıl -> katılan), and when it is the passive
+           participle of a listed verb (veri + -len = ver + -il + -en)
   las      noun + -lAş only
   nouns    noun + -lA, -lAn, -lAş, as Google's rules give them
   all      nouns, plus the causative and passive of every verb root, with the classes Google
@@ -48,6 +52,25 @@ Derived verbs (--derive), built with the derivation rules of Google's morphotact
            only TRmorph lists) and Google's follow-on rules (temizle -> temizlet; güzelleş ->
            güzelleştir)
   none     no derived verbs
+
+Well-known names from Wikidata (--wikidata-names), read from the snapshot made by
+scripts/fetch_wikidata_names.py (default crates/oz-dict/data-open/wikidata-names.tsv):
+
+  guard      (default) every name in the groups of WIKIDATA_KEEP (provinces, states, capitals,
+             continents, demonyms, languages and a few regions: bursa, türkiye, türkçe); names
+             in the other groups (districts, leaders' family names, rivers and mountains) only
+             when they pass the same test as the names above (bağlar is bağ + -lar)
+  guard-all  every group goes through the test
+  all        every name, no test
+  none       no Wikidata names
+
+Inflected headwords (--inflected). The stemmer stops at any listed word, so a headword that is
+an inflected form of another listed word keeps its ending (see inflected_entry):
+
+  drop    (default) drop both kinds below
+  closed  drop only pronoun forms (onun, benim, bizler)
+  single  drop only verb forms that one source lists (oldu, olsa, kalma)
+  keep    drop nothing
 
 The defaults were chosen on the training splits of six Universal Dependencies Turkish
 treebanks, not on the held-out test splits; crates/oz-dict/data-open/README.md gives the
@@ -57,6 +80,8 @@ Usage:
   python3 scripts/build_dict_open.py --google DIR --trmorph DIR [--out crates/oz-dict/data-open]
                                      [--names agree-guard|agree|guard|all|none]
                                      [--derive las-lan|las|nouns|all|none]
+                                     [--wikidata FILE] [--wikidata-names guard|guard-all|all|none]
+                                     [--inflected drop|closed|single|keep]
 """
 
 import argparse
@@ -80,8 +105,8 @@ GOOGLE_DIR = os.path.join("src", "analyzer", "lexicon", "base")
 # without the inflection test.
 WIKIDATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "crates",
                              "oz-dict", "data-open", "wikidata-names.tsv")
-WIKIDATA_KEEP = {"province", "country", "continent", "demonym", "language", "region", "area",
-                 "other"}
+WIKIDATA_KEEP = {"province", "country", "capital", "continent", "demonym", "language", "region",
+                 "area", "other"}
 
 # Tag -> kind. Tags not listed (abbreviations, punctuation, symbols, list markers, prefixes)
 # are left out.
@@ -139,10 +164,10 @@ def google_surface(morph: str, drop: bool, double: bool) -> str | None:
     return word if word and set(word) <= LETTERS else None
 
 
-def google_verb_class(tag: str) -> tuple[str, str]:
-    """(passive, causative) classes of a verb tag such as VB-HL-AR-DHR -> ("HL", "DHR")."""
+def google_verb_class(tag: str) -> tuple[str, str, str]:
+    """(passive, aorist, causative) classes of a verb tag: VB-HL-AR-DHR -> ("HL", "AR", "DHR")."""
     parts = tag.split("-")
-    return parts[1], parts[3]
+    return parts[1], parts[2], parts[3]
 
 
 # ---------------------------------------------------------------------------------------------
@@ -336,65 +361,205 @@ def default_verb_class(verb: str) -> tuple[str, str]:
     return pas, cau
 
 
-# Endings checked by --names guard: common noun and verb inflections, with the class of root
-# they attach to. A name is left out when it reads as a common root plus one of them.
-GUARD_NOMINAL = ("lar ler ı i u ü yı yi yu yü a e ya ye da de ta te dan den tan ten ın in un ün "
-                 "nın nin nun nün la le yla yle sı si su sü ım im um üm lı li lu lü sız siz suz "
-                 "süz lık lik luk lük cı ci cu cü çı çi çu çü ca ce ça çe dır dir dur dür tır "
-                 "tir tur tür").split()
-GUARD_VERBAL = ("dı di du dü tı ti tu tü mış miş muş müş ar er ır ir ur ür r an en yan yen ma "
-                "me mak mek acak ecek yacak yecek sa se yor ıyor iyor uyor üyor dık dik duk dük "
-                "tık tik tuk tük ıp ip up üp arak erek ınca ince unca ünce ıl il ul ül").split()
+# ---------------------------------------------------------------------------------------------
+# Inflected forms, used by the names test (--names ...guard, --wikidata-names guard) and by
+# --inflected. A word "reads as inflected" when it is a form that Turkish grammar builds from a
+# listed root: vowel harmony, the buffer letters y, n and s, d/t and c/ç after voiceless letters,
+# the aorist class of each verb and the consonant voicing of the root all have to fit.
+
+VOICELESS = set("çfhkpsşt")
+VOICE = {"p": "b", "t": "d", "ç": "c", "k": "ğ"}
+DEVOICE = {"b": "p", "d": "t", "c": "ç", "ğ": "k", "g": "k"}
+# The one-syllable verbs whose aorist is -Ir, not -Ar.
+AORIST_HR = {"al", "bil", "bul", "dur", "gel", "gör", "kal", "ol", "öl", "san", "var", "ver", "vur"}
 
 
-def reads_inflected(word: str, roots: dict[str, set[str]], alternations: dict[str, str],
-                    nominal: list[str] = GUARD_NOMINAL, verbal: list[str] = GUARD_VERBAL) -> bool:
-    """True when word is a listed common root (at least two letters) plus one common
-    inflection."""
-    def common(stem: str, is_verb: bool) -> bool:
-        shapes = {stem, alternations.get(stem, "")}
-        if stem and stem[-1] in "bcdğg":
-            shapes.add(stem[:-1] + {"b": "p", "c": "ç", "d": "t", "ğ": "k", "g": "k"}[stem[-1]])
-        for s in shapes:
-            kinds = roots.get(s, set()) - {"P"}
-            if len(s) >= 2 and (("V" in kinds) if is_verb else (kinds - {"V"})):
-                return True
+def attach(word: str, meta: str) -> str:
+    """word + an ending written with meta letters: A (a/e) and H (ı/i/u/ü) by vowel harmony,
+    D (d/t) and C (c/ç) by the letter before; (y), (n) and (s) appear only after a vowel, (H) and
+    (A) only after a consonant. attach("kitap", "(y)H") is "kitapı"; voicing is not done here."""
+    out = word
+    i = 0
+    while i < len(meta):
+        if meta[i] == "(":
+            j = meta.index(")", i)
+            piece, i = meta[i + 1:j], j + 1
+            after_vowel = out[-1] in VOWELS
+            if piece in ("y", "n", "s"):
+                out += piece if after_vowel else ""
+            elif not after_vowel:
+                out = attach(out, piece)
+            continue
+        ch, i = meta[i], i + 1
+        front, rounded = harmony(out)
+        if ch == "A":
+            ch = "e" if front else "a"
+        elif ch == "H":
+            ch = ("ü" if rounded else "i") if front else ("u" if rounded else "ı")
+        elif ch == "D":
+            ch = "t" if out[-1] in VOICELESS else "d"
+        elif ch == "C":
+            ch = "ç" if out[-1] in VOICELESS else "c"
+        out += ch
+    return out
+
+
+def voiced(word: str) -> str | None:
+    """word with its last consonant voiced before a vowel (kitap -> kitab, renk -> reng)."""
+    last = word[-1]
+    if last not in VOICE:
+        return None
+    if last == "k" and len(word) > 1 and word[-2] == "n":
+        return word[:-1] + "g"
+    return word[:-1] + VOICE[last]
+
+
+class Verb:
+    """What the inflection test needs to know about a verb root."""
+
+    def __init__(self, verb: str, passive: str, causative: str):
+        self.passive = passive      # HL (-Hl), HN (-Hn) or ON (-n)
+        self.causative = causative  # DHR, T, HR, HT, AR or NO
+        # Aorist classes: AR (-Ar), HR (-Hr) or OR (-r after a vowel). Every class a source
+        # gives is allowed, and so is the usual one: the sources differ on some verbs (san).
+        self.aorists = {default_aorist(verb)}
+        self.voices = False         # et -> ed-er, git -> gid-er
+
+
+def default_aorist(verb: str) -> str:
+    """The usual aorist class: -r after a vowel; -Ar for one syllable, except AORIST_HR; -Hr for
+    longer roots."""
+    if verb[-1] in VOWELS:
+        return "OR"
+    syllables = sum(ch in VOWELS for ch in verb)
+    return "HR" if syllables > 1 or verb in AORIST_HR else "AR"
+
+
+# Endings, in the meta letters of attach(). AOR, PASS, CAUS and PROG depend on the verb.
+NAME_NOMINAL = ["lAr", "(y)H", "(y)A", "DA", "DAn", "(n)Hn", "(y)lA", "(s)H", "(H)m", "lH", "sHz",
+                "lHk", "CH", "CA", "DHr"]
+NAME_VERBAL = ["DH", "mHş", "AOR", "(y)An", "mA", "mAk", "(y)AcAk", "sA", "PROG", "DHk", "(y)Hp",
+               "(y)ArAk", "(y)HncA", "PASS", "CAUS"]
+# --inflected: tense, person, negative, passive, conditional, converb and verbal-noun endings.
+# Not the participle -(y)An: the treebanks keep many such words whole (geçen, çalışan).
+INFL_VERBAL = ["DH", "mHş", "AOR", "AOR(H)m", "mA", "mAk", "(y)AcAk", "sA", "PROG", "(y)Hp",
+               "(y)ArAk", "(y)HncA", "PASS", "mAdH", "mAmHş", "mAz", "sHn", "(y)AlHm"]
+
+
+class Forms:
+    """Inflected forms of the listed roots, built on demand."""
+
+    def __init__(self, roots: dict[str, set[str]], alternations: dict[str, str],
+                 verbs: dict[str, Verb]):
+        self.roots = roots
+        self.alternations = alternations
+        self.verbs = verbs
+        self.shapes: dict[str, set[str]] = {}  # root -> its stem shapes (şehir -> şehr)
+        for surface, root in alternations.items():
+            self.shapes.setdefault(root, set()).add(surface)
+        self.cache: dict[tuple[str, bool, tuple[str, ...]], set[str]] = {}
+
+    def verb_form(self, verb: str, meta: str) -> str | None:
+        info = self.verbs.get(verb) or Verb(verb, *default_verb_class(verb))
+        if meta.startswith("AOR"):
+            # One form per aorist class: the caller uses verb_forms() for AOR.
+            raise ValueError("use verb_forms for AOR")
+        elif meta == "PASS":
+            form = verb + "n" if verb[-1] in VOWELS else attach(
+                verb, "Hn" if info.passive == "HN" else "Hl")
+        elif meta == "CAUS":
+            form = causative(verb, info.causative)
+            if form is None:
+                return None
+        elif meta == "PROG":
+            if verb[-1] in VOWELS:
+                return attach(verb[:-1], "Hyor") if len(verb) > 1 else None
+            form = attach(verb, "Hyor")
+        else:
+            form = attach(verb, meta)
+        if info.voices and form[len(verb):len(verb) + 1] in VOWELS:
+            form = voiced(verb) + form[len(verb):]
+        return form
+
+    def verb_forms(self, verb: str, meta: str) -> set[str]:
+        """The forms of verb with one ending; the aorist has one form per aorist class."""
+        if not meta.startswith("AOR"):
+            f = self.verb_form(verb, meta)
+            return {f} if f else set()
+        info = self.verbs.get(verb) or Verb(verb, *default_verb_class(verb))
+        out = set()
+        for cls in info.aorists:
+            if verb[-1] in VOWELS:
+                form = verb + "r"
+            else:
+                form = attach(verb, "Hr" if cls == "HR" else "Ar")
+            form = attach(form, meta[3:]) if meta[3:] else form
+            if info.voices and form[len(verb):len(verb) + 1] in VOWELS:
+                form = voiced(verb) + form[len(verb):]
+            out.add(form)
+        return out
+
+    def of(self, root: str, verbal: bool, metas: list[str]) -> set[str]:
+        """The forms of root with each ending in metas."""
+        key = (root, verbal, tuple(metas))
+        if key in self.cache:
+            return self.cache[key]
+        forms: set[str] = set()
+        for meta in metas:
+            if verbal:
+                forms |= self.verb_forms(root, meta)
+                continue
+            f = attach(root, meta)
+            forms.add(f)
+            rest = f[len(root):]
+            if rest[:1] in VOWELS:
+                # Before a vowel the root may voice (kitabı) or take its stem shape (şehri).
+                for shape in self.shapes.get(root, set()) | {voiced(root) or root}:
+                    forms.add(shape + rest)
+        self.cache[key] = forms
+        return forms
+
+    def reads_inflected(self, word: str, nominal: list[str], verbal: list[str]) -> bool:
+        """True when word is a form of a listed common root of at least two letters: a noun,
+        adjective or closed-class word with an ending in nominal, or a verb with one in
+        verbal."""
+        for i in range(2, len(word)):
+            prefix = word[:i]
+            candidates = {prefix, self.alternations.get(prefix, "")}
+            if prefix[-1] in DEVOICE:
+                candidates.add(prefix[:-1] + DEVOICE[prefix[-1]])
+            for root in candidates:
+                kinds = self.roots.get(root, set()) - {"P"}
+                if len(root) < 2 or not kinds:
+                    continue
+                if nominal and kinds - {"V"} and word in self.of(root, False, nominal):
+                    return True
+                if verbal and "V" in kinds and word in self.of(root, True, verbal):
+                    return True
         return False
 
-    for is_verb, endings in ((False, nominal), (True, verbal)):
-        for e in endings:
-            if word.endswith(e) and common(word[: -len(e)], is_verb):
-                return True
-    return False
 
-
-# Verb endings checked by --inflected (see inflected_entry): tense, person, negative, passive,
-# conditional, converb and verbal-noun endings. Not the participle -(y)An: the treebanks keep
-# many such words whole (geçen, çalışan).
-INFL_VERBAL = ("dı di du dü tı ti tu tü mış miş muş müş ar er ır ir ur ür r ma me mak mek acak "
-               "ecek yacak yecek sa se yor ıyor iyor uyor üyor ıp ip up üp arak erek ınca ince "
-               "unca ünce ıl il ul ül madı medi mamış memiş maz mez sın sin sun sün ırım irim "
-               "urum ürüm rım rim alım elim").split()
 # Genitive, first- and second-person possessive and plural endings of a pronoun (onun, benim,
 # bizler).
 PRONOUN_ENDINGS = ("ın in un ün nın nin nun nün ım im um üm ımız imiz umuz ümüz ınız iniz unuz "
                    "ünüz lar ler").split()
 
 
-def inflected_entry(word: str, roots: dict[str, set[str]], alternations: dict[str, str],
+def inflected_entry(word: str, roots: dict[str, set[str]], forms: Forms,
                     listed_by: dict[str, set[str]], pronouns: set[str],
                     exempt: set[str]) -> str | None:
     """Which rule marks a headword as an inflected form of another listed word (--inflected):
 
     - "closed": a closed-class word (kind C only) that is a pronoun plus a genitive,
       possessive or plural ending: onun (o), benim (ben), bunun (bu), bizler (biz);
-    - "single": a word that only one of the two sources lists and that reads as a listed verb
-      plus one verb ending (INFL_VERBAL): oldu, olsa, olmadı (ol), kalma (kal), sanırım (san).
-      Words both sources list, such as dolma and yazma, are kept: two separate lists agree that
-      they are words of their own. Verbs and pronouns are kept too, and so are the words in
-      exempt: numbers (altı is not al + -tı), sound words (takır) and compounds.
-      Case forms are not tested: a test for them also removed loanwords such as sandalya
-      (sandal + -ya), and the treebanks keep many closed-class case forms (bana, bundan) whole.
+    - "single": a word that only one of the two sources lists and that is a form of a listed
+      verb with one of the endings in INFL_VERBAL: oldu, olsa, olmadı (ol), kalma (kal),
+      sanırım (san). Words both sources list, such as dolma and yazma, are kept: two separate
+      lists agree that they are words of their own. Verbs and pronouns are kept too, and so
+      are the words in exempt: numbers (altı is not al + -tı), sound words (takır) and
+      compounds. Case forms are not tested: a test for them also removed loanwords such as
+      sandalya (sandal + -ya), and the treebanks keep many closed-class case forms (bana,
+      bundan) whole.
 
     None when neither rule applies.
     """
@@ -405,7 +570,7 @@ def inflected_entry(word: str, roots: dict[str, set[str]], alternations: dict[st
                 return "closed"
     if "V" in kinds or len(listed_by.get(word, ())) != 1 or word in exempt or word in pronouns:
         return None
-    return "single" if reads_inflected(word, roots, alternations, [], INFL_VERBAL) else None
+    return "single" if forms.reads_inflected(word, [], INFL_VERBAL) else None
 
 
 # ---------------------------------------------------------------------------------------------
@@ -436,20 +601,27 @@ def main() -> None:
     roots: dict[str, set[str]] = {}
     alternations: dict[str, str] = {}
     nouns: dict[str, bool] = {}          # noun-class roots for -lA/-lAn/-lAş -> palatal?
-    verbs: dict[str, tuple[str, str]] = {}  # verb root -> (passive, causative) class
+    verbs: dict[str, Verb] = {}          # verb root -> its classes (see Verb)
     names: dict[str, set[str]] = {}      # proper noun -> lists it is in (G, T, L, X)
     listed_by: dict[str, set[str]] = {}  # common root -> sources that list it (G, T)
+    spelled: dict[str, set[str]] = {}    # common root -> source headwords it was made from
+                                         # (kakül comes from kâkül)
     pronouns: set[str] = set()           # words either source lists as a pronoun
     exempt: set[str] = set()             # compounds, numbers, sound words (see inflected_entry)
     name_shapes: dict[str, str] = {}     # compound proper noun -> its stem without -(s)I
     checksums: list[tuple[str, str]] = []
     skipped = 0
 
+    def both(key: str) -> set[str]:
+        """key and its copy without circumflex."""
+        return {key, key.translate(PLAIN)}
+
     def add_root(key: str, kind: str, source: str = "") -> None:
-        for k in {key, key.translate(PLAIN)}:
+        for k in both(key):
             roots.setdefault(k, set()).add(kind)
             if source:
                 listed_by.setdefault(k, set()).add(source)
+                spelled.setdefault(k, set()).add(key)
 
     def add_alt(surface: str, root: str) -> None:
         for s, r in {(surface, root), (surface.translate(PLAIN), root.translate(PLAIN))}:
@@ -482,11 +654,15 @@ def main() -> None:
                 continue
             add_root(w, kind, "G")
             if tag.startswith(("PR", "WP")):
-                pronouns.add(w)
+                pronouns.update(both(w))
             if tag.startswith("CD") or tag == "DUP":
-                exempt.add(w)  # numbers and the halves of doubled sound words (takır takır)
+                exempt.update(both(w))  # numbers and halves of doubled sound words (takır takır)
             if kind == "V":
-                verbs.setdefault(w, google_verb_class(tag))
+                # `~` after the last consonant: it is voiced before a vowel (et~: eder, edecek).
+                pas, aorist, cau = google_verb_class(tag)
+                v = verbs.setdefault(w, Verb(w, pas, cau))
+                v.aorists.add(aorist)
+                v.voices |= len(morph) > 1 and morph[-1] == "~" and morph[-2] in VOICE
                 continue
             palatal = any(m in morph for m in "%{}[")
             if tag in GOOGLE_NOUN_CLASS and compound == "FALSE":
@@ -494,7 +670,7 @@ def main() -> None:
             if morph == "~":
                 continue
             if compound == "TRUE":
-                exempt.update({w, w.translate(PLAIN)})
+                exempt.update(both(w))
                 base = google_surface(morph, drop=False, double=False)
                 if base:
                     add_alt(base, w)
@@ -552,14 +728,17 @@ def main() -> None:
                 continue
             add_root(w, kind, "T")
             if name == "pronoun" or (name == "qwords" and "Prn" in cls):
-                pronouns.add(w)
+                pronouns.update(both(w))
             if name == "onomatopoeia" or cls.startswith("Num"):
-                exempt.update({w, w.translate(PLAIN)})
+                exempt.update(both(w))
             if kind == "V":
-                verbs.setdefault(w, default_verb_class(w))
+                # TRmorph marks the -Ar aorist (V_AorAr); other consonant-final verbs take -Ir.
+                v = verbs.setdefault(w, Verb(w, *default_verb_class(w)))
+                v.aorists.add("OR" if w[-1] in VOWELS else ("AR" if "AorAr" in cls else "HR"))
+                v.voices |= tokens[-1].voiced is not None
                 continue
             if compound:
-                exempt.update({w, w.translate(PLAIN)})
+                exempt.update(both(w))
                 add_alt(citation, w)
                 continue
             if cls in TRMORPH_NOUN_CLASS:
@@ -575,15 +754,33 @@ def main() -> None:
 
     # Headwords that are inflected forms of another listed word (onun, oldu, kalma): the
     # stemmer stops at any listed word, so they would keep the inflection (see inflected_entry).
+    # The test is made on each source spelling; a copy without circumflex goes only when every
+    # headword it was made from goes (kakül stays while kâkül stays).
+    forms = Forms(roots, alternations, verbs)
     dropped: list[str] = []
     if args.inflected != "keep":
-        for w in sorted(roots):
-            rule = inflected_entry(w, roots, alternations, listed_by, pronouns, exempt)
+        heads = {h for hs in spelled.values() for h in hs}
+        gone = set()
+        for h in sorted(heads):
+            rule = inflected_entry(h, roots, forms, listed_by, pronouns, exempt)
             if rule and args.inflected in ("drop", rule):
-                dropped.append(w)
+                gone.add(h)
+        dropped = sorted(k for k in roots if spelled.get(k) and spelled[k] <= gone)
         for w in dropped:
             del roots[w]
             nouns.pop(w, None)
+        forms = Forms(roots, alternations, verbs)
+
+    def guard_rejects(w: str) -> bool:
+        """The names test: True when a name should not be added. A name that reads as an
+        inflected form of a common root is left out (bağlar is bağ + -lar), unless it is
+        already a noun or closed-class root; so is a name that is only a verb root, because
+        the stemmer treats a proper noun like a noun and would let that verb take noun
+        endings."""
+        existing = roots.get(w, set()) - {"P"}
+        if existing == {"V"}:
+            return True
+        return not existing and forms.reads_inflected(w, NAME_NOMINAL, NAME_VERBAL)
 
     # Proper nouns. Both sources list many person names that are also ordinary words or
     # inflected forms (Döndü, Güler, Yıldır), and the stemmer stops at any known word.
@@ -594,7 +791,7 @@ def main() -> None:
         if args.names.startswith("agree") and not (
                 "G" in where and where & {"T", "L"} and "X" not in where):
             continue
-        if args.names.endswith("guard") and w not in roots and reads_inflected(w, roots, alternations):
+        if args.names.endswith("guard") and guard_rejects(w):
             continue
         if not set(w) <= LETTERS:
             continue
@@ -607,7 +804,7 @@ def main() -> None:
     # and the other groups in scripts/fetch_wikidata_names.py. The groups in WIKIDATA_KEEP are
     # kept as they are (bursa, asya, türkçe); the others, and with guard-all every group, go
     # through the same inflection test as the names above (bağlar is bağ + -lar).
-    wikidata_added = 0
+    before = sum("P" in k for k in roots.values())
     if args.wikidata_names != "none":
         groups: dict[str, set[str]] = {}
         for line in open(args.wikidata, encoding="utf-8").read().splitlines():
@@ -618,13 +815,12 @@ def main() -> None:
         for w, gs in sorted(groups.items()):
             guarded = args.wikidata_names == "guard-all" or (
                 args.wikidata_names == "guard" and not gs & WIKIDATA_KEEP)
-            if guarded and w not in roots and reads_inflected(w, roots, alternations):
+            if guarded and guard_rejects(w):
                 continue
             if not set(w) <= LETTERS:
                 continue
-            if "P" not in roots.get(w, ()):
-                wikidata_added += 1
             add_root(w, "P")
+    wikidata_added = sum("P" in k for k in roots.values()) - before  # root lines, copies too
 
     # Derived verbs, by the rules of Google's morphotactic model.
     derived = 0
@@ -632,14 +828,7 @@ def main() -> None:
         new: set[str] = set()
         # Passive participles of listed verbs (ver -> verilen, et -> edilen), which noun + -lAn
         # can spell too (veri + -len).
-        participles: set[str] = set()
-        for verb in verbs:
-            shapes = {verb}
-            if verb[-1] in GOOGLE_VOICED:
-                shapes.add(verb[:-1] + GOOGLE_VOICED[verb[-1]])
-            for v in shapes:
-                for p in {suffix(v, "Hl"), suffix(v, "Hn")} | ({v + "n"} if v[-1] in VOWELS else set()):
-                    participles.add(suffix(p, "An"))
+        participles = {attach(forms.verb_form(verb, "PASS"), "An") for verb in verbs}
         for noun, palatal in nouns.items():
             if len(noun) < 2:
                 continue
@@ -664,11 +853,11 @@ def main() -> None:
                 new.update({la + "t", suffix(noun, "lAnDHr", palatal),
                             suffix(noun, "lAşDHr", palatal)})
         if args.derive == "all":
-            for verb, (pas, cau) in verbs.items():
-                c = causative(verb, cau)
+            for verb, info in verbs.items():
+                c = causative(verb, info.causative)
                 if c:
                     new.add(c)
-                new.add(passive(verb, pas))
+                new.add(passive(verb, info.passive))
         for v in sorted(new):
             # A form that is already listed (aslan, kaplan) is that word, not a new verb.
             if set(v) <= LETTERS and v not in roots:
@@ -679,8 +868,8 @@ def main() -> None:
     alternations = {s: r for s, r in alternations.items() if s not in roots and r in roots}
 
     os.makedirs(args.out, exist_ok=True)
-    header = ("# Generated by scripts/build_dict_open.py from Google turkish-morphology and "
-              "TRmorph; see crates/oz-dict/data-open/README.md.\n")
+    header = ("# Generated by scripts/build_dict_open.py from Google turkish-morphology, TRmorph "
+              "and wikidata-names.tsv; see crates/oz-dict/data-open/README.md.\n")
     by_bytes = lambda kv: kv[0].encode("utf-8")
     with open(os.path.join(args.out, "roots.tsv"), "w", encoding="utf-8", newline="\n") as f:
         f.write(header)

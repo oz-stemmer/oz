@@ -47,7 +47,8 @@ enum Slot {
 fn slots(label: &str) -> &'static [Slot] {
     use Slot::*;
     match label {
-        "Acc" | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" => &[Case],
+        // Poss3Case is the possessive, the pronominal n and a case ending in one (yan+ı+n+da).
+        "Acc" | "Dat" | "Loc" | "Abl" | "Gen" | "Ins" | "Poss3Case" => &[Case],
         "Poss1sg" | "Poss2sg" | "Poss3sg" | "Poss1pl" | "Poss2pl" => &[Poss],
         "Plural" | "P3pl" => &[Plural],
         "NomVerb1sg" | "NomVerb2sg" | "NomVerb1pl" | "P1sg" | "P2sg" | "P1pl" | "P2pl" => &[Person],

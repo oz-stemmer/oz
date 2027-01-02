@@ -79,6 +79,11 @@ impl Stemmer {
 
         let normalized = normalize(word);
 
+        // Irregular forms (`bana`, `onlar`, `diyor`): a listed whole word gives its lemma.
+        if let Some(lemma) = crate::exceptions::lemma_of(&normalized) {
+            return irregular(normalized, lemma);
+        }
+
         // Dictionary hook: stop at a known root when one is found (see `lexicon.rs`).
         if self.config.dict_validation {
             if let Some(found) = crate::lexicon::resolve(&normalized, self.config.aggressive) {
@@ -154,6 +159,7 @@ impl Stemmer {
                     | "Poss2pl"
                     | "NomVerb1sg"
                     | "NomVerb1pl"
+                    | "Poss3Case"
             );
             if vowel_initial && noun_ending {
                 if let Some(stem) = restore_dropped_vowel(&current) {
@@ -194,6 +200,35 @@ impl Stemmer {
         {
             words.iter().map(|w| self.stem(w)).collect()
         }
+    }
+}
+
+/// The analysis of a listed irregular form: the lemma, and the rest of the word after the part
+/// the two share as one suffix labelled `Irregular` (`bana` gives `ben` and `ana`, `onlara` gives
+/// `o` and `nlara`).
+fn irregular(input: String, lemma: &str) -> MorphAnalysis {
+    let shared: usize = input
+        .chars()
+        .zip(lemma.chars())
+        .take_while(|(a, b)| a == b)
+        .map(|(a, _)| a.len_utf8())
+        .sum();
+    let rest = &input[shared..];
+    let suffixes = if rest.is_empty() {
+        vec![]
+    } else {
+        vec![Suffix {
+            surface: rest.to_owned(),
+            label: "Irregular".to_owned(),
+        }]
+    };
+    MorphAnalysis {
+        stem: lemma.to_owned(),
+        input,
+        suffixes,
+        vowel_harmony_ok: true,
+        dict_validated: false,
+        confidence: 1.0,
     }
 }
 

@@ -58,6 +58,8 @@ mod imp {
         Nominal,
         Verb,
         Any,
+        /// Fits any root, but ranks below a suffix that fits its root's class (see `fit`).
+        RankedBelow,
     }
 
     /// `None` for a label this module does not know (for example one added to the table later).
@@ -74,17 +76,21 @@ mod imp {
             | "VerbNoun" | "PartDIk" | "Abil" => Needs::Verb,
             // P1sg "-m" and P2sg "-n" also mark possession after a vowel (araba-m, araba-n).
             "P1sg" | "P2sg" => Needs::Any,
+            // Long units that would otherwise cut a root ending in the same letters: a plain case
+            // ending that fits the root wins over them (oyun+da, not oy+unda).
+            "Poss3Case" => Needs::RankedBelow,
             _ => return None,
         })
     }
 
-    /// 0 = the suffix fits the root's class, 1 = unknown label, 2 = it does not fit.
+    /// 0 = the suffix fits the root's class, 1 = ranked below or unknown label, 2 = it does not
+    /// fit.
     fn fit(label: &str, kinds: u8) -> u8 {
         let ok = match needs(label) {
             Some(Needs::Nominal) => kinds & (kind::NOMINAL | kind::PROPER | kind::CLOSED) != 0,
             Some(Needs::Verb) => kinds & kind::VERB != 0,
             Some(Needs::Any) => true,
-            None => return 1,
+            Some(Needs::RankedBelow) | None => return 1,
         };
         if ok {
             0

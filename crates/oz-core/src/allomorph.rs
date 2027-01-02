@@ -43,8 +43,9 @@ pub fn sound_fits_stem(label: &str, form: &str, stem: &str) -> bool {
 
     // 2. A buffer letter comes only after a vowel: y in -(y)I, -(y)A, -(y)lA, -(y)Im,
     //    -(y)AcAk; s in the 3rd person possessive -(s)I; n in the genitive -(n)In.
-    let buffered =
-        first == 'y' || (first == 's' && label == "Poss3sg") || (first == 'n' && label == "Gen");
+    let buffered = first == 'y'
+        || (first == 's' && matches!(label, "Poss3sg" | "Poss3Case"))
+        || (first == 'n' && label == "Gen");
     if buffered && !stem_ends_in_vowel {
         return false;
     }

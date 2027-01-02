@@ -1,5 +1,5 @@
-//! Words for the suffixes in `suffix-tables/late-entries.toml`, in default mode with the built-in
-//! root list.
+//! Words for the suffixes in `suffix-tables/late-entries.toml` and the irregular forms in
+//! `suffix-tables/irregular-forms.toml`, in default mode with the built-in root list.
 //!
 //! None of these words is in the held-out test set (`data/heldout/`). Each test also has guard
 //! words: words that only end like the new suffix and must stay whole.
@@ -50,4 +50,45 @@ fn ability_abil() {
         ("kabile", "kabile"),
         ("rehabilite", "rehabilite"),
     ]);
+}
+
+#[test]
+fn possessive_n_case_unit() {
+    check(&[
+        ("sorununun", "sorun"),
+        ("oranında", "oran"),
+        ("karnını", "karın"),
+        ("alanında", "alan"),
+        ("komutanına", "komutan"),
+        ("iznini", "izin"),
+        ("eşliğinde", "eşlik"),
+        ("şansını", "şans"),
+        ("töreninde", "tören"),
+        // a plain case ending that fits the root wins over the unit
+        ("kabine", "kabine"),
+        ("makinesinde", "makine"),
+        ("oyunda", "oyun"),
+        ("metinde", "metin"),
+        ("zeminde", "zemin"),
+        ("yayını", "yayın"),
+    ]);
+}
+
+#[test]
+fn kendi_keeps_its_pronominal_n() {
+    check(&[
+        ("kendimizi", "kendi"),
+        ("kendilerinde", "kendi"),
+        ("kendinin", "kendi"),
+        ("kendisine", "kendi"),
+    ]);
+    let rules = Stemmer::new(oz_core::StemmerConfig {
+        dict_validation: false,
+        ..Default::default()
+    });
+    assert_eq!(rules.stem("kendini"), "kendi", "also without the root list");
+    let a = Stemmer::default().analyze("kendisine");
+    assert_eq!(a.suffixes.len(), 1);
+    assert_eq!(a.suffixes[0].label, "Irregular");
+    assert_eq!(a.suffixes[0].surface, "sine");
 }

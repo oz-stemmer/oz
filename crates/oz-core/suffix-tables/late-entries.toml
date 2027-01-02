@@ -32,3 +32,31 @@ forms   = ["yabil", "yebil", "abil", "ebil"]
 harmony = "MatchBackness"
 buffer  = "None"
 min_stem_syllables = 1
+
+# The 3rd person possessive, the pronominal n and a case ending, as one unit:
+# yan+ı+n+da, masa+s+ı+n+a, ev+i+n+den. The table has no n-forms of the
+# cases, and three layers would use up most of the four that the default mode
+# allows. The s-forms follow a vowel only, the others a consonant only.
+#
+# No class of root is needed, and that is on purpose: the unit ranks below
+# a plain case ending that fits its root. With a normal rank the longer unit
+# would win and cut roots that end in -In (oyun+da would become oy, metin+de
+# met). `kendi` and its forms are in irregular-forms.toml, or kendini would
+# give kent.
+[[suffix]]
+label   = "Poss3Case"
+class   = "NounInflection"
+surface = "(s)I+n+case"
+forms   = [
+    "ında", "ına", "ını", "ından", "ının",
+    "inde", "ine", "ini", "inden", "inin",
+    "unda", "una", "unu", "undan", "unun",
+    "ünde", "üne", "ünü", "ünden", "ünün",
+    "sında", "sına", "sını", "sından", "sının",
+    "sinde", "sine", "sini", "sinden", "sinin",
+    "sunda", "suna", "sunu", "sundan", "sunun",
+    "sünde", "süne", "sünü", "sünden", "sünün",
+]
+harmony = "MatchBackness"
+buffer  = "S"
+min_stem_syllables = 1

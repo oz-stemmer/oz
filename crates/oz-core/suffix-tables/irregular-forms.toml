@@ -1,0 +1,30 @@
+# Irregular forms: whole words whose lemma the suffix rules cannot reach.
+# The format is described in README.md in this folder.
+#
+# Each form is looked up as a whole word, after lower-casing and before any
+# suffix is removed, in both modes and with or without the root list. A form
+# found here gives its lemma and nothing else runs.
+#
+# The forms come from the grammar, not from a word count: Göksel and
+# Kerslake, Turkish: A Comprehensive Grammar (2005), the chapters on pronouns
+# and on questions, and chapter 2 for the stem of demek and yemek. A form is
+# listed only when it has one reading in ordinary text; the comment above each
+# group names forms left out on purpose.
+
+# kendi takes the pronominal n before a case ending (kendi+n+i, kendisi+n+e),
+# and its possessive forms end like possessives of other words (kend+in+i
+# would give kent). Listing them keeps kendi whole. kendi itself is listed for
+# the rules without the root list, which would read it as kend+i.
+[[exception]]
+lemma = "kendi"
+note  = "pronominal n before a case ending"
+forms = [
+    "kendi", "kendini", "kendine", "kendinde", "kendinden",
+    "kendisi", "kendisini", "kendisine", "kendisinde", "kendisinden",
+    "kendileri", "kendilerini", "kendilerine", "kendilerinde", "kendilerinden",
+    "kendim", "kendimi", "kendime", "kendimde", "kendimden",
+    "kendin",
+    "kendimiz", "kendimizi", "kendimize", "kendimizde", "kendimizden",
+    "kendiniz", "kendinizi", "kendinize", "kendinizde", "kendinizden",
+    "kendinin", "kendimin", "kendimizin", "kendinizin", "kendilerinin", "kendisinin",
+]

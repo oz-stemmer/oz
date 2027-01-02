@@ -341,38 +341,147 @@ fn parse_doc(file: &str, src: &str) -> Result<Doc, String> {
     Parser::new(file, src).parse()
 }
 
-/// Read the index file: the ordered list of suffix files.
-pub fn parse_index(file: &str, src: &str) -> Result<Vec<String>, String> {
+/// The index file: the suffix files in the order the engine reads them, and the files of
+/// irregular forms.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Index {
+    pub files: Vec<String>,
+    pub exceptions: Vec<String>,
+}
+
+/// Read the index file: `files` (required) and `exceptions` (optional).
+pub fn parse_index(file: &str, src: &str) -> Result<Index, String> {
     let doc = parse_doc(file, src)?;
     if let Some((name, line, _)) = doc.tables.first() {
         return Err(format!(
-            "{file}:{line}: `[[{name}]]` does not belong in the index; it holds only `files`"
+            "{file}:{line}: `[[{name}]]` does not belong in the index; it holds only `files` \
+             and `exceptions`"
         ));
     }
-    let mut files = None;
+    let (mut files, mut exceptions) = (None, Vec::new());
     for (key, value, line) in doc.top {
         match (key.as_str(), value) {
             ("files", Value::List(list)) => files = Some(list),
-            ("files", v) => {
+            ("exceptions", Value::List(list)) => exceptions = list,
+            (k @ ("files" | "exceptions"), v) => {
                 return Err(format!(
-                    "{file}:{line}: `files` must be a list of strings, not {}",
+                    "{file}:{line}: `{k}` must be a list of strings, not {}",
                     v.kind()
                 ))
             }
             (k, _) => {
                 return Err(format!(
-                    "{file}:{line}: unknown key `{k}`; the index holds only `files`"
+                    "{file}:{line}: unknown key `{k}`; the index holds only `files` and \
+                     `exceptions`"
                 ))
             }
         }
     }
     let files = files.ok_or_else(|| format!("{file}: the key `files` is missing"))?;
-    for (i, name) in files.iter().enumerate() {
-        if files[..i].contains(name) {
-            return Err(format!("{file}: {name:?} is listed twice in `files`"));
+    for (i, name) in files.iter().chain(&exceptions).enumerate() {
+        if files.iter().chain(&exceptions).take(i).any(|n| n == name) {
+            return Err(format!("{file}: {name:?} is listed twice"));
         }
     }
-    Ok(files)
+    Ok(Index { files, exceptions })
+}
+
+/// One irregular form and the lemma it stands for (`bana` -> `ben`).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Exception {
+    pub form: String,
+    pub lemma: String,
+}
+
+const EXCEPTION_KEYS: &[&str] = &["lemma", "forms", "note"];
+
+fn lower_word(file: &str, line: usize, what: &str, w: &str) -> Result<(), String> {
+    if w.is_empty() || !w.chars().all(char::is_lowercase) {
+        return Err(format!(
+            "{file}:{line}: {what} {w:?} must be lower-case letters only \
+             (words are lower-cased before matching)"
+        ));
+    }
+    Ok(())
+}
+
+/// Read one file of irregular forms: `[[exception]]` tables with a `lemma` and its `forms`.
+pub fn parse_exceptions(file: &str, src: &str) -> Result<Vec<Exception>, String> {
+    let doc = parse_doc(file, src)?;
+    if let Some((key, _, line)) = doc.top.first() {
+        return Err(format!(
+            "{file}:{line}: `{key}` must come after an `[[exception]]` header"
+        ));
+    }
+    let mut out: Vec<Exception> = Vec::new();
+    for (name, header_line, pairs) in doc.tables {
+        let at = format!("{file}:{header_line}");
+        if name != "exception" {
+            return Err(format!(
+                "{at}: unknown header `[[{name}]]`; use `[[exception]]`"
+            ));
+        }
+        let (mut lemma, mut forms) = (None, None);
+        for (key, value, line) in pairs {
+            match key.as_str() {
+                "lemma" => {
+                    let l = take_str(file, &key, value, line, None)?;
+                    lower_word(file, line, "the lemma", &l)?;
+                    lemma = Some(l);
+                }
+                // Written for people; the engine does not read it.
+                "note" => {
+                    take_str(file, &key, value, line, None)?;
+                }
+                "forms" => match value {
+                    Value::List(list) => forms = Some((check_forms(file, line, list)?, line)),
+                    v => return Err(wrong(file, line, &key, "a list of strings", &v)),
+                },
+                k => {
+                    return Err(format!(
+                        "{file}:{line}: unknown key `{k}`; allowed keys are {EXCEPTION_KEYS:?}"
+                    ))
+                }
+            }
+        }
+        let missing = |k: &str| format!("{at}: this `[[exception]]` has no `{k}`");
+        let lemma = lemma.ok_or_else(|| missing("lemma"))?;
+        let (forms, line) = forms.ok_or_else(|| missing("forms"))?;
+        for form in forms {
+            // The stemmer promises a stem never longer than its word.
+            if lemma.chars().count() > form.chars().count() {
+                return Err(format!(
+                    "{file}:{line}: the lemma {lemma:?} is longer than the form {form:?}"
+                ));
+            }
+            if let Some(e) = out.iter().find(|e| e.form == form) {
+                return Err(format!(
+                    "{file}:{line}: the form {form:?} is already listed, for {:?}",
+                    e.lemma
+                ));
+            }
+            out.push(Exception {
+                form,
+                lemma: lemma.clone(),
+            });
+        }
+    }
+    Ok(out)
+}
+
+/// Write the irregular forms as a Rust expression of type `&[(&str, &str)]`, sorted by form so
+/// that the engine can search it with `binary_search`.
+pub fn render_exceptions(exceptions: &[Exception]) -> String {
+    let mut sorted: Vec<&Exception> = exceptions.iter().collect();
+    sorted.sort_by(|a, b| a.form.cmp(&b.form));
+    let mut out = String::from(
+        "// Generated by build.rs from crates/oz-core/suffix-tables/. Do not edit.\n&[\n",
+    );
+    for e in sorted {
+        writeln!(out, "    ({:?}, {:?}),", e.form, e.lemma).unwrap();
+    }
+    out.push_str("]\n");
+    out
 }
 
 fn take_str(
@@ -643,18 +752,83 @@ harmony = "Any"
     #[test]
     fn index_lists_files_in_order() {
         let src = "files = [\n  \"b.toml\",\n  \"a.toml\",\n]\n";
+        let index = parse_index("index.toml", src).unwrap();
+        assert_eq!(index.files, ["b.toml", "a.toml"]);
+        assert!(index.exceptions.is_empty());
+        let src = "files = [\"a.toml\"]\nexceptions = [\"x.toml\"]\n";
         assert_eq!(
-            parse_index("index.toml", src).unwrap(),
-            ["b.toml", "a.toml"]
+            parse_index("index.toml", src).unwrap().exceptions,
+            ["x.toml"]
         );
         assert!(
             parse_index("index.toml", "files = [\"a.toml\", \"a.toml\"]\n")
                 .unwrap_err()
                 .contains("listed twice")
         );
+        assert!(parse_index(
+            "index.toml",
+            "files = [\"a.toml\"]\nexceptions = [\"a.toml\"]\n"
+        )
+        .unwrap_err()
+        .contains("listed twice"));
         assert!(parse_index("index.toml", "order = []\n")
             .unwrap_err()
             .contains("unknown key `order`"));
+    }
+
+    #[test]
+    fn reads_exceptions_sorted_by_form() {
+        let src = r#"# comment
+[[exception]]
+lemma = "o"
+note  = "pronominal n"
+forms = ["onu", "ona"]
+
+[[exception]]
+lemma = "ben"
+forms = ["bana"]
+"#;
+        let list = parse_exceptions("x.toml", src).unwrap();
+        assert_eq!(list.len(), 3);
+        assert_eq!(
+            (list[2].form.as_str(), list[2].lemma.as_str()),
+            ("bana", "ben")
+        );
+        let out = render_exceptions(&list);
+        let bana = out.find("(\"bana\", \"ben\")").unwrap();
+        let ona = out.find("(\"ona\", \"o\")").unwrap();
+        let onu = out.find("(\"onu\", \"o\")").unwrap();
+        assert!(bana < ona && ona < onu);
+    }
+
+    #[test]
+    fn rejects_bad_exceptions() {
+        let bad = [
+            ("[[exception]]\nforms = [\"ona\"]\n", "has no `lemma`"),
+            ("[[exception]]\nlemma = \"o\"\n", "has no `forms`"),
+            (
+                "[[exception]]\nlemma = \"kendi\"\nforms = [\"ken\"]\n",
+                "longer than the form",
+            ),
+            (
+                "[[exception]]\nlemma = \"o\"\nforms = [\"on\"]\n\
+                 [[exception]]\nlemma = \"on\"\nforms = [\"on\"]\n",
+                "already listed",
+            ),
+            ("[[exception]]\nlemma = \"O\"\n", "must be lower-case"),
+            ("[[suffix]]\nlemma = \"o\"\n", "use `[[exception]]`"),
+            (
+                "[[exception]]\nlemma = \"o\"\nlabel = \"x\"\n",
+                "unknown key `label`",
+            ),
+        ];
+        for (src, want) in bad {
+            let got = parse_exceptions("x.toml", src).unwrap_err();
+            assert!(
+                got.contains(want),
+                "input {src:?}\n got: {got}\nwant: {want}"
+            );
+        }
     }
 
     #[test]

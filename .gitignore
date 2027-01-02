@@ -29,3 +29,6 @@ data/fresh/raw/
 data/fresh/fresh.tsv
 data/fresh/build_stats.json
 fresh-results.json
+
+# Local editor and tool settings
+.claude/

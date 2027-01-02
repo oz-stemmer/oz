@@ -1,6 +1,7 @@
 [package]
 name        = "oz-dict"
 description = "Turkish root word list (compiled FST) for the Öz stemmer"
+readme      = "README.md"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true

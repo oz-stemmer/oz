@@ -1,11 +1,14 @@
 [package]
 name        = "oz-tantivy"
 description = "Tantivy token filters for Turkish: Turkish lowercasing and Öz stemming"
+readme      = "README.md"
 version.workspace    = true
 edition.workspace    = true
 authors.workspace    = true
 license.workspace    = true
 repository.workspace = true
+# tantivy 0.27 needs Rust 1.88.
+rust-version         = "1.88"
 keywords             = ["turkish", "tantivy", "stemmer", "search", "tokenizer"]
 categories.workspace = true
 

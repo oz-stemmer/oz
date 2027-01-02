@@ -6,6 +6,8 @@ edition.workspace    = true
 authors.workspace    = true
 license.workspace    = true
 repository.workspace = true
+# Published to npm as `oz-stemmer-wasm` (see RELEASING.md), not to crates.io.
+publish              = false
 
 [lib]
 # cdylib is the .wasm file; rlib lets the tests in tests/ call the functions directly.

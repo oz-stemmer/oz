@@ -3,9 +3,18 @@
 Öz finds the stem of a Turkish word by removing its suffixes: `evler` gives `ev`. It checks vowel
 harmony and restores the final consonant (`kitabı` gives `kitap`, not `kitab`).
 
-**Status: early.** The rule engine, a built-in list of about 82,500 Turkish roots from
-openly licensed sources, the command-line tool, the Python package and the WebAssembly build work. The Node.js module builds from
-source (see below). There is no package on PyPI, npm or crates.io.
+**Status: early (version 0.1.0).** The rule engine, a built-in list of about 82,500 Turkish roots
+from openly licensed sources, the command-line tool, the Python package, the Node.js module and the
+WebAssembly build work.
+
+| To use it from | Install |
+|---|---|
+| The command line | `cargo install oz-cli`, or download `oz` from the [releases page](https://github.com/oz-stemmer/oz/releases) |
+| Rust | `cargo add oz-core` |
+| Python 3.9 or newer | `pip install oz-stemmer` |
+| Node.js 22 or newer | `npm install oz-stemmer` |
+| Web pages (WebAssembly) | `npm install oz-stemmer-wasm` |
+| Tantivy search | `cargo add oz-tantivy` |
 
 ## How well it works
 
@@ -180,17 +189,20 @@ intervals and a second, small test set.
 
 ## Use it
 
-```bash
-git clone https://github.com/oz-stemmer/oz && cd oz
-cargo build --release -p oz-cli
+Install the `oz` command with `cargo install oz-cli`, or download it for Linux, macOS or Windows
+from the [releases page](https://github.com/oz-stemmer/oz/releases).
 
-echo "evler" | target/release/oz                      # ev
-echo "kitaplardan" | target/release/oz                # kitap
-echo "evliler" | target/release/oz                    # evli
-echo "evliler" | target/release/oz --aggressive       # ev
-echo "evler" | target/release/oz --json
+```bash
+echo "evler" | oz                      # ev
+echo "kitaplardan" | oz                # kitap
+echo "evliler" | oz                    # evli
+echo "evliler" | oz --aggressive       # ev
+echo "evler" | oz --json
 # {"input":"evler","stem":"ev","confidence":0.595}
 ```
+
+To build it from source instead: `git clone https://github.com/oz-stemmer/oz && cd oz`, then
+`cargo build --release -p oz-cli`. The program is then `target/release/oz`.
 
 The default mode removes suffixes until it reaches a word in the built-in list, and keeps that word
 (`evliler` gives `evli`). `--aggressive` also removes derivational suffixes such as `-li` and `-lik`
@@ -199,7 +211,7 @@ inflection: `kapı` stays `kapı`, not `kap`. For a word with no known root the 
 default mode removes one suffix, `--aggressive` up to eight. The confidence is a simple rule based
 on the number of suffixes and syllables, not a measured probability.
 
-From Rust:
+From Rust (`cargo add oz-core`):
 
 ```rust
 use oz_core::Stemmer;
@@ -227,13 +239,15 @@ The default list makes the `oz` binary 683,120 bytes, against 633,584 with the Z
 
 ## Python
 
-The Python package is in [`bindings/python`](bindings/python). It is not on PyPI yet, so install it
-from source. You need Rust (<https://rustup.rs>) and Python 3.9 or newer.
+The Python package is in [`bindings/python`](bindings/python). It needs Python 3.9 or newer.
 
 ```bash
-git clone https://github.com/oz-stemmer/oz && cd oz
-pip install ./bindings/python
+pip install oz-stemmer
 ```
+
+There are ready-built packages for Linux (with glibc, so not Alpine), macOS and Windows. On other
+systems pip builds it from source, which needs Rust (<https://rustup.rs>). To install the version in this repository:
+`pip install ./bindings/python`.
 
 ```python
 import oz_stemmer
@@ -267,20 +281,16 @@ with other work. It does let other Python threads run while it works. Reproduce 
 ## Node.js
 
 The Node.js module in [`bindings/node`](bindings/node) is built with napi-rs. It gives the same
-stems as the `oz` command: its tests check all 218 test words in both modes. It is not on npm yet.
-The planned package name is `oz-stemmer`, because the `@oz` scope on npm belongs to another user.
-
-Build it from source. You need Rust and Node.js 22 or newer.
+stems as the `oz` command: its tests check all 218 test words in both modes. It needs Node.js 22
+or newer, and comes ready-built for Linux (with glibc, so not Alpine), macOS and Windows (x64 and
+arm64).
 
 ```bash
-cd bindings/node
-npm install
-npm run build      # the native module for this computer
-npm test
+npm install oz-stemmer
 ```
 
 ```js
-const { stem, stemMany } = require("./index.js"); // "oz-stemmer" once installed
+const { stem, stemMany } = require("oz-stemmer");
 
 stem("evler");                              // "ev"
 stem("kitaplardan", { aggressive: true });  // "kitap"
@@ -289,7 +299,7 @@ stemMany(["evler", "evde"]);                // ["ev", "ev"]
 ```
 
 TypeScript types come with it. [`bindings/node/README.md`](bindings/node/README.md) lists all
-functions.
+functions and explains how to build it from source.
 
 Speed in million words per second: one million words (the 218 test words repeated), Node.js 24,
 median of 5 runs of `npm run bench`. Every stem is kept in an array. The GitHub CI rows were
@@ -319,7 +329,7 @@ processors from run to run, so take these numbers as a rough guide.
 | `crates/oz-dict` | The root word list, compiled into the binary; used by default |
 | `crates/oz-dict/data-open` | The default word list as text, made from Google turkish-morphology (Apache 2.0), TRmorph (MIT) and Wikidata (CC0), with how to rebuild it |
 | `crates/oz-dict/data` | A second list taken from Zemberek-NLP (Apache 2.0). Build with `OZ_DICT=zemberek cargo build --release -p oz-cli` to use it |
-| `wasm` | The stemmer as WebAssembly, for web pages and Node.js; see [`wasm/README.md`](wasm/README.md) |
+| `wasm` | The stemmer as WebAssembly, for web pages and Node.js (`npm install oz-stemmer-wasm`); see [`wasm/README.md`](wasm/README.md) |
 | `docs/demo` | A one-page demo: type Turkish words and see their stems in the browser |
 | `crates/oz-ml`, `crates/oz-service` | Placeholders |
 | `crates/oz-core/suffix-tables` | The suffixes as TOML, the only copy. The engine reads them when it is built; the README there explains the format |
@@ -334,10 +344,14 @@ processors from run to run, so take these numbers as a rough guide.
    consonant when both readings are verbs (`yarıyor` gives `yar`, not `yara`), and fixed forms
    that the treebanks split in different ways (`hakkında`). See
    [`docs/ERRORS.md`](docs/ERRORS.md#second-round-error-groups-from-the-tuning-files).
-3. Publish the Python package on PyPI.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a test word.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains how to add a test word, and
+[RELEASING.md](RELEASING.md) how a release is made.
 
 ## License
 
-Apache 2.0, see [LICENSE](LICENSE).
+Apache 2.0, see [LICENSE](LICENSE). The built-in word list is made from Google
+turkish-morphology (Apache 2.0), TRmorph (MIT) and Wikidata (CC0). [NOTICE](NOTICE) gives the
+details. Every ready-built package carries `NOTICE`, `LICENSE-TRmorph` and
+[`THIRD-PARTY-NOTICES.txt`](docs/THIRD-PARTY-NOTICES.txt), which lists the code from other
+projects inside it.

@@ -15,13 +15,13 @@ token filters and a ready analyzer:
   two names: `oz_turkish` (default mode) and `oz_turkish_aggressive`.
 
 **For search, use the aggressive mode.** On the larger test set below (WebFAQ), it raised nDCG@10
-by 0.081 over no stemming. The default mode raised it by 0.075, Snowball by 0.060.
+by 0.083 over no stemming. The default mode raised it by 0.076, Snowball by 0.060.
 
 ## Use it
 
 ```toml
 [dependencies]
-oz-tantivy = { git = "https://github.com/oz-stemmer/oz" }
+oz-tantivy = "0.1"
 tantivy = "0.27"
 ```
 
@@ -199,3 +199,9 @@ python3 scripts/retrieval/evaluate.py --qrels $D/qrels/test.jsonl --runs target/
 ```
 
 `evaluate.py` needs `numpy`.
+
+## License
+
+Apache 2.0. Öz builds in the word list from `oz-dict`, which includes data derived from
+TRmorph (MIT). If you ship a program built with it, include the `NOTICE` and
+`data-open/LICENSE-TRmorph` files of the `oz-dict` crate.

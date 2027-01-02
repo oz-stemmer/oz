@@ -3,7 +3,13 @@
 A native Node.js module for the Öz Turkish stemmer, built with
 [napi-rs](https://napi.rs). It gives the same stems as the `oz` command.
 
-It is not on npm yet. Build it from source as shown below.
+```bash
+npm install oz-stemmer
+```
+
+It needs Node.js 22 or newer. npm picks the ready-built module for Linux (with glibc, so not
+Alpine), macOS or Windows (x64 or arm64) by itself. On other systems, build it from source as
+shown below.
 
 ## Use it
 
@@ -56,3 +62,9 @@ with `cargo build --release -p oz-cli`, or set `OZ_CLI` to its path; otherwise t
 skipped.
 
 This folder is its own Cargo workspace, so the napi-rs crates do not enter the main workspace.
+
+## License
+
+Apache 2.0 for the code. The built-in word list includes data derived from TRmorph (MIT), so the
+package's licence is `Apache-2.0 AND MIT`. The `NOTICE`, `LICENSE-TRmorph` and
+`THIRD-PARTY-NOTICES.txt` files that come with the package give the details.

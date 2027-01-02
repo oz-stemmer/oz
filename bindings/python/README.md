@@ -3,7 +3,15 @@
 Python package for [Öz](https://github.com/oz-stemmer/oz), a Turkish stemmer written in Rust.
 It finds the stem of a Turkish word by removing its suffixes: `evler` gives `ev`.
 
-**Status: early.** The package is not on PyPI yet. Install it from source (below).
+**Status: early (version 0.1.0).**
+
+```bash
+pip install oz-stemmer
+```
+
+It needs Python 3.9 or newer. There are ready-built packages for Linux (x86_64 and aarch64, with
+glibc: most distributions, not Alpine), macOS (arm64, x86_64) and Windows (x86_64). Elsewhere pip
+builds it from source, which needs Rust.
 
 ## Use
 
@@ -56,4 +64,6 @@ The test that compares the package with the `oz` command-line tool looks for the
 
 ## License
 
-Apache 2.0.
+Apache 2.0 for the code. The built-in word list includes data derived from TRmorph (MIT), so the
+package's licence is `Apache-2.0 AND MIT`. The `NOTICE`, `LICENSE-TRmorph` and
+`THIRD-PARTY-NOTICES.txt` files that come with the package give the details.

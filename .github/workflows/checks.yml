@@ -43,6 +43,15 @@ jobs:
       - name: Check the published crates
         run: cargo check -p oz-core -p oz-dict -p oz-cli
 
+  msrv-tantivy:
+    name: Oldest supported Rust for oz-tantivy (1.90)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.90
+      - name: Check oz-tantivy
+        run: cargo check --locked -p oz-tantivy
+
   package:
     name: crates.io dry run
     runs-on: ubuntu-latest
@@ -50,8 +59,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Package and build oz-dict, oz-core and oz-cli as crates.io would
-        run: cargo publish --dry-run --locked -p oz-dict -p oz-core -p oz-cli
+      - name: Package and build the four published crates as crates.io would
+        run: cargo publish --dry-run --locked -p oz-dict -p oz-core -p oz-cli -p oz-tantivy
 
   fuzz:
     name: Fuzz the stemmer (2 minutes)

@@ -10,6 +10,11 @@
 //! [`DictValidator`] is the older, general word-set type; it is kept for callers that bring their
 //! own list.
 
+// Runs the example in README.md as a doc test.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
+
 use std::sync::OnceLock;
 
 use fst::{Map, Set};

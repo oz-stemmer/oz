@@ -96,3 +96,16 @@ forms = [
     "müyüm", "müsün", "müyüz", "müsünüz", "müydü", "müymüş", "müydüm", "müydün", "müydük",
     "müymüşüm",
 ]
+
+# ben and sen change their vowel in the dative (bana, sana). The other case
+# forms are regular but short, so they are listed too: without the root
+# list, benim would lose -im and leave "ben" only by chance.
+[[exception]]
+lemma = "ben"
+note  = "dative bana"
+forms = ["bana", "beni", "benim", "bende", "benden", "benimle", "bence"]
+
+[[exception]]
+lemma = "sen"
+note  = "dative sana"
+forms = ["sana", "seni", "senin", "sende", "senden", "seninle", "sence"]

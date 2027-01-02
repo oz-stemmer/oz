@@ -359,3 +359,8 @@ fn copula_evidential_ymis_after_a_vowel() {
         ("saraymış", "saray"),
     ]);
 }
+
+#[test]
+fn ben_and_sen() {
+    check(&[("sende", "sen")]);
+}

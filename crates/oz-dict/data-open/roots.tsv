@@ -4045,6 +4045,9 @@ ardış	V
 ardışık	N
 ardışıklan	V
 ardışıklaş	V
+ardışıl	N
+ardışıllan	V
+ardışıllaş	V
 ardışım	N
 ardışımlan	V
 ardışımlaş	V
@@ -8924,6 +8927,9 @@ bezeleş	V
 bezelye	N
 bezelyelen	V
 bezelyeleş	V
+bezen	N
+bezenlen	V
+bezenleş	V
 bezgi	N
 bezgilen	V
 bezgileş	V
@@ -12416,7 +12422,6 @@ coşkunlaş	V
 coşuntu	N
 coşuntulan	V
 coşuntulaş	V
-cuba	P
 cubur	C
 cudam	N
 cudamlan	V
@@ -14813,7 +14818,6 @@ dilenci	N
 dilencilen	V
 dilencileş	V
 dilfüruz	P
-dili	P
 dilim	N
 dilimle	V
 dilimleş	V
@@ -17202,7 +17206,6 @@ efkârıumumiye	N
 efkârıumumiyelen	V
 efkârıumumiyeleş	V
 eflak	NP
-eflaki	P
 eflaklen	V
 eflakleş	V
 eflani	P
@@ -18840,7 +18843,9 @@ ergeç	N
 ergi	NV
 ergilen	V
 ergileş	V
+ergin	N
 erginle	V
+erginleş	V
 erglen	V
 ergleş	V
 ergodik	N
@@ -18873,6 +18878,9 @@ erikalan	V
 erikalaş	V
 eriklen	V
 erikleş	V
+eril	N
+erillen	V
+erilleş	V
 erim	NP
 erimlen	V
 erimleş	V
@@ -30458,6 +30466,9 @@ indilen	V
 indileş	V
 indir	V
 indirge	V
+indirgen	N
+indirgenlen	V
+indirgenleş	V
 indirim	N
 indirimlen	V
 indirimleş	V
@@ -35305,9 +35316,12 @@ kasvetleş	V
 kasık	N
 kasıklan	V
 kasıklaş	V
+kasıl	N
 kasılgan	N
 kasılganlan	V
 kasılganlaş	V
+kasıllan	V
+kasıllaş	V
 kasılım	N
 kasılımlan	V
 kasılımlaş	V
@@ -36062,7 +36076,10 @@ kazıkazanlan	V
 kazıkazanlaş	V
 kazıkla	V
 kazıklaş	V
+kazıl	N
 kazılaş	V
+kazıllan	V
+kazıllaş	V
 kazım	NP
 kazımkarabekir	P
 kazımlan	V
@@ -59993,6 +60010,9 @@ sarkomlaş	V
 sarkık	N
 sarkıklan	V
 sarkıklaş	V
+sarkıl	N
+sarkıllan	V
+sarkıllaş	V
 sarkıntı	N
 sarkıntılan	V
 sarkıntılaş	V
@@ -60753,8 +60773,11 @@ sekene	N
 sekenelen	V
 sekeneleş	V
 seki	N
+sekil	N
 sekile	V
 sekileş	V
+sekillen	V
+sekilleş	V
 sekime	P
 sekincilik	N
 sekinciliklen	V
@@ -68599,6 +68622,9 @@ tepkeleş	V
 tepki	NV
 tepkilen	V
 tepkileş	V
+tepkin	N
+tepkinlen	V
+tepkinleş	V
 tepser	V
 tepsi	N
 tepsilen	V
@@ -70790,8 +70816,6 @@ tulûatlan	V
 tulûatlaş	V
 tulûlan	V
 tulûlaş	V
-tulü	P
-tulün	P
 tuman	N
 tumanlan	V
 tumanlaş	V
@@ -74890,6 +74914,9 @@ yelengeçleş	V
 yeleç	N
 yeleçlen	V
 yeleçleş	V
+yelin	N
+yelinlen	V
+yelinleş	V
 yelken	N
 yelkenle	V
 yelkenleş	V
@@ -81640,10 +81667,8 @@ zıypaklaş	V
 şef	N
 şefaaddin	P
 şefaat	N
-şefaati	P
 şefaatlen	V
 şefaatleş	V
-şefaatli	P
 şefakat	P
 şeffaf	N
 şeffaflan	V

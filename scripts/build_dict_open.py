@@ -105,8 +105,11 @@ GOOGLE_DIR = os.path.join("src", "analyzer", "lexicon", "base")
 # without the inflection test.
 WIKIDATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "crates",
                              "oz-dict", "data-open", "wikidata-names.tsv")
-WIKIDATA_KEEP = {"province", "country", "capital", "continent", "demonym", "language", "region",
-                 "area", "other"}
+WIKIDATA_KEEP = {"province", "country", "continent", "demonym", "language", "region", "area",
+                 "other"}
+# Capitals that read as an inflected form only by a rare reading (roma as rom + -a, pekin as
+# pek + -in); they are added without the test. Not dili (Timor), which is dil + -i.
+WIKIDATA_ALLOW = {"bağdat", "havana", "kahire", "pekin", "roma"}
 
 # Tag -> kind. Tags not listed (abbreviations, punctuation, symbols, list markers, prefixes)
 # are left out.
@@ -374,10 +377,11 @@ DEVOICE = {"b": "p", "d": "t", "c": "ç", "ğ": "k", "g": "k"}
 AORIST_HR = {"al", "bil", "bul", "dur", "gel", "gör", "kal", "ol", "öl", "san", "var", "ver", "vur"}
 
 
-def attach(word: str, meta: str) -> str:
+def attach(word: str, meta: str, palatal: bool = False) -> str:
     """word + an ending written with meta letters: A (a/e) and H (ı/i/u/ü) by vowel harmony,
     D (d/t) and C (c/ç) by the letter before; (y), (n) and (s) appear only after a vowel, (H) and
-    (A) only after a consonant. attach("kitap", "(y)H") is "kitapı"; voicing is not done here."""
+    (A) only after a consonant. attach("kitap", "(y)H") is "kitapı"; voicing is not done here.
+    palatal: the root takes front vowels after a back vowel (saat -> saatli)."""
     out = word
     i = 0
     while i < len(meta):
@@ -388,10 +392,12 @@ def attach(word: str, meta: str) -> str:
             if piece in ("y", "n", "s"):
                 out += piece if after_vowel else ""
             elif not after_vowel:
-                out = attach(out, piece)
+                out = attach(out, piece, palatal and not set(out[len(word):]) & VOWELS)
             continue
         ch, i = meta[i], i + 1
         front, rounded = harmony(out)
+        # Only the first vowel of the ending follows the palatal root; the rest follow it.
+        front = front or (palatal and not set(out[len(word):]) & VOWELS)
         if ch == "A":
             ch = "e" if front else "a"
         elif ch == "H":
@@ -442,18 +448,20 @@ NAME_VERBAL = ["DH", "mHş", "AOR", "(y)An", "mA", "mAk", "(y)AcAk", "sA", "PROG
                "(y)ArAk", "(y)HncA", "PASS", "CAUS"]
 # --inflected: tense, person, negative, passive, conditional, converb and verbal-noun endings.
 # Not the participle -(y)An: the treebanks keep many such words whole (geçen, çalışan).
+# Not the bare passive stem either: most such headwords are words of their own (ergin, eril).
 INFL_VERBAL = ["DH", "mHş", "AOR", "AOR(H)m", "mA", "mAk", "(y)AcAk", "sA", "PROG", "(y)Hp",
-               "(y)ArAk", "(y)HncA", "PASS", "mAdH", "mAmHş", "mAz", "sHn", "(y)AlHm"]
+               "(y)ArAk", "(y)HncA", "mAdH", "mAmHş", "mAz", "sHn", "(y)AlHm"]
 
 
 class Forms:
     """Inflected forms of the listed roots, built on demand."""
 
     def __init__(self, roots: dict[str, set[str]], alternations: dict[str, str],
-                 verbs: dict[str, Verb]):
+                 verbs: dict[str, Verb], palatal: set[str]):
         self.roots = roots
         self.alternations = alternations
         self.verbs = verbs
+        self.palatal = palatal  # roots that take front vowels after a back vowel (saat)
         self.shapes: dict[str, set[str]] = {}  # root -> its stem shapes (şehir -> şehr)
         for surface, root in alternations.items():
             self.shapes.setdefault(root, set()).add(surface)
@@ -509,7 +517,7 @@ class Forms:
             if verbal:
                 forms |= self.verb_forms(root, meta)
                 continue
-            f = attach(root, meta)
+            f = attach(root, meta, root in self.palatal)
             forms.add(f)
             rest = f[len(root):]
             if rest[:1] in VOWELS:
@@ -528,6 +536,9 @@ class Forms:
             candidates = {prefix, self.alternations.get(prefix, "")}
             if prefix[-1] in DEVOICE:
                 candidates.add(prefix[:-1] + DEVOICE[prefix[-1]])
+            if word[i:i + 4] in ("ıyor", "iyor", "uyor", "üyor"):
+                # A verb that ends in a vowel loses it before -Hyor (bekle -> bekliyor).
+                candidates.update({prefix + "a", prefix + "e"})
             for root in candidates:
                 kinds = self.roots.get(root, set()) - {"P"}
                 if len(root) < 2 or not kinds:
@@ -756,7 +767,8 @@ def main() -> None:
     # stemmer stops at any listed word, so they would keep the inflection (see inflected_entry).
     # The test is made on each source spelling; a copy without circumflex goes only when every
     # headword it was made from goes (kakül stays while kâkül stays).
-    forms = Forms(roots, alternations, verbs)
+    palatal = {w for w, p in nouns.items() if p}
+    forms = Forms(roots, alternations, verbs, palatal)
     dropped: list[str] = []
     if args.inflected != "keep":
         heads = {h for hs in spelled.values() for h in hs}
@@ -769,7 +781,7 @@ def main() -> None:
         for w in dropped:
             del roots[w]
             nouns.pop(w, None)
-        forms = Forms(roots, alternations, verbs)
+        forms = Forms(roots, alternations, verbs, palatal)
 
     def guard_rejects(w: str) -> bool:
         """The names test: True when a name should not be added. A name that reads as an
@@ -814,7 +826,8 @@ def main() -> None:
             groups.setdefault(w, set()).add(group)
         for w, gs in sorted(groups.items()):
             guarded = args.wikidata_names == "guard-all" or (
-                args.wikidata_names == "guard" and not gs & WIKIDATA_KEEP)
+                args.wikidata_names == "guard" and not gs & WIKIDATA_KEEP
+                and w not in WIKIDATA_ALLOW)
             if guarded and guard_rejects(w):
                 continue
             if not set(w) <= LETTERS:

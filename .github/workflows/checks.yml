@@ -44,11 +44,11 @@ jobs:
         run: cargo check -p oz-core -p oz-dict -p oz-cli
 
   msrv-tantivy:
-    name: Oldest supported Rust for oz-tantivy (1.88, as tantivy 0.27)
+    name: Oldest supported Rust for oz-tantivy (1.90)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@1.88
+      - uses: dtolnay/rust-toolchain@1.90
       - name: Check oz-tantivy
         run: cargo check --locked -p oz-tantivy
 

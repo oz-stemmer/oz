@@ -7,8 +7,9 @@ edition.workspace    = true
 authors.workspace    = true
 license.workspace    = true
 repository.workspace = true
-# tantivy 0.27 needs Rust 1.88.
-rust-version         = "1.88"
+# tantivy 0.27 needs Rust 1.88, and the versions of its dependencies in Cargo.lock need 1.90
+# (ordered-float 5.5).
+rust-version         = "1.90"
 keywords             = ["turkish", "tantivy", "stemmer", "search", "tokenizer"]
 categories.workspace = true
 
